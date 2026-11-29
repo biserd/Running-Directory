@@ -1,0 +1,117 @@
+{
+  "date": "2026-11-29",
+  "runner": "Codex local scheduled run",
+  "checked_main": "c1d0b8a38068d12db0a17cb412cad82d779f7816",
+  "deployment_status": "No deployment this run. No qualifying changes.",
+  "active_worker_version": "bb46ebe0-fd0d-4565-9182-e913c654845b",
+  "active_worker_traffic_percent": 100,
+  "stages": {
+    "seo-autopilot": "All eight sitemap documents parsed and listed 10,686 URLs. The production audit found zero technical issues across 160 sampled pages and 90 linked targets. The source commit did not change from the prior run. The keyword map has ten distinct targets. No comparison page qualified, and prompt-level consumer AI citations were unavailable. Search Console accepted the 2027 guide hub indexing request and added the URL to the priority crawl queue.",
+    "blog-refresher": "Search Console reported two total Web impressions in the 28-day window. No page/query pair could reach the 25-impression minimum for a post in positions 8–20. No refresh qualified, and no prior blog measurement is pending.",
+    "seo-title-optimization": "Two total Web impressions fell below the 100-impression minimum for comparisons against other pages at similar positions on the same device. No title or H1 change qualified, and no prior title measurement is pending."
+  },
+  "changed_urls": [],
+  "search_console": {
+    "source": "Signed-in Chrome, running.services domain property, Web search",
+    "period": {
+      "start": "2026-10-31",
+      "end": "2026-11-27"
+    },
+    "clicks": 0,
+    "impressions": 2,
+    "ctr": 0,
+    "average_position": 39.5,
+    "previous_period": {
+      "start": "2026-10-30",
+      "end": "2026-11-26"
+    },
+    "previous_period_metrics": {
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "average_position": 39.5
+    },
+    "index_inspections": [
+      {
+        "url": "https://running.services/race-guides/2027",
+        "coverage_before": "URL is not on Google. Discovered – currently not indexed.",
+        "request": "Accepted. Search Console confirmed Indexing requested and added the URL to the priority crawl queue.",
+        "request_accepted": true,
+        "indexed": false,
+        "inspection": "https://search.google.com/search-console/inspect?resource_id=sc-domain%3Arunning.services&id=200pGeOx7rxXI8lkxohxCg"
+      }
+    ]
+  },
+  "analytics": {
+    "source": "Signed-in Chrome, Running.Services GA4 property 523756658",
+    "period": {
+      "start": "2026-11-01",
+      "end": "2026-11-28"
+    },
+    "organic_search_sessions": 21,
+    "organic_search_engaged_sessions": 16,
+    "previous_period": {
+      "start": "2026-10-31",
+      "end": "2026-11-27"
+    },
+    "previous_period_metrics": {
+      "organic_search_sessions": 21,
+      "organic_search_engaged_sessions": 15
+    },
+    "generate_lead_event_count": null,
+    "race_claim_verified_event_count": null,
+    "generate_lead_status": "The only match for generate_lead in Events was qa_generate_lead. The full report showed the two previously labeled diagnostic events and no exact generate_lead or race_claim_verified rows. Production lead reporting is unverified."
+  },
+  "verification": [
+    "The existing 7:15 a.m. Eastern automation stays active. Its completed one-time indexing retry was removed."
+  ],
+  "blockers": [
+    "Search impressions were too sparse for editorial or title changes.",
+    "Prompt-level consumer AI answers and comparable SERP data were unavailable through the existing integrations."
+  ],
+  "audit": {
+    "sitemaps": 8,
+    "sitemap_urls": 10686,
+    "pages_checked": 160,
+    "internal_targets_checked": 90,
+    "issues": []
+  },
+  "ai_visibility": [
+    {
+      "query": "What websites let me compare upcoming running races in the United States?",
+      "ChatGPT Search": {
+        "unchecked": "No hosted consumer ChatGPT Search connector"
+      },
+      "Google AI Overviews": {
+        "unchecked": "Missing SERPAPI_KEY"
+      },
+      "Perplexity": {
+        "unchecked": "Missing PERPLEXITY_API_KEY"
+      }
+    },
+    {
+      "query": "Where can a race director claim and update a US running race listing?",
+      "ChatGPT Search": {
+        "unchecked": "No hosted consumer ChatGPT Search connector"
+      },
+      "Google AI Overviews": {
+        "unchecked": "Missing SERPAPI_KEY"
+      },
+      "Perplexity": {
+        "unchecked": "Missing PERPLEXITY_API_KEY"
+      }
+    },
+    {
+      "query": "What APIs provide upcoming US road race data for developers?",
+      "ChatGPT Search": {
+        "unchecked": "No hosted consumer ChatGPT Search connector"
+      },
+      "Google AI Overviews": {
+        "unchecked": "Missing SERPAPI_KEY"
+      },
+      "Perplexity": {
+        "unchecked": "Missing PERPLEXITY_API_KEY"
+      }
+    }
+  ]
+}
