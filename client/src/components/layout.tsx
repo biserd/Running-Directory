@@ -216,6 +216,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 <li><Link href="/turkey-trots" className="hover:text-primary" data-testid="link-turkey-trots-hub-footer">Turkey Trots hub</Link></li>
                 <li><Link href="/tools" className="hover:text-primary" data-testid="link-tools-footer">Runner tools</Link></li>
                 <li><a href="https://stridereplay.com/" className="hover:text-primary">StrideReplay</a></li>
+                <li><a href="https://aitracker.run/" target="_blank" rel="noopener noreferrer" className="hover:text-primary">RunAnalytics: training plans and AI coaching</a></li>
               </ul>
             </div>
             <div>
