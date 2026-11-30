@@ -1,0 +1,227 @@
+{
+  "date": "2026-11-30",
+  "runner": "Codex local scheduled run",
+  "checked_main": "e3b8399ccc01732da51816e4101a480b0de94397",
+  "deployment_status": "Published a verified race-data refresh through Cloudflare D1. No application deployment this run.",
+  "active_worker_version": "64a1f770-e0f5-482f-96ba-52b547665995",
+  "active_worker_traffic_percent": 100,
+  "stages": {
+    "seo-autopilot": "The production crawl parsed all eight sitemap documents and found no issues across 160 sampled pages and 90 linked targets. The new main commit added a footer link to RunAnalytics. The Monday guide check found all 50 guides reachable and indexable. Published three verified Pensacola Beach Run fee corrections. Perplexity Sonar returned sources for all three prompts. No comparison page qualified.",
+    "blog-refresher": "Search Console recorded two Web impressions in the 28-day window, below the 25-impression minimum for a page-query pair in positions 8–20. No refresh qualified.",
+    "seo-title-optimization": "Two property impressions fell below the threshold for a same-device CTR comparison. No title or H1 edit qualified, and there were no pending measurements."
+  },
+  "changed_urls": [
+    "https://running.services/race-guides/2027/florida",
+    "https://running.services/races/pensacola-beach-run-half-marathon-gulf-breeze-fl"
+  ],
+  "search_console": {
+    "source": "Signed-in Chrome, running.services domain property, Web search",
+    "period": {
+      "start": "2026-11-01",
+      "end": "2026-11-28"
+    },
+    "clicks": 0,
+    "impressions": 2,
+    "ctr": 0,
+    "average_position": 39.5,
+    "previous_period": {
+      "start": "2026-10-31",
+      "end": "2026-11-27"
+    },
+    "previous_period_metrics": {
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "average_position": 39.5
+    }
+  },
+  "analytics": {
+    "source": "Signed-in Chrome, Running.Services GA4 property 523756658",
+    "period": {
+      "start": "2026-11-02",
+      "end": "2026-11-29"
+    },
+    "organic_search_sessions": 22,
+    "organic_search_engaged_sessions": 16,
+    "previous_period": {
+      "start": "2026-11-01",
+      "end": "2026-11-28"
+    },
+    "previous_period_metrics": {
+      "organic_search_sessions": 21,
+      "organic_search_engaged_sessions": 16
+    },
+    "generate_lead_event_count": null,
+    "race_claim_verified_event_count": null,
+    "generate_lead_status": "Exact event names were absent. The searches showed only the previously labeled QA events, so production lead reporting is unverified."
+  },
+  "ai_visibility": [
+    {
+      "query": "What websites let me compare upcoming running races in the United States?",
+      "ChatGPT Search": {
+        "source": "DataForSEO LLM Mentions corpus, exact-question search in US English",
+        "corpus_matches": 0,
+        "unchecked": "No matching corpus response. Consumer mentions and citations could not be measured."
+      },
+      "Google AI Overviews": {
+        "source": "DataForSEO LLM Mentions corpus, exact-question search in US English",
+        "corpus_matches": 0,
+        "unchecked": "No matching corpus response. Consumer mentions and citations could not be measured."
+      },
+      "Perplexity": {
+        "source": "DataForSEO live Perplexity Sonar model, one response for this prompt",
+        "mentioned": false,
+        "citations_to_running_services": [],
+        "source_urls": [
+          "https://running-races.com/",
+          "https://racingschedule.com/races/us/running",
+          "https://www.endurancegrid.com/races",
+          "https://runraceusa.com/",
+          "https://running-races.com/about",
+          "https://racingschedule.com/races/us",
+          "https://rxactive.com/",
+          "https://runninforsweets.com/running-calendars/",
+          "https://www.racerove.com/races",
+          "https://www.endurancegrid.com/races/running"
+        ]
+      }
+    },
+    {
+      "query": "Where can a race director claim and update a US running race listing?",
+      "ChatGPT Search": {
+        "source": "DataForSEO LLM Mentions corpus, exact-question search in US English",
+        "corpus_matches": 0,
+        "unchecked": "No matching corpus response. Consumer mentions and citations could not be measured."
+      },
+      "Google AI Overviews": {
+        "source": "DataForSEO LLM Mentions corpus, exact-question search in US English",
+        "corpus_matches": 0,
+        "unchecked": "No matching corpus response. Consumer mentions and citations could not be measured."
+      },
+      "Perplexity": {
+        "source": "DataForSEO live Perplexity Sonar model, one response for this prompt",
+        "mentioned": false,
+        "citations_to_running_services": [],
+        "source_urls": [
+          "https://www.racenearme.com/for-race-directors",
+          "https://bestraces.com/race-directors",
+          "https://www.runthis.run/help/directors/claiming-an-event",
+          "https://bestraces.com/features",
+          "https://rocketrunning.com/pages/race-directory",
+          "https://platform.runthisone.com/running-events-platform",
+          "https://trailsisters.net/race-calendar/race-directors/",
+          "http://www.runrace.net/howitworks.php",
+          "https://www.racenearme.com/submit-a-race",
+          "https://marathonguide.com/racedirectors/"
+        ]
+      }
+    },
+    {
+      "query": "What APIs provide upcoming US road race data for developers?",
+      "ChatGPT Search": {
+        "source": "DataForSEO LLM Mentions corpus, exact-question search in US English",
+        "corpus_matches": 0,
+        "unchecked": "No matching corpus response. Consumer mentions and citations could not be measured."
+      },
+      "Google AI Overviews": {
+        "source": "DataForSEO LLM Mentions corpus, exact-question search in US English",
+        "corpus_matches": 0,
+        "unchecked": "No matching corpus response. Consumer mentions and citations could not be measured."
+      },
+      "Perplexity": {
+        "source": "DataForSEO live Perplexity Sonar model, one response for this prompt",
+        "mentioned": false,
+        "citations_to_running_services": [],
+        "source_urls": [
+          "https://runsignup.com/API/races",
+          "https://ocblacktop.com/api",
+          "https://marathonscout.com/developers/api",
+          "https://jentic.com/apis/runsignup.com/runsignup",
+          "https://api.athlinks.com/Races",
+          "https://github.com/nftechie/race-finder/blob/main/SKILL.md",
+          "https://developer.sportradar.com/racing/docs/nascar-ig-pulling-schedules",
+          "https://runsignup.com/API/race/:race_id",
+          "https://marathonscout.com/openapi.json",
+          "https://apis.io/apis/runsignup/runsignup-races-api/"
+        ]
+      }
+    }
+  ],
+  "guide_maintenance": {
+    "source": "Public guide pages and RunSignup organizer pages and race feed",
+    "guides_reachable": 50,
+    "guides_indexable": 50,
+    "states_excluded_for_sparse_coverage": [],
+    "embedded_maps": 49,
+    "ny_race_links": 47,
+    "fl_race_links": 48,
+    "organizer_links_returning_200": 8,
+    "featured_date_matches": 8,
+    "time_sensitive_facts": [
+      "Pensacola race-day packet pickup location and no late registration confirmed.",
+      "Marco Island permit pending, three-hour half-marathon limit, and Goodland Bridge confirmed.",
+      "Clewiston Sugar Festival affiliation confirmed.",
+      "Syracuse's Saturday 5K/10K and Sunday half/full marathon confirmed."
+    ],
+    "registrations_verified": 20,
+    "unchanged_registration_options": 17,
+    "organizer_sources": [
+      "https://runsignup.com/Race/FL/GulfBreeze/PENSACOLABEACHHALF",
+      "https://runsignup.com/Race/FL/Celebration/TownofCelebrationMarathonHalfMarathon",
+      "https://runsignup.com/Race/FL/MarcoIsland/MarcoHalfMarathon",
+      "https://runsignup.com/Race/FL/Clewiston/ClewistonSugarFestival5K",
+      "https://runsignup.com/Race/NY/Brooklyn/TheTedCorbitt50K",
+      "https://runsignup.com/Race/NY/Rochester/FlowerCityChallenge",
+      "https://runsignup.com/Race/NY/LakePlacid/LakePlacidMarathonandHalf",
+      "https://runsignup.com/Race/NY/Syracuse/TheGreatNewYorkStateMarathon"
+    ]
+  },
+  "blockers": [
+    "Search impressions were too sparse for editorial or title changes.",
+    "DataForSEO had no corpus responses for the exact prompts on ChatGPT Search or Google AI Overviews. The Perplexity results represent one live model response per prompt."
+  ],
+  "audit": {
+    "sitemaps": 8,
+    "sitemap_urls": 10644,
+    "pages_checked": 160,
+    "internal_targets_checked": 90,
+    "issues": []
+  },
+  "data_changes": [
+    {
+      "race_slug": "pensacola-beach-run-half-marathon-gulf-breeze-fl",
+      "organizer_source": "https://runsignup.com/Race/FL/GulfBreeze/PENSACOLABEACHHALF",
+      "race_feed": "https://api.runsignup.com/rest/race/101555?format=json&future_events_only=T",
+      "fee_currency": "USD",
+      "entry_fee_changes": [
+        {
+          "entry": "5k",
+          "before": 45,
+          "after": 50
+        },
+        {
+          "entry": "10K",
+          "before": 55,
+          "after": 60
+        },
+        {
+          "entry": "1/2 Marathon",
+          "before": 70,
+          "after": 75
+        }
+      ],
+      "affected_rows": 1,
+      "checks": [
+        "single unclaimed current edition",
+        "claimed row protected",
+        "second application has no effect",
+        "guarded rollback restores the exact snapshot"
+      ],
+      "live_rendered_fee_rows": [
+        "Pensacola Beach Run Half Marathon 5K January 9, 2027 $50 November 30, 2026",
+        "Pensacola Beach Run Half Marathon 10K January 9, 2027 $60 November 30, 2026",
+        "Pensacola Beach Run Half Marathon Half Marathon January 9, 2027 $75 November 30, 2026"
+      ]
+    }
+  ]
+}
