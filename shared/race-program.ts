@@ -6,6 +6,13 @@ export interface RaceProgram {
   options: { name: string; date: string; startTime: string; distance?: string; fee?: number }[];
 }
 
+export function raceOptionsForDistance(program: RaceProgram | null | undefined, distance: string) {
+  return program?.options?.filter(option =>
+    option.distance?.toLowerCase() === distance.toLowerCase() &&
+    !/\b(?:virtual|wheelchair|relay|challenge|kids?|youth|junior|volunteer)\b/i.test(option.name)
+  ) ?? [];
+}
+
 interface RaceFacts {
   name: string;
   date: string;

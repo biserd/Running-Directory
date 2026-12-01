@@ -17,6 +17,8 @@ import { useAuth } from "@/hooks/use-auth";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { RaceScoreBadge } from "@/components/race-score-badge";
+import { trackRegistrationClick } from "@/lib/analytics";
+import { raceOptionsForDistance } from "@shared/race-program";
 
 function fmtPrice(min: number | null | undefined, max: number | null | undefined): string | null {
   if (min == null && max == null) return null;
@@ -50,9 +52,10 @@ interface RaceCardProps {
   race: Race;
   showCompare?: boolean;
   showAlert?: boolean;
+  targetDistance?: string;
 }
 
-export function RaceCard({ race, showCompare = true, showAlert = true }: RaceCardProps) {
+export function RaceCard({ race, showCompare = true, showAlert = true, targetDistance }: RaceCardProps) {
   const { has, toggle, isFull } = useCompareCart();
   const { toast } = useToast();
   const { user, openLogin } = useAuth();
@@ -68,12 +71,19 @@ export function RaceCard({ race, showCompare = true, showAlert = true }: RaceCar
   const myAlert = alerts?.find(a => a.raceId === race.id);
   const hasAlert = !!myAlert;
 
-  const price = fmtPrice(race.priceMin ?? null, race.priceMax ?? null);
+  const matches = targetDistance ? raceOptionsForDistance(race.raceProgram, targetDistance) : [];
+  const exactFees = matches.filter(option => option.date === race.date && option.fee != null && Number.isFinite(option.fee) && option.fee >= 0)
+    .map(option => option.fee!);
+  const multiDistance = !!targetDistance && (race.distance !== targetDistance || race.distanceOptions?.some(distance => distance !== targetDistance));
+  const registrationStatus = targetDistance && !multiDistance ? race.registrationOpen : null;
+  const price = targetDistance
+    ? race.priceCurrency === "USD" && exactFees.length ? fmtPrice(Math.min(...exactFees), Math.max(...exactFees)) : null
+    : fmtPrice(race.priceMin, race.priceMax);
   const fieldSize = fmtFieldSize(race.fieldSize ?? null);
   const terrain = race.terrain || race.surface;
   const elevation = race.elevationGainM != null && race.elevationGainM > 0 ? `${race.elevationGainM}m gain` : race.elevation;
-  const deadline = race.registrationDeadline;
-  const priceUpAt = race.nextPriceIncreaseAt;
+  const deadline = !multiDistance && race.registrationDeadline;
+  const priceUpAt = !targetDistance && race.nextPriceIncreaseAt;
   const priceUpAmount = race.nextPriceIncreaseAmount;
 
   const handleCompare = (e: React.MouseEvent) => {
@@ -132,7 +142,7 @@ export function RaceCard({ race, showCompare = true, showAlert = true }: RaceCar
       <CardContent className="p-5 flex-1 flex flex-col">
         <div className="flex justify-between items-start gap-2 mb-3">
           <Badge variant="secondary" className="font-mono text-xs font-normal uppercase tracking-wider" data-testid={`badge-distance-${race.id}`}>
-            {race.distance}
+            {targetDistance ?? race.distance}
           </Badge>
           <div className="flex items-center gap-1">
             {race.isTurkeyTrot && <Badge variant="outline" className="text-[10px] uppercase">🦃 Turkey Trot</Badge>}
@@ -164,7 +174,7 @@ export function RaceCard({ race, showCompare = true, showAlert = true }: RaceCar
           {price && (
             <div className="flex items-center gap-1.5 bg-secondary/50 p-2 rounded" data-testid={`text-price-${race.id}`}>
               <DollarSign className="h-3 w-3 text-muted-foreground flex-shrink-0" />
-              <span className="font-medium">{price}</span>
+                  <span className="font-medium">{price}{targetDistance && " listed"}</span>
             </div>
           )}
           {fieldSize && (
@@ -187,8 +197,11 @@ export function RaceCard({ race, showCompare = true, showAlert = true }: RaceCar
           )}
         </div>
 
-        {(deadline || priceUpAt) && (
+        {(deadline || priceUpAt || registrationStatus != null) && (
           <div className="text-xs space-y-1 mb-3">
+            {registrationStatus != null && (
+              <p className="text-muted-foreground">{registrationStatus ? "Listed as open for registration" : "Listed as closed for registration"}</p>
+            )}
             {deadline && (
               <div className="flex items-center gap-1.5 text-muted-foreground" data-testid={`text-deadline-${race.id}`}>
                 <AlarmClock className="h-3 w-3 flex-shrink-0" />
@@ -262,9 +275,13 @@ export function RaceCard({ race, showCompare = true, showAlert = true }: RaceCar
                 href={registerHref}
                 target="_blank"
                 rel="noopener noreferrer nofollow"
-                onClick={(e) => e.stopPropagation()}
+                onClick={event => {
+                  event.stopPropagation();
+                  trackRegistrationClick(race.id);
+                }}
+                onAuxClick={event => { if (event.button === 1) trackRegistrationClick(race.id); }}
               >
-                Register <ExternalLink className="ml-1 h-3 w-3" />
+                {targetDistance && registrationStatus !== true ? "Check registration" : "Register"} <ExternalLink className="ml-1 h-3 w-3" />
               </a>
             </Button>
           ) : (

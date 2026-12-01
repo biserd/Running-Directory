@@ -16,6 +16,7 @@ import type {
 import { eq, and, sql, desc, asc, ilike, inArray, gte, lte, or, isNotNull } from "drizzle-orm";
 import { createHash, randomBytes } from "crypto";
 import { hasRaceListingValue } from "@shared/race-program";
+import { raceWeekend } from "@shared/race-weekend";
 
 type RelatedRaceOrigin = Pick<Race, "id" | "city" | "state" | "date" | "distance" | "distanceOptions">;
 
@@ -840,6 +841,9 @@ export class DatabaseStorage implements IStorage {
     }
     if (filters.state) conditions.push(eq(races.state, filters.state));
     if (filters.city) conditions.push(eq(races.city, filters.city));
+    if (filters.cities?.length) {
+      conditions.push(inArray(sql`lower(${races.city})`, filters.cities.map(city => city.toLowerCase())));
+    }
     if (filters.cityId) conditions.push(eq(races.cityId, filters.cityId));
     if (filters.distance) conditions.push(or(eq(races.distance, filters.distance),
       sql`exists (select 1 from json_each(${races.distanceOptions}) where value = ${filters.distance})`)!);
@@ -951,26 +955,11 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getRacesThisWeekend(state?: string): Promise<Race[]> {
-    const now = new Date();
-    const day = now.getDay();
-    let start = new Date(now);
-    let end: Date;
-    if (day === 5 || day === 6 || day === 0) {
-      end = new Date(now);
-      end.setDate(now.getDate() + (day === 5 ? 2 : day === 6 ? 1 : 0));
-    } else {
-      start = new Date(now);
-      start.setDate(now.getDate() + ((5 - day + 7) % 7));
-      end = new Date(start);
-      end.setDate(start.getDate() + 2);
-    }
-    const startStr = start.toISOString().split("T")[0];
-    const endStr = end.toISOString().split("T")[0];
-
+    const { firstUpcoming, sunday } = raceWeekend();
     const conditions = [
       eq(races.isActive, true),
-      sql`${races.date} >= ${startStr}`,
-      sql`${races.date} <= ${endStr}`,
+      sql`${races.date} >= ${firstUpcoming}`,
+      sql`${races.date} <= ${sunday}`,
     ];
     if (state) conditions.push(eq(races.state, state));
 

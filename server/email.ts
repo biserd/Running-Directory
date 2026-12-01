@@ -117,7 +117,7 @@ export async function sendFeaturedRequestAdminNotification(
 
 export async function sendMonetizationRequestAdminNotification(opts: {
   requestId: number;
-  kind: "pro" | "report" | "api" | "sponsorship";
+  kind: "pro" | "report" | "api" | "sponsorship" | "race_submission";
   contactEmail: string;
   contactName?: string | null;
   organizerName?: string | null;
@@ -129,6 +129,7 @@ export async function sendMonetizationRequestAdminNotification(opts: {
     report: "Local market report access",
     api: "API key access",
     sponsorship: "Sponsorship placement",
+    race_submission: "Race listing submission",
   };
   const label = labels[opts.kind] ?? opts.kind;
   return sendEmail({
@@ -140,7 +141,7 @@ export async function sendMonetizationRequestAdminNotification(opts: {
           <p style="margin: 0 0 8px;"><strong>Contact:</strong> ${opts.contactName ? `${opts.contactName} &lt;${opts.contactEmail}&gt;` : opts.contactEmail}</p>
           ${opts.organizerName ? `<p style="margin: 0 0 8px;"><strong>Organizer:</strong> ${opts.organizerName}</p>` : ""}
           ${opts.scope ? `<p style="margin: 0 0 8px;"><strong>Scope:</strong> ${opts.scope}</p>` : ""}
-          ${opts.message ? `<p style="margin: 12px 0 0;"><strong>Message:</strong><br>${opts.message.replace(/</g, "&lt;")}</p>` : ""}
+          ${opts.message ? `<p style="margin: 12px 0 0; white-space: pre-wrap;"><strong>Message:</strong><br>${opts.message.replace(/</g, "&lt;")}</p>` : ""}
           <p style="margin-top: 16px; color: #666; font-size: 13px;">Resolve via the /admin/monetization queue.</p>
         </div>
       `,

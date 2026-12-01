@@ -1,4 +1,5 @@
 import type { Express, Request, Response, NextFunction } from "express";
+import { env } from "cloudflare:workers";
 import { z } from "zod";
 import { storage } from "./storage";
 import {
@@ -107,6 +108,42 @@ function pickRaceForApi(r: Race) {
 
 export function registerMonetizationRoutes(app: Express) {
   const adminAuth = makeAdminAuth();
+
+  const raceSubmissionSchema = z.object({
+    contactEmail: z.string().trim().max(254).email(),
+    raceName: z.string().trim().min(2).max(180),
+    raceDate: z.string().date(),
+    officialUrl: z.string().trim().max(1200).url().refine(value => /^https?:\/\//i.test(value)),
+  });
+
+  app.post("/api/race-submissions", async (req, res) => {
+    const parsed = raceSubmissionSchema.safeParse(req.body);
+    if (!parsed.success) return res.status(400).json({ message: "Enter a race name, date, official website, and valid contact email." });
+    try {
+      const result = await env.RACE_SUBMISSION_RATE_LIMITER.limit({ key: req.get("cf-connecting-ip") ?? req.ip ?? "unknown" });
+      if (!result.success) return res.status(429).json({ message: "Too many submissions. Please try again in a minute." });
+      const { contactEmail, raceName, raceDate, officialUrl } = parsed.data;
+      const created = await storage.createMonetizationRequest({
+        kind: "race_submission",
+        userId: req.session?.userId ?? null,
+        contactEmail: contactEmail.toLowerCase(),
+        scope: "race listing review",
+        message: [raceName, raceDate, officialUrl].join("\n"),
+        status: "pending",
+      });
+      const notified = await sendMonetizationRequestAdminNotification({
+        requestId: created.id,
+        kind: "race_submission",
+        contactEmail: created.contactEmail,
+        message: created.message,
+      }).catch(() => false);
+      if (!notified) console.error("[race-submission] admin notification failed for request", created.id);
+      return res.status(201).json({ ok: true });
+    } catch (error) {
+      console.error("[race-submission] could not save request:", error);
+      return res.status(500).json({ message: "Could not submit the race. Please try again." });
+    }
+  });
 
   // ---------------------------------------------------------------
   // 1. Public: monetization request intake (Pro / report / api / sponsorship)

@@ -196,7 +196,7 @@ ${sitemaps.map(s => `  <sitemap><loc>${BASE_URL}${s}</loc></sitemap>`).join("\n"
   app.get("/sitemap-seo.xml", async (_req, res) => {
     try {
       const now = new Date();
-      const { BEST_CONFIGS, resolveBestSearch } = await import("@shared/best-configs");
+      const { BEST_CONFIGS } = await import("@shared/best-configs");
       const { BLOG_DISTANCE_SLUGS, blogPostHref, monthNumToSlug, rollingMonths } = await import("@shared/blog-months");
       const { DISTANCE_SLUG_TO_LABEL } = await import("@shared/metro");
       const [upcoming, states, metros, series] = await Promise.all([
@@ -210,7 +210,7 @@ ${sitemaps.map(s => `  <sitemap><loc>${BASE_URL}${s}</loc></sitemap>`).join("\n"
       // combination of distance, city, state and month.
       const entries = new Set<string>(["/blog"]);
       const curated = await Promise.all(Object.entries(BEST_CONFIGS).map(async ([slug, config]) => {
-        const candidates = await storage.getRacesAdvanced({ ...resolveBestSearch(slug, config), limit: 1 });
+        const candidates = await storage.getRacesAdvanced({ ...config.search, limit: 1 });
         return candidates.length ? `/best/${slug}` : null;
       }));
       for (const path of curated) if (path) entries.add(path);

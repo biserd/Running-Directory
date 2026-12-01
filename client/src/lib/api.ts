@@ -120,6 +120,7 @@ export function apiGetRace(slug: string) {
 export type RaceSearchParams = {
   state?: string;
   city?: string;
+  cities?: string[];
   distance?: string;
   surface?: string;
   terrain?: string;

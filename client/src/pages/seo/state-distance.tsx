@@ -1,6 +1,9 @@
 import { useParams, Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { SeoListing } from "@/components/seo/seo-listing";
+import { HalfMarathonComparison } from "@/components/seo/half-marathon-comparison";
+import { OrganizerCalendarCta } from "@/components/seo/organizer-calendar-cta";
+import { HALF_MARATHON_CALENDARS } from "@shared/half-marathon-calendars";
 import { apiGetCitiesByState, apiGetState, apiSearchRaces, buildRaceSearchQs } from "@/lib/api";
 import { buildMetroSlug, DISTANCE_SLUG_TO_LABEL, DISTANCE_SLUGS, isValidDistanceSlug } from "@shared/metro";
 import { MapPin } from "lucide-react";
@@ -80,6 +83,9 @@ export default function StateDistancePage() {
     .map(([slug, cfg]) => ({ label: `${cfg.plural} in ${state.name}`, href: `/state/${stateSlug}/${slug}` }));
 
   const citySlugs = new Map(cities?.map(city => [city.name.trim().toLowerCase(), city.slug]));
+  const calendar = distanceSlug === "half-marathons" && (stateSlug === "florida" || stateSlug === "colorado")
+    ? HALF_MARATHON_CALENDARS[stateSlug]
+    : undefined;
   const cityCounts = new Map<string, { name: string; count: number }>();
   for (const race of list) {
     const name = race.city?.trim();
@@ -136,11 +142,14 @@ export default function StateDistancePage() {
       ]}
       eyebrow={`${distanceCfg.label} · ${state.name}`}
       title={`${distanceCfg.plural} in ${state.name}`}
-      intro={`Every ${distanceCfg.label.toLowerCase()} we track across ${state.name}, sorted by date. Each card shows deterministic 0–100 scores for beginner-friendliness, PR potential, value, vibe, and family appeal.`}
+      intro={calendar?.intro ?? `Every ${distanceCfg.label.toLowerCase()} we track across ${state.name}, sorted by date. Each card shows deterministic 0–100 scores for beginner-friendliness, PR potential, value, vibe, and family appeal.`}
       races={list}
       isLoading={isLoading}
       toolbar={toolbar}
+      beforeRaces={calendar && <HalfMarathonComparison calendar={calendar} asOf={new Date().toISOString().slice(0, 10)} />}
+      raceDistance={calendar ? "Half Marathon" : undefined}
       relatedLinks={[
+        ...(calendar?.links ?? []),
         ...otherDistances,
         { label: `All races in ${state.name}`, href: `/races/state/${stateSlug}` },
         { label: `${state.name} city hub`, href: `/state/${stateSlug}` },
@@ -154,6 +163,7 @@ export default function StateDistancePage() {
       noindex={list.length < 5}
       testIdPrefix="state-distance"
     >
+      {calendar && <OrganizerCalendarCta />}
       {topCities.length > 0 && (
         <section className="mt-12" data-testid="section-top-metros-in-state">
           <h2 className="text-2xl font-heading font-bold mb-1">Browse {distanceCfg.plural.toLowerCase()} by city in {state.name}</h2>

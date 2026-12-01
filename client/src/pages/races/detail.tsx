@@ -37,7 +37,7 @@ import type { Race, RaceAlert } from "@shared/schema";
 import { getStateSlug, getStateName } from "@/lib/states";
 import { useAuth } from "@/hooks/use-auth";
 import { setPendingAction } from "@/lib/pending-action";
-import { trackClaimVerified, trackLead } from "@/lib/analytics";
+import { trackClaimVerified, trackLead, trackRegistrationClick } from "@/lib/analytics";
 import { useToast } from "@/hooks/use-toast";
 import { useCompareCart } from "@/hooks/use-compare-cart";
 import { cn } from "@/lib/utils";
@@ -626,7 +626,9 @@ export default function RaceDetail() {
               </div>
               {registerHref && (
                 <Button size="lg" className="w-full font-semibold" asChild data-testid="button-register">
-                  <a href={registerHref} target="_blank" rel="noopener noreferrer nofollow">
+                  <a href={registerHref} target="_blank" rel="noopener noreferrer nofollow"
+                    onClick={() => { if (race.registrationUrl) trackRegistrationClick(race.id); }}
+                    onAuxClick={event => { if (event.button === 1 && race.registrationUrl) trackRegistrationClick(race.id); }}>
                     {race.registrationUrl ? "Check registration" : "Visit event website"} <ExternalLink className="ml-2 h-4 w-4" />
                   </a>
                 </Button>

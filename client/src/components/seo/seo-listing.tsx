@@ -34,6 +34,8 @@ interface SeoListingProps {
   testIdPrefix?: string;
   children?: ReactNode;
   toolbar?: ReactNode;
+  beforeRaces?: ReactNode;
+  raceDistance?: string;
 }
 
 export function SeoListing({
@@ -51,6 +53,8 @@ export function SeoListing({
   testIdPrefix = "seo",
   children,
   toolbar,
+  beforeRaces,
+  raceDistance,
 }: SeoListingProps) {
   const hasRaces = races.length > 0;
   return (
@@ -85,6 +89,7 @@ export function SeoListing({
               {toolbar}
             </div>
           )}
+          {beforeRaces && <div className="mb-8">{beforeRaces}</div>}
           {isLoading && (
             <p className="text-muted-foreground" data-testid={`${testIdPrefix}-loading`}>Loading races…</p>
           )}
@@ -92,7 +97,7 @@ export function SeoListing({
           {!isLoading && hasRaces && (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-testid={`${testIdPrefix}-list`}>
               {races.map(race => (
-                <RaceCard key={race.id} race={race} />
+                <RaceCard key={race.id} race={race} targetDistance={raceDistance} />
               ))}
             </div>
           )}

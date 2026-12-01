@@ -9,7 +9,7 @@ import { RaceAreaMap } from "@/components/race-area-map";
 import { useAuth } from "@/hooks/use-auth";
 import { setPendingAction } from "@/lib/pending-action";
 import { apiSubscribeToRaceGuide } from "@/lib/api";
-import { trackLead } from "@/lib/analytics";
+import { trackLead, trackRegistrationClick } from "@/lib/analytics";
 import { getRaceGuide, RACE_GUIDES, RACE_GUIDES_HREF, RACE_GUIDE_YEAR, raceGuideHeadline, raceGuideHref, raceGuideMapHref, relatedRaceGuides, type GuideRace, type RaceGuide } from "@shared/race-guides";
 import { raceDateLabel, stateRaceCalendarHref } from "@shared/race-program";
 
@@ -119,6 +119,7 @@ export function RaceGuidePage() {
         {races.length > 0 && <p className="mt-4 text-sm font-medium">{races.length} race listings across {cityNames.length} {cityNames.length === 1 ? "city" : "cities"}.</p>}
         <nav aria-label="On this page" className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-primary">
           <a href="#race-picks">Race picks</a>{prices.length > 0 && <a href="#entry-fees">Entry fees</a>}<a href="#race-map">Map</a><a href="#race-faq">FAQs</a>
+          {guide.slug === "florida" && <Link href="/state/florida/half-marathons">Florida half-marathon calendar</Link>}
         </nav>
       </header>
 
@@ -136,7 +137,8 @@ export function RaceGuidePage() {
             <p className="mt-3 leading-relaxed text-muted-foreground">{pick.reason}</p>
             <div className="mt-4 flex flex-wrap gap-3 text-sm font-medium text-primary">
               <Link className="underline" href={`/races/${pick.slug}`}>Race schedule</Link>
-              <a className="underline" href={pick.race.source} rel="noopener noreferrer">Official registration</a>
+              <a className="underline" href={pick.race.source} rel="noopener noreferrer"
+                onClick={() => trackRegistrationClick()} onAuxClick={event => { if (event.button === 1) trackRegistrationClick(); }}>Official registration</a>
             </div>
           </section>)}
         </div>}
@@ -154,7 +156,8 @@ export function RaceGuidePage() {
                     <Link href={`/races/${race.slug}`} className="font-semibold text-primary hover:underline">{race.name}</Link>
                     <p className="text-sm text-muted-foreground">{raceDateLabel(race.date)} · {race.city} · {race.distance}{race.surface && race.surface !== "Unknown" && ` · ${race.surface}`}{race.startTime && ` · ${race.startTime} local`}</p>
                   </div>
-                  <a href={race.source} rel="noopener noreferrer" className="text-sm font-medium text-primary underline" aria-label={`Official registration for ${race.name}`}>Official registration</a>
+                  <a href={race.source} rel="noopener noreferrer" className="text-sm font-medium text-primary underline" aria-label={`Official registration for ${race.name}`}
+                    onClick={() => trackRegistrationClick()} onAuxClick={event => { if (event.button === 1) trackRegistrationClick(); }}>Official registration</a>
                 </li>)}
               </ul>
             </section>;

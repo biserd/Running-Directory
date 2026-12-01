@@ -1,3 +1,5 @@
+import { HALF_MARATHON_CALENDARS } from "./half-marathon-calendars";
+
 /**
  * Curated "best of" listing configurations shared by client pages and server SSR.
  * Each entry maps a slug (under /best/:slug) to display copy plus a deterministic
@@ -7,6 +9,7 @@
 export type BestSearchParams = {
   state?: string;
   city?: string;
+  cities?: string[];
   distance?: string;
   surface?: string;
   terrain?: string;
@@ -45,13 +48,15 @@ export type BestConfig = {
 
 export const BEST_CONFIGS: Record<string, BestConfig> = {
   "beginner-half-marathons": {
-    title: "Best Beginner Half Marathons",
-    intro: "Flat, well-supported half marathons with generous time limits and walker-friendly courses — built for first-timers.",
+    title: "Best Half Marathons for Beginners",
+    intro: HALF_MARATHON_CALENDARS.beginner.intro,
     eyebrow: "Best for first-timers",
     search: { distance: "Half Marathon", minBeginnerScore: 70, sort: "beginner", limit: 30 },
     emptyBody: "We don't have enough beginner-friendly halves rated yet. Browse all half marathons and filter by beginner score.",
     related: [
       { label: "All half marathons", href: "/races?distance=Half+Marathon" },
+      { label: "Florida half-marathon calendar", href: "/state/florida/half-marathons" },
+      { label: "Calculate a target race pace", href: "/tools#pace-calculator" },
       { label: "Family-friendly 5Ks", href: "/best/family-friendly-5ks" },
       { label: "Cheap races", href: "/best/cheap-races" },
     ],
@@ -145,17 +150,6 @@ export const BEST_CONFIGS: Record<string, BestConfig> = {
       { label: "Browse all races", href: "/races" },
     ],
   },
-  "this-weekend": {
-    title: "Races This Weekend",
-    intro: "Last-minute races happening across the USA in the next 72 hours.",
-    eyebrow: "Last-minute",
-    search: { sort: "date", limit: 60 },
-    emptyBody: "No races this weekend in our database. Browse upcoming races.",
-    related: [
-      { label: "Price Watch", href: "/price-watch" },
-      { label: "Cheap races", href: "/best/cheap-races" },
-    ],
-  },
 };
 
 export const BEST_SLUGS = Object.keys(BEST_CONFIGS);
@@ -167,20 +161,4 @@ export function buildBestSearchQs(params: BestSearchParams): string {
     qs.set(k, String(v));
   }
   return qs.toString();
-}
-
-/**
- * Some "best of" pages need a dynamic date window (e.g. this-weekend = next 72 hours).
- * Returns a finalised search params object with date constraints injected for the slug.
- */
-export function resolveBestSearch(slug: string, cfg: BestConfig, now: Date = new Date()): BestSearchParams {
-  if (slug === "this-weekend") {
-    const start = new Date(now);
-    start.setHours(0, 0, 0, 0);
-    const end = new Date(start);
-    end.setDate(end.getDate() + 3);
-    const fmt = (d: Date) => d.toISOString().slice(0, 10);
-    return { ...cfg.search, dateFrom: fmt(start), dateTo: fmt(end) };
-  }
-  return cfg.search;
 }

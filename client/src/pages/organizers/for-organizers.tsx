@@ -4,6 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import { RaceSubmissionForm } from "@/components/seo/race-submission-form";
 import { Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { Building2, BarChart3, Pencil, Megaphone, ShieldCheck, Search, ArrowRight, Sparkles, Bell, Mail } from "lucide-react";
@@ -39,7 +40,7 @@ export default function ForOrganizersPage() {
           <div className="text-center mb-10">
             <Badge variant="secondary" className="mb-4" data-testid="badge-for-organizers">For race organizers</Badge>
             <h1 className="text-4xl md:text-5xl font-heading font-bold mb-4 leading-tight" data-testid="text-organizers-hero-title">
-              Claim your race listing for free
+              Claim or submit a running race
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto" data-testid="text-organizers-hero-sub">
               Find and verify your race to update registration links, entry fees and course details. Your organizer dashboard shows views, saves and registration clicks.
@@ -68,7 +69,7 @@ export default function ForOrganizersPage() {
                   {isError && <p className="p-4 text-sm text-destructive" role="status">Race search is temporarily unavailable. Try again or <Link href="/races" className="underline">browse the race calendar</Link>.</p>}
                   {!isFetching && !isError && (results || []).length === 0 && (
                     <p className="p-4 text-sm text-muted-foreground" data-testid="text-claim-search-empty">
-                      No matches. Try a different name, or <Link href="/contact" className="text-primary hover:underline">tell us about your race</Link>.
+                      No matches. Try a different name, or <a href="#submit-race" className="text-primary hover:underline">submit your race</a>.
                     </p>
                   )}
                   {!isFetching && (results || []).slice(0, 8).map((r) => (
@@ -83,12 +84,14 @@ export default function ForOrganizersPage() {
                 </div>
               )}
               <p className="text-xs text-muted-foreground mt-3">
-                Already claimed your race? <Link href="/organizers/dashboard" className="text-primary hover:underline" data-testid="link-go-dashboard">Go to your dashboard</Link>.
+                Missing from the calendar? <a href="#submit-race" className="text-primary underline">Submit a race</a>. Already claimed? <Link href="/organizers/dashboard" className="text-primary underline" data-testid="link-go-dashboard">Open your dashboard</Link>.
               </p>
             </CardContent>
           </Card>
         </div>
       </section>
+
+      <RaceSubmissionForm />
 
       <section className="py-16 bg-background">
         <div className="container mx-auto px-4 max-w-5xl">

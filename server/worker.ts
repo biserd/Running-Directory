@@ -77,6 +77,10 @@ app.use((req, res, next) => {
   next();
 });
 
+app.get("/best/this-weekend", (req, res) => {
+  res.redirect(301, `/this-weekend${new URL(req.originalUrl, "https://running.services").search}`);
+});
+
 app.use((req: ExpressRequest, res: ExpressResponse, next: NextFunction) => {
   const path = req.path;
   if (path.length > 1 && path.endsWith("/") && !path.startsWith("/api/")) {

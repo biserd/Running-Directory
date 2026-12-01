@@ -3,7 +3,10 @@ import { storage } from "./storage";
 import type { PageMeta } from "../client/src/entry-server";
 import { getStateName } from "@shared/states";
 import { DISTANCE_SLUG_TO_LABEL, isValidDistanceSlug, isValidMonthSlug, MONTH_NAMES as METRO_MONTH_NAMES, MONTH_SLUG_TO_NUM, buildMetroSlug } from "@shared/metro";
-import { BEST_CONFIGS, buildBestSearchQs, resolveBestSearch, type BestSearchParams } from "@shared/best-configs";
+import { BEST_CONFIGS, buildBestSearchQs, type BestSearchParams } from "@shared/best-configs";
+import { WEEKEND_CALENDAR_API, weekendState } from "@shared/race-weekend";
+import { loadWeekendCalendar } from "./race-weekend";
+import { DALLAS_FORT_WORTH_CITIES, HALF_MARATHON_CALENDARS } from "@shared/half-marathon-calendars";
 import { parseBlogPostSlug, blogPostHref } from "@shared/blog-months";
 import { computeRaceScore } from "@shared/race-score";
 import { canIndexRaceGuide, getRaceGuide, RACE_GUIDES, RACE_GUIDES_HREF, RACE_GUIDE_YEAR, raceGuideHeadline, raceGuideHref } from "@shared/race-guides";
@@ -15,8 +18,8 @@ type PrefetchFn = (queryClient: QueryClient, params: Record<string, string>) => 
 const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
 const defaultMeta: PageMeta = {
-  title: "running.services | Find the right race, not just the next race",
-  description: "A race decision engine for runners in the USA. Compare races by beginner, PR, value, vibe, and family scores so you can pick the right one for your goal.",
+  title: "U.S. Running Race Calendar | Compare Dates & Entry Fees",
+  description: "Find upcoming U.S. 5Ks, half marathons, marathons, and trail races. Compare dates, published entry fees, and course details before you register.",
   ogType: "website",
 };
 
@@ -1060,14 +1063,14 @@ const prefetchCompare: PrefetchFn = async () => ({
   noindex: true,
 });
 
-const prefetchThisWeekendPage: PrefetchFn = async (qc) => {
+const prefetchThisWeekendPage: PrefetchFn = async (qc, params) => {
+  const state = weekendState(params.state);
   try {
-    const list = await storage.getRacesThisWeekend();
-    qc.setQueryData(["/api/races/this-weekend"], list);
+    qc.setQueryData([WEEKEND_CALENDAR_API, state], await loadWeekendCalendar(state || undefined));
   } catch {}
   return {
-    title: "Races This Weekend | running.services",
-    description: "Every race happening in the USA in the next 72 hours. Last-minute signups, walk-up registrations, and last-call entries.",
+    title: "Running Races This Weekend | 5Ks & Half Marathons",
+    description: "Find U.S. 5K races, half marathons and other runs this Friday through Sunday. Filter by state, compare dates and check official registration.",
     ogType: "website",
     canonicalUrl: "https://running.services/this-weekend",
   };
@@ -1087,8 +1090,8 @@ const prefetchPriceWatch: PrefetchFn = async (qc) => {
 };
 
 const prefetchForOrganizers: PrefetchFn = async () => ({
-  title: "Claim Your Race Listing for Free | running.services",
-  description: "Claim your race listing for free. Update race details and see page views, saves, and registration clicks from runners.",
+  title: "Claim or Submit a Running Race | running.services",
+  description: "Find and claim your running race for free, or submit an event that’s missing from the U.S. calendar. Update fees and see registration clicks.",
   ogType: "website",
   canonicalUrl: "https://running.services/for-organizers",
 });
@@ -1377,9 +1380,12 @@ const prefetchCityDistance: PrefetchFn = async (qc, params) => {
     } as PageMeta;
   }
 
+  const dallasMetro = metroSlug === "dallas-tx" && distanceSlug === "half-marathons" && !monthSlug;
+  const calendar = dallasMetro ? HALF_MARATHON_CALENDARS["dallas-tx"] : undefined;
   const search: BestSearchParams = {
     state: metro.state.abbreviation,
-    city: metro.name,
+    city: dallasMetro ? undefined : metro.name,
+    cities: dallasMetro ? DALLAS_FORT_WORTH_CITIES : undefined,
     distance: distanceCfg.distance || undefined,
     surface: distanceCfg.surface || undefined,
     month: monthNum,
@@ -1387,15 +1393,7 @@ const prefetchCityDistance: PrefetchFn = async (qc, params) => {
     limit: 60,
   };
   const apiQs = buildBestSearchQs(search);
-  const races = await storage.getRacesAdvanced({
-    state: metro.state.abbreviation,
-    city: metro.name,
-    distance: distanceCfg.distance || undefined,
-    surface: distanceCfg.surface || undefined,
-    month: monthNum,
-    sort: "date",
-    limit: 60,
-  }).catch(() => []);
+  const races = await storage.getRacesAdvanced(search).catch(() => []);
   qc.setQueryData(["/api/races/search", apiQs], races);
 
   const monthLabel = monthNum ? METRO_MONTH_NAMES[monthNum] : null;
@@ -1403,10 +1401,10 @@ const prefetchCityDistance: PrefetchFn = async (qc, params) => {
   const url = monthSlug
     ? `${SITE_ORIGIN}/${metroSlug}/${distanceSlug}/${monthSlug.toLowerCase()}`
     : `${SITE_ORIGIN}/${metroSlug}/${distanceSlug}`;
-  const title = `${distanceCfg.plural} in ${metro.name}, ${metro.state.abbreviation}${titleSuffix} | running.services`;
-  const description = monthLabel
+  const title = calendar?.title ?? `${distanceCfg.plural} in ${metro.name}, ${metro.state.abbreviation}${titleSuffix} | running.services`;
+  const description = calendar?.intro ?? (monthLabel
     ? `${distanceCfg.plural} in ${metro.name} during ${monthLabel}. Sorted by date with deterministic 0–100 scores.`
-    : `Every ${distanceCfg.label.toLowerCase()} happening in or near ${metro.name}, ${metro.state.name}. Sorted by date with deterministic 0–100 scores.`;
+    : `Every ${distanceCfg.label.toLowerCase()} happening in or near ${metro.name}, ${metro.state.name}. Sorted by date with deterministic 0–100 scores.`);
 
   return {
     title,
@@ -1469,8 +1467,11 @@ const prefetchStateDistance: PrefetchFn = async (qc, params) => {
   qc.setQueryData(["/api/states", stateSlug, "cities"], cities);
 
   const url = `${SITE_ORIGIN}/state/${stateSlug}/${distanceSlug}`;
-  const title = `${distanceCfg.plural} in ${state.name} | running.services`;
-  const description = `Every ${distanceCfg.label.toLowerCase()} we track across ${state.name}, sorted by date.`;
+  const calendar = distanceSlug === "half-marathons" && (stateSlug === "florida" || stateSlug === "colorado")
+    ? HALF_MARATHON_CALENDARS[stateSlug]
+    : undefined;
+  const title = calendar?.title ?? `${distanceCfg.plural} in ${state.name} | running.services`;
+  const description = calendar?.intro ?? `Every ${distanceCfg.label.toLowerCase()} we track across ${state.name}, sorted by date.`;
 
   return {
     title,
@@ -1500,13 +1501,13 @@ const prefetchBest: PrefetchFn = async (qc, params) => {
       noindex: true,
     } as PageMeta;
   }
-  const search = resolveBestSearch(slug, cfg);
+  const search = cfg.search;
   const apiQs = buildBestSearchQs(search);
   const races = await storage.getRacesAdvanced(search as Parameters<typeof storage.getRacesAdvanced>[0]).catch(() => []);
   qc.setQueryData(["/api/races/search", apiQs], races);
 
   const url = `${SITE_ORIGIN}/best/${slug}`;
-  const title = `${cfg.title} | running.services`;
+  const title = slug === "beginner-half-marathons" ? HALF_MARATHON_CALENDARS.beginner.title : `${cfg.title} | running.services`;
   return {
     title,
     description: cfg.intro,
@@ -1759,6 +1760,9 @@ export function getSSRPrefetch(url: string): ((qc: QueryClient) => Promise<PageM
       route.paramNames.forEach((name, i) => {
         params[name] = match[i + 1];
       });
+      if (route.prefetch === prefetchThisWeekendPage) {
+        params.state = new URL(url, "https://running.services").searchParams.get("state") ?? "";
+      }
       return (qc: QueryClient) => route.prefetch(qc, params);
     }
   }

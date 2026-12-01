@@ -1,9 +1,12 @@
 import { useParams } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { SeoListing } from "@/components/seo/seo-listing";
+import { HalfMarathonComparison } from "@/components/seo/half-marathon-comparison";
+import { OrganizerCalendarCta } from "@/components/seo/organizer-calendar-cta";
 import { apiSearchRaces, buildRaceSearchQs } from "@/lib/api";
-import { BEST_CONFIGS, resolveBestSearch } from "@shared/best-configs";
+import { BEST_CONFIGS } from "@shared/best-configs";
 import type { Race } from "@shared/schema";
+import { HALF_MARATHON_CALENDARS } from "@shared/half-marathon-calendars";
 
 
 export default function BestPage() {
@@ -11,7 +14,7 @@ export default function BestPage() {
   const slug = params.slug;
   const cfg = BEST_CONFIGS[slug];
 
-  const search = cfg ? resolveBestSearch(slug, cfg) : null;
+  const search = cfg?.search;
   const apiQs = search ? buildRaceSearchQs(search) : "";
   const { data: races, isLoading } = useQuery<Race[]>({
     queryKey: ["/api/races/search", apiQs],
@@ -33,6 +36,7 @@ export default function BestPage() {
   }
 
   const list = races || [];
+  const beginner = slug === "beginner-half-marathons";
 
   return (
     <SeoListing
@@ -43,12 +47,16 @@ export default function BestPage() {
       races={list}
       isLoading={isLoading}
       relatedLinks={cfg.related}
+      beforeRaces={beginner && <HalfMarathonComparison calendar={HALF_MARATHON_CALENDARS.beginner} asOf={new Date().toISOString().slice(0, 10)} />}
+      raceDistance={beginner ? "Half Marathon" : undefined}
       emptyState={{
         title: "Not enough data yet",
         body: cfg.emptyBody,
       }}
       noindex={list.length === 0}
       testIdPrefix={`best-${slug}`}
-    />
+    >
+      {beginner && <OrganizerCalendarCta />}
+    </SeoListing>
   );
 }

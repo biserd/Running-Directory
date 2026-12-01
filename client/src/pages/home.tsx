@@ -71,7 +71,7 @@ export default function Home() {
               <h2 className="text-3xl font-heading font-bold mb-2" data-testid="text-this-weekend">
                 <CalendarRange className="inline-block mr-2 h-7 w-7" />Races this weekend
               </h2>
-              <p className="text-muted-foreground">Last-minute picks for the next 72 hours.</p>
+              <p className="text-muted-foreground">Find Friday through Sunday races by distance and state.</p>
             </div>
             <Button variant="ghost" asChild data-testid="link-all-this-weekend">
               <Link href="/this-weekend">See all <ArrowRight className="ml-2 h-4 w-4" /></Link>
@@ -135,10 +135,10 @@ export default function Home() {
               <h2 className="text-3xl font-heading font-bold mb-2" data-testid="text-beginner-heading">
                 <Smile className="inline-block mr-2 h-7 w-7" />Beginner-friendly half marathons
               </h2>
-              <p className="text-muted-foreground">Flat, gentle, welcoming half marathons for your first 13.1.</p>
+              <p className="text-muted-foreground">Compare course terrain, time limits, and walk policies before your first 13.1.</p>
             </div>
             <Button variant="ghost" asChild data-testid="link-all-beginner">
-              <Link href="/race-shopper/beginner">More first-timer picks <ArrowRight className="ml-2 h-4 w-4" /></Link>
+              <Link href="/best/beginner-half-marathons">More first-timer picks <ArrowRight className="ml-2 h-4 w-4" /></Link>
             </Button>
           </div>
           {beginnerLoading ? (
@@ -180,6 +180,11 @@ export default function Home() {
               </Link>
             ))}
           </div>
+          <nav aria-label="Featured half-marathon calendars" className="mt-5 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm font-medium text-primary">
+            <Link className="underline" href="/state/florida/half-marathons">Florida half marathons</Link>
+            <Link className="underline" href="/state/colorado/half-marathons">Colorado half marathons</Link>
+            <Link className="underline" href="/dallas-tx/half-marathons">Dallas–Fort Worth half marathons</Link>
+          </nav>
         </div>
       </section>
 

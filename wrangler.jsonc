@@ -39,6 +39,11 @@
       "name": "RACE_MCP_RATE_LIMITER",
       "namespace_id": "541108276",
       "simple": { "limit": 30, "period": 60 }
+    },
+    {
+      "name": "RACE_SUBMISSION_RATE_LIMITER",
+      "namespace_id": "541108277",
+      "simple": { "limit": 5, "period": 60 }
     }
   ],
   "vars": {

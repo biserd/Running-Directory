@@ -32,6 +32,7 @@ const KIND_META: Record<string, { label: string; icon: typeof Sparkles; color: s
   report: { label: "Market Report", icon: FileText, color: "text-blue-600" },
   api: { label: "API Access", icon: Cpu, color: "text-emerald-600" },
   sponsorship: { label: "Sponsorship", icon: Megaphone, color: "text-purple-600" },
+  race_submission: { label: "Race Submission", icon: FileText, color: "text-primary" },
 };
 
 function authHeader(adminKey: string): HeadersInit {
@@ -360,6 +361,7 @@ export default function AdminMonetizationPage() {
                   <option value="report">Reports</option>
                   <option value="api">API</option>
                   <option value="sponsorship">Sponsorship</option>
+                  <option value="race_submission">Race submission</option>
                 </select>
                 <select className="border rounded-md h-9 px-3 bg-background text-sm" value={filterStatus} onChange={(e) => setFilterStatus(e.target.value)} data-testid="select-filter-status">
                   <option value="pending">Pending</option>

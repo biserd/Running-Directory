@@ -2,7 +2,15 @@ query,intent,monthly volume,difficulty,target URL,status,current position,last c
 US running race calendar,find upcoming US races,,,https://running.services/races,live,,
 claim my race listing,race organizer listing management,,,https://running.services/for-organizers,live,,
 running race data API,developer data access,,,https://running.services/developers,live,,
-running races this weekend,find races on the upcoming weekend,,,https://running.services/this-weekend,live,,
+running races this weekend,find races on the upcoming weekend,210,15,https://running.services/this-weekend,live,,2026-11-30
+5K races this weekend,find a 5K on the upcoming weekend,880,10,https://running.services/this-weekend,live,,2026-11-30
+half marathons this weekend,find a half marathon on the upcoming weekend,480,10,https://running.services/this-weekend,live,,2026-11-30
+half marathons in Florida,compare upcoming Florida half marathons,1300,0,https://running.services/state/florida/half-marathons,live,,2026-11-30
+half marathons in Orlando Florida,find upcoming half marathons near Orlando,1000,0,https://running.services/orlando-fl/half-marathons,live,,2026-11-30
+half marathons in Colorado,compare road and trail half marathons in Colorado,1900,10,https://running.services/state/colorado/half-marathons,live,,2026-11-30
+best half marathons for beginners,choose a first half marathon by cutoff and terrain,110,9,https://running.services/best/beginner-half-marathons,live,,2026-11-30
+half marathons in Dallas Texas,compare upcoming Dallas–Fort Worth half marathons,2400,14,https://running.services/dallas-tx/half-marathons,live,,2026-11-30
+submit a running race,submit a missing event to the U.S. calendar,,,https://running.services/for-organizers,live,,2026-11-30
 best running races in 2027,compare curated U.S. state race guides and entry fees,,,https://running.services/race-guides/2027,live,,
 best New York running races 2027,compare curated New York races and entry fees,,,https://running.services/race-guides/2027/new-york,live,,
 best Florida running races 2027,compare curated Florida races and entry fees,,,https://running.services/race-guides/2027/florida,live,,

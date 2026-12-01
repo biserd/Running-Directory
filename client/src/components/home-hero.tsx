@@ -74,10 +74,10 @@ export function HomeHero() {
       <div className="container relative z-10 px-4 mx-auto py-14 md:py-20">
         <div className="text-center max-w-4xl mx-auto mb-8">
           <h1 className="font-heading font-extrabold text-4xl md:text-6xl tracking-tight mb-4" data-testid="text-hero-headline">
-            Find the right race.
+            Find and compare U.S. running races
           </h1>
           <p className="text-lg md:text-xl text-slate-200 leading-relaxed" data-testid="text-hero-subheadline">
-            Not just the next race. Compare every USA race by goal, weather, vibe, price, and difficulty — backed by real data, not hype.
+            Find upcoming 5Ks, half marathons, marathons, and trail races. Compare dates, published entry fees, and course details before you register.
           </p>
         </div>
 

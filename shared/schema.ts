@@ -709,6 +709,7 @@ export type RaceSearchFilters = {
   q?: string;
   state?: string;
   city?: string;
+  cities?: string[];
   cityId?: number;
   distance?: string;
   distances?: string[];

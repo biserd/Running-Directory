@@ -1,6 +1,8 @@
 import type { Express, Request, Response, NextFunction } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
+import { loadWeekendCalendar } from "./race-weekend";
+import { WEEKEND_CALENDAR_API, weekendState } from "@shared/race-weekend";
 import { refreshRaceData } from "./ingestion/pipeline";
 import { fetchRacesByState } from "./ingestion/runsignup";
 import { sendMagicLinkEmail, sendAdminNewUserNotification, sendClaimVerificationEmail, sendFeaturedRequestAdminNotification } from "./email";
@@ -836,6 +838,8 @@ export async function registerRoutes(
     q: optStr,
     state: optStr,
     city: optStr,
+    cities: z.string().max(450).transform(value => value.split(",").map(city => city.trim()).filter(Boolean))
+      .pipe(z.array(z.string().max(80)).max(30)).optional(),
     cityId: optInt,
     distance: optStr,
     distances: z.union([z.string(), z.array(z.string())]).optional().transform(v => v == null ? undefined : Array.isArray(v) ? v : v.split(",").filter(Boolean)),
@@ -913,6 +917,11 @@ export async function registerRoutes(
     const state = (req.query.state as string) || undefined;
     const list = await storage.getRacesThisWeekend(state);
     res.json(list);
+  });
+
+  app.get(WEEKEND_CALENDAR_API, async (req, res) => {
+    const state = typeof req.query.state === "string" ? weekendState(req.query.state) : "";
+    res.json(await loadWeekendCalendar(state || undefined));
   });
 
   app.get("/api/races/price-increase-soon", async (req, res) => {

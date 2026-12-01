@@ -179,48 +179,6 @@ function RaceListItem({ race, secondary }: { race: RaceLite; secondary?: React.R
   );
 }
 
-export const ThisWeekendPage = () => {
-  const { data, isLoading } = useQuery<RaceLite[]>({
-    queryKey: ["/api/races/this-weekend"],
-    queryFn: async () => {
-      const res = await fetch("/api/races/this-weekend");
-      if (!res.ok) throw new Error("failed");
-      return res.json();
-    },
-  });
-  const races = data || [];
-  return (
-    <Layout>
-      <section className="py-12 md:py-16 bg-background">
-        <div className="container mx-auto px-4 max-w-4xl">
-          <div className="mb-8">
-            <h1 className="text-3xl md:text-5xl font-heading font-bold mb-3" data-testid="text-coming-soon-title">Races This Weekend</h1>
-            <p className="text-muted-foreground text-lg max-w-2xl" data-testid="text-coming-soon-description">
-              Every race happening across the USA in the next 72 hours. Last-minute signups, walk-up registrations, and last-call entries.
-            </p>
-          </div>
-          {isLoading && <p className="text-muted-foreground" data-testid="text-loading">Loading races…</p>}
-          {!isLoading && races.length === 0 && (
-            <Card>
-              <CardContent className="p-8 text-center text-muted-foreground" data-testid="text-empty-this-weekend">
-                No races in our database for the next 72 hours right now. Check back tomorrow, or browse upcoming races.
-                <div className="mt-4">
-                  <Button asChild data-testid="button-browse-races"><Link href="/races"><Calendar className="mr-2 h-4 w-4" /> Browse all races</Link></Button>
-                </div>
-              </CardContent>
-            </Card>
-          )}
-          {races.length > 0 && (
-            <div className="space-y-3" data-testid="list-this-weekend">
-              {races.map(r => <RaceListItem key={r.id} race={r} />)}
-            </div>
-          )}
-        </div>
-      </section>
-    </Layout>
-  );
-};
-
 export const PriceWatchPage = () => {
   const { data, isLoading } = useQuery<RaceLite[]>({
     queryKey: ["/api/races/price-increase-soon", { days: 21, limit: 30 }],

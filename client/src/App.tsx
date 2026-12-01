@@ -1,4 +1,4 @@
-import { Switch, Route } from "wouter";
+import { Redirect, Switch, Route } from "wouter";
 import { QueryClientProvider, QueryClient, HydrationBoundary, DehydratedState } from "@tanstack/react-query";
 import { queryClient as defaultQueryClient } from "./lib/queryClient";
 import { Toaster } from "@/components/ui/toaster";
@@ -44,7 +44,8 @@ import FavoritesPage from "@/pages/favorites";
 import AlertsPage from "@/pages/alerts";
 import RaceShopperPage from "@/pages/race-shopper";
 import ComparePage from "@/pages/compare";
-import { ThisWeekendPage, PriceWatchPage } from "@/pages/coming-soon";
+import { PriceWatchPage } from "@/pages/coming-soon";
+import ThisWeekendPage from "@/pages/this-weekend";
 import ForOrganizersPage from "@/pages/organizers/for-organizers";
 import OrganizerDashboardPage from "@/pages/organizers/dashboard";
 import OrganizerDetailPage from "@/pages/organizers/detail";
@@ -112,6 +113,7 @@ function AppRouter() {
       <Route path="/shopper" component={RaceShopperPage} />
       <Route path="/compare" component={ComparePage} />
       <Route path="/this-weekend" component={ThisWeekendPage} />
+      <Route path="/best/this-weekend"><Redirect to="/this-weekend" /></Route>
       <Route path="/price-watch" component={PriceWatchPage} />
       <Route path="/organizers/dashboard" component={OrganizerDashboardPage} />
       <Route path="/organizers/:slug" component={OrganizerDetailPage} />

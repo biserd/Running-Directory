@@ -505,7 +505,7 @@ function FilterRail({
           <Link href="/best/family-friendly-5ks" className="text-primary hover:underline" data-testid="link-best-family-5ks">Family-friendly 5Ks</Link>
           <Link href="/best/charity-races" className="text-primary hover:underline" data-testid="link-best-charity">Charity races</Link>
           <Link href="/best/scenic-10ks" className="text-primary hover:underline" data-testid="link-best-scenic-10ks">Scenic 10Ks</Link>
-          <Link href="/best/this-weekend" className="text-primary hover:underline" data-testid="link-best-this-weekend">Races this weekend</Link>
+          <Link href="/this-weekend" className="text-primary hover:underline" data-testid="link-best-this-weekend">Races this weekend</Link>
         </div>
       </div>
     </div>
@@ -723,7 +723,9 @@ export default function RacesSearchPage() {
           {calendarPage === 1 && <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-primary">
             <Link href={raceGuide ? raceGuideHref(raceGuide.slug) : RACE_GUIDES_HREF} className="underline">{RACE_GUIDE_YEAR} {raceGuide ? `${raceGuide.name} race guide` : "race guides by state"}</Link>
             {!stateData && <Link href="/races/usa" className="underline">Browse the state calendars</Link>}
-            <Link href="/for-organizers" className="underline">Claim your race listing</Link>
+            <Link href="/for-organizers#claim-search-input" className="underline">Claim your race listing</Link>
+            {" or "}
+            <Link href="/for-organizers#submit-race" className="underline">submit a missing race</Link>
           </div>}
         </div>
 

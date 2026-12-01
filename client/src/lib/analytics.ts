@@ -11,8 +11,14 @@ function trackEvent(name: string, params: Record<string, string>) {
   });
 }
 
-export function trackLead(kind: "race_claim" | "pro" | "report" | "api" | "sponsorship" | "race_guide_alert") {
+export function trackLead(kind: "race_claim" | "pro" | "report" | "api" | "sponsorship" | "race_guide_alert" | "race_submission") {
   trackEvent("generate_lead", { lead_type: kind });
+  if (kind === "api") trackEvent("api_key_request", {});
+  if (kind === "race_submission") trackEvent("race_submission", {});
+}
+
+export function trackRegistrationClick(raceId?: number) {
+  trackEvent("race_registration_click", raceId ? { race_id: String(raceId) } : {});
 }
 
 export function trackClaimVerified(method: "domain_match" | "email_link") {
