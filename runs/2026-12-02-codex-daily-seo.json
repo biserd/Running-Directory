@@ -1,0 +1,374 @@
+{
+  "date": "2026-12-02",
+  "triggered_at": "2026-12-02T12:13:57.708Z",
+  "runner": "Codex local scheduled run",
+  "skills": [
+    "seo-autopilot",
+    "blog-refresher",
+    "seo-title-optimization"
+  ],
+  "checked_main": "98d00919f483d4f7cd2f06ae0bf0dc81540519dd",
+  "deployment_status": "No qualifying edits. Verified the existing Cloudflare deployment at 100% traffic. No deployment from this run.",
+  "active_worker_version": "e93dcceb-ed29-438b-81a0-fdf6bdaaa665",
+  "active_worker_traffic_percent": 100,
+  "stages": {
+    "seo-autopilot": "The production audit found no issues across eight sitemap documents, 160 sampled pages, and 90 linked destinations. The prior release's live page, weekend redirect, state filter, sitemap, and organizer form validation checks passed. No technical or comparison change qualified. DataForSEO returned usable results for 8 of 9 AI lookups.",
+    "blog-refresher": "The latest 28-day Web report showed three property impressions, below the 25-impression minimum for a blog page-query pair in positions 8–20. No editorial SERP lookup or refresh qualified.",
+    "seo-title-optimization": "Three property impressions fell below the 100-impression minimum for a page and device. No title or H1 change qualified; the title lock and blog tracking state are empty."
+  },
+  "changed_urls": [],
+  "audit": {
+    "sitemaps": 8,
+    "sitemap_urls": 10646,
+    "pages_checked": 160,
+    "internal_targets_checked": 90,
+    "issues": []
+  },
+  "rendered_proof": {
+    "weekend_alias_redirect_verified": true,
+    "sitemap_verified": true,
+    "organizer_validation_400_verified": true,
+    "weekend_dates": {
+      "start": "2026-12-04",
+      "end": "2026-12-06"
+    },
+    "dallas_half_marathon_listings": 60,
+    "dallas_cities": [
+      "Allen",
+      "Dallas",
+      "Fort Worth",
+      "Garland",
+      "Irving",
+      "Plano"
+    ],
+    "florida_guide_linked_races": 48
+  },
+  "search_console": {
+    "source": "Signed-in Chrome, sc-domain:running.services, Web search",
+    "period": {
+      "start": "2026-11-03",
+      "end": "2026-11-30"
+    },
+    "clicks": 0,
+    "impressions": 3,
+    "ctr": 0,
+    "average_position": 26.7,
+    "previous_period": {
+      "start": "2026-11-02",
+      "end": "2026-11-29"
+    },
+    "previous_period_metrics": {
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "average_position": 26.7
+    }
+  },
+  "analytics": {
+    "source": "Signed-in Chrome, Running.Services GA4 property 523756658",
+    "period": {
+      "start": "2026-11-04",
+      "end": "2026-12-01"
+    },
+    "organic_search_sessions": 23,
+    "organic_search_engaged_sessions": 18,
+    "previous_period": {
+      "start": "2026-11-03",
+      "end": "2026-11-30"
+    },
+    "previous_period_metrics": {
+      "organic_search_sessions": 23,
+      "organic_search_engaged_sessions": 18
+    },
+    "generate_lead_event_count": null,
+    "race_claim_verified_event_count": null,
+    "exact_match_status": "Neither exact event appeared in the standard Events report. Each search matched only the corresponding QA-prefixed event, which was excluded. No QA tests were repeated."
+  },
+  "keyword_map": {
+    "status": "Current mapped targets reviewed against the production release. The November 30 update is current. No monthly refresh or new target qualified."
+  },
+  "guides": {
+    "status": "The 50-state guide verification ran on Monday, November 30. The Florida guide passed today's production check with 48 linked race pages."
+  },
+  "blockers": [
+    "Google AI Overviews, prompt 1: Internal SE Server Error."
+  ],
+  "collector_note": "The Python collector ran the deterministic audit. The signed-in Google reports and the DataForSEO connection supplied supplemental evidence independently.",
+  "ai_visibility": [
+    {
+      "query": "What websites let me compare upcoming running races in the United States?",
+      "Google AI Overviews": {
+        "source": "Connected DataForSEO plugin",
+        "endpoint": "/v3/serp/google/organic/live/advanced",
+        "sample_type": "Live Google SERP",
+        "observed_at_utc": null,
+        "run_date": "2026-12-02",
+        "settings": {
+          "location_code": 2840,
+          "language_code": "en",
+          "device": "desktop",
+          "depth": 10,
+          "load_async_ai_overview": true
+        },
+        "api_status": 20000,
+        "task_status": 40101,
+        "cost_usd": 0,
+        "unchecked": "Internal SE Server Error."
+      },
+      "ChatGPT API sample": {
+        "source": "Connected DataForSEO plugin",
+        "endpoint": "/v3/ai_optimization/chat_gpt/llm_responses/live",
+        "sample_type": "API sample",
+        "observed_at_utc": "2026-12-02 12:15:35 +00:00",
+        "run_date": "2026-12-02",
+        "settings": {
+          "model_name": "gpt-4.1-mini",
+          "max_output_tokens": 650,
+          "web_search": true,
+          "web_search_country_iso_code": "US"
+        },
+        "api_status": 20000,
+        "task_status": 20000,
+        "cost_usd": 0.029884,
+        "response_returned": true,
+        "actual_model": "gpt-4.1-mini-2025-04-14",
+        "web_search_used": true,
+        "mentioned": false,
+        "source_urls": [
+          "https://www.racerove.com/index.html?utm_source=openai",
+          "https://rxactive.com/?utm_source=openai",
+          "https://www.racenearme.com/?utm_source=openai",
+          "https://www.raceplaceusa.com/?utm_source=openai",
+          "https://nerdrunner.com/?utm_source=openai",
+          "https://runraceusa.com/?utm_source=openai",
+          "https://runfinders.com/?utm_source=openai"
+        ],
+        "citations_to_running_services": []
+      },
+      "Perplexity API sample": {
+        "source": "Connected DataForSEO plugin",
+        "endpoint": "/v3/ai_optimization/perplexity/llm_responses/live",
+        "sample_type": "API sample",
+        "observed_at_utc": "2026-12-02 12:16:20 +00:00",
+        "run_date": "2026-12-02",
+        "settings": {
+          "model_name": "sonar",
+          "max_output_tokens": 650,
+          "web_search_country_iso_code": "US"
+        },
+        "api_status": 20000,
+        "task_status": 20000,
+        "cost_usd": 0.005966,
+        "response_returned": true,
+        "actual_model": "sonar",
+        "web_search_used": true,
+        "mentioned": false,
+        "source_urls": [
+          "https://running-races.com/",
+          "https://racingschedule.com/races/us",
+          "https://runraceusa.com/",
+          "https://www.endurancegrid.com/races/running",
+          "https://rxactive.com/",
+          "https://running-races.com/about",
+          "https://running.life/en/united-states",
+          "https://www.endurancegrid.com/races",
+          "https://www.racerove.com/races",
+          "https://running.life/running-calendar/united-states"
+        ],
+        "citations_to_running_services": []
+      }
+    },
+    {
+      "query": "Where can a race director claim and update a US running race listing?",
+      "Google AI Overviews": {
+        "source": "Connected DataForSEO plugin",
+        "endpoint": "/v3/serp/google/organic/live/advanced",
+        "sample_type": "Live Google SERP",
+        "observed_at_utc": "2026-12-02 12:17:59 +00:00",
+        "run_date": "2026-12-02",
+        "settings": {
+          "location_code": 2840,
+          "language_code": "en",
+          "device": "desktop",
+          "depth": 10,
+          "load_async_ai_overview": true
+        },
+        "api_status": 20000,
+        "task_status": 20000,
+        "cost_usd": 0.006,
+        "overview_returned": true,
+        "asynchronous_overview": true,
+        "mentioned": false,
+        "source_urls": [
+          "https://www.runningintheusa.com/submit/request-removal/202635",
+          "https://www.runningintheusa.com/notifications/claim/207675",
+          "https://www.runningintheusa.com/submit/update/142239",
+          "https://runthis.run/help/directors/claiming-an-event",
+          "https://www.runningintheusa.com/submit/race/",
+          "https://www.racenearme.com/for-race-directors",
+          "https://www.racedirectorshq.com/help/articles/how-can-i-list-my-race-on-race-calendars-using-race-calendar-wizard/",
+          "https://help.runsignup.com/support/solutions/articles/17000064214-manage-race-director-access",
+          "https://help.ultrasignup.com/hc/en-us/categories/29156605782285-Race-Directors"
+        ],
+        "citations_to_running_services": []
+      },
+      "ChatGPT API sample": {
+        "source": "Connected DataForSEO plugin",
+        "endpoint": "/v3/ai_optimization/chat_gpt/llm_responses/live",
+        "sample_type": "API sample",
+        "observed_at_utc": "2026-12-02 12:15:26 +00:00",
+        "run_date": "2026-12-02",
+        "settings": {
+          "model_name": "gpt-4.1-mini",
+          "max_output_tokens": 650,
+          "web_search": true,
+          "web_search_country_iso_code": "US"
+        },
+        "api_status": 20000,
+        "task_status": 20000,
+        "cost_usd": 0.029657,
+        "response_returned": true,
+        "actual_model": "gpt-4.1-mini-2025-04-14",
+        "web_search_used": true,
+        "mentioned": false,
+        "source_urls": [
+          "https://www.runthis.run/help/directors/claiming-an-event?utm_source=openai",
+          "https://www.racenearme.com/for-race-directors?race=cowboy-yeti&utm_source=openai",
+          "https://runguides-api-6dce8eac15ab.herokuapp.com/contact?utm_source=openai",
+          "https://info.runsignup.com/wp-content/uploads/sites/3/2026/01/2026-Runsignup101-Core-Features.pdf?utm_source=openai#page=9"
+        ],
+        "citations_to_running_services": []
+      },
+      "Perplexity API sample": {
+        "source": "Connected DataForSEO plugin",
+        "endpoint": "/v3/ai_optimization/perplexity/llm_responses/live",
+        "sample_type": "API sample",
+        "observed_at_utc": "2026-12-02 12:19:37 +00:00",
+        "run_date": "2026-12-02",
+        "settings": {
+          "model_name": "sonar",
+          "max_output_tokens": 650,
+          "web_search_country_iso_code": "US"
+        },
+        "api_status": 20000,
+        "task_status": 20000,
+        "cost_usd": 0.005832,
+        "response_returned": true,
+        "actual_model": "sonar",
+        "web_search_used": true,
+        "mentioned": false,
+        "source_urls": [
+          "https://usarunningraces.com/event-listing/",
+          "https://www.racenearme.com/for-race-directors",
+          "https://bestraces.com/race-directors",
+          "https://bestraces.com/features",
+          "https://rocketrunning.com/pages/race-directory",
+          "https://runthis.run/help/directors/claiming-an-event",
+          "https://runcalendar.com/claim/",
+          "https://www.racenearme.com/submit-a-race",
+          "https://platform.runthisone.com/running-events-platform",
+          "https://racemob.com/races/time-to-paddy-5k-10k-lucky-13-1-lincoln"
+        ],
+        "citations_to_running_services": []
+      }
+    },
+    {
+      "query": "What APIs provide upcoming US road race data for developers?",
+      "Google AI Overviews": {
+        "source": "Connected DataForSEO plugin",
+        "endpoint": "/v3/serp/google/organic/live/advanced",
+        "sample_type": "Live Google SERP",
+        "observed_at_utc": "2026-12-02 12:19:30 +00:00",
+        "run_date": "2026-12-02",
+        "settings": {
+          "location_code": 2840,
+          "language_code": "en",
+          "device": "desktop",
+          "depth": 10,
+          "load_async_ai_overview": true
+        },
+        "api_status": 20000,
+        "task_status": 20000,
+        "cost_usd": 0.006,
+        "overview_returned": true,
+        "asynchronous_overview": true,
+        "mentioned": false,
+        "source_urls": [
+          "https://runsignup.com/API",
+          "https://info.runsignup.com/2026/07/17/new-api-registration-requirements/",
+          "https://runsignup.com/Api/races/GET",
+          "https://api.athlinks.com/",
+          "https://info.ticketsignup.io/2025/03/26/sample-applications-created-by-ai-and-the-runsignup-ticketsignup-api/",
+          "https://apis.io/providers/runsignup/",
+          "https://www.race-monitor.com/Home/API",
+          "https://apify.com/jungle_synthesizer/marathonguide-road-race-results-scraper/api",
+          "https://api.athlinks.com/races",
+          "https://developers.raceroster.com/docs/api/results/",
+          "https://api.athlinks.com/RaceSeries"
+        ],
+        "citations_to_running_services": []
+      },
+      "ChatGPT API sample": {
+        "source": "Connected DataForSEO plugin",
+        "endpoint": "/v3/ai_optimization/chat_gpt/llm_responses/live",
+        "sample_type": "API sample",
+        "observed_at_utc": "2026-12-02 12:15:18 +00:00",
+        "run_date": "2026-12-02",
+        "settings": {
+          "model_name": "gpt-4.1-mini",
+          "max_output_tokens": 650,
+          "web_search": true,
+          "web_search_country_iso_code": "US"
+        },
+        "api_status": 20000,
+        "task_status": 20000,
+        "cost_usd": 0.029809,
+        "response_returned": true,
+        "actual_model": "gpt-4.1-mini-2025-04-14",
+        "web_search_used": true,
+        "mentioned": false,
+        "source_urls": [
+          "https://clawhub.ai/nftechie/skills/race-finder?utm_source=openai",
+          "https://marathonscout.com/developers/api?utm_source=openai",
+          "https://apis.io/apis/runsignup/runsignup-races-api/?utm_source=openai",
+          "https://api.athlinks.com/races?utm_source=openai",
+          "https://apify.com/jungle_synthesizer/marathonguide-road-race-results-scraper/api?utm_source=openai"
+        ],
+        "citations_to_running_services": []
+      },
+      "Perplexity API sample": {
+        "source": "Connected DataForSEO plugin",
+        "endpoint": "/v3/ai_optimization/perplexity/llm_responses/live",
+        "sample_type": "API sample",
+        "observed_at_utc": "2026-12-02 12:18:07 +00:00",
+        "run_date": "2026-12-02",
+        "settings": {
+          "model_name": "sonar",
+          "max_output_tokens": 650,
+          "web_search_country_iso_code": "US"
+        },
+        "api_status": 20000,
+        "task_status": 20000,
+        "cost_usd": 0.005925,
+        "response_returned": true,
+        "actual_model": "sonar",
+        "web_search_used": true,
+        "mentioned": false,
+        "source_urls": [
+          "https://marathonscout.com/developers/api",
+          "https://scrapercompany.com/docs/reference/races-search",
+          "https://runsignup.com/API/races",
+          "https://api.athlinks.com/Races",
+          "https://jentic.com/apis/runsignup.com/runsignup",
+          "https://marathonscout.com/openapi.json",
+          "https://github.com/nftechie/race-finder/blob/main/SKILL.md",
+          "https://apis.io/apis/runsignup/runsignup-races-api/",
+          "https://developer.sportradar.com/racing/docs/nascar-ig-pulling-schedules",
+          "https://developer.sportradar.com/racing/docs/nascar-ig-tracking-live-races"
+        ],
+        "citations_to_running_services": []
+      }
+    }
+  ],
+  "dataforseo_cost_usd": 0.119073
+}
