@@ -198,7 +198,7 @@ ${sitemaps.map(s => `  <sitemap><loc>${BASE_URL}${s}</loc></sitemap>`).join("\n"
       const now = new Date();
       const { BEST_CONFIGS } = await import("@shared/best-configs");
       const { BLOG_DISTANCE_SLUGS, blogPostHref, monthNumToSlug, rollingMonths } = await import("@shared/blog-months");
-      const { DISTANCE_SLUG_TO_LABEL } = await import("@shared/metro");
+      const { DISTANCE_SLUG_TO_LABEL, REGIONAL_RACE_CALENDARS } = await import("@shared/metro");
       const [upcoming, states, metros, series] = await Promise.all([
         storage.getUpcomingRaceIndex(SITEMAP_MAX),
         storage.getStates(),
@@ -232,6 +232,12 @@ ${sitemaps.map(s => `  <sitemap><loc>${BASE_URL}${s}</loc></sitemap>`).join("\n"
         const matching = upcoming.filter(race =>
           (!config.distance || race.distance === config.distance || race.distanceOptions.includes(config.distance)) &&
           (!config.surface || race.surface === config.surface));
+        for (const [path, scope] of Object.entries(REGIONAL_RACE_CALENDARS)) {
+          if (!path.endsWith(`/${distanceSlug}`)) continue;
+          const cities = new Set(scope.cities.map(city => city.toLowerCase()));
+          const regional = matching.filter(race => race.state === scope.state && cities.has(race.city.toLowerCase()));
+          if (regional.length >= 5) entries.add(`/${path}`);
+        }
         const countsByDate = new Map<string, number>();
         for (const race of matching) {
           if (!race.date) continue;

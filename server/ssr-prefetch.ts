@@ -2,11 +2,11 @@ import { QueryClient } from "@tanstack/react-query";
 import { storage } from "./storage";
 import type { PageMeta } from "../client/src/entry-server";
 import { getStateName } from "@shared/states";
-import { DISTANCE_SLUG_TO_LABEL, isValidDistanceSlug, isValidMonthSlug, MONTH_NAMES as METRO_MONTH_NAMES, MONTH_SLUG_TO_NUM, buildMetroSlug } from "@shared/metro";
+import { DISTANCE_SLUG_TO_LABEL, isValidDistanceSlug, isValidMonthSlug, MONTH_NAMES as METRO_MONTH_NAMES, MONTH_SLUG_TO_NUM, buildMetroSlug, NYC_FIVE_K_CALENDAR, regionalRaceCalendar } from "@shared/metro";
 import { BEST_CONFIGS, buildBestSearchQs, type BestSearchParams } from "@shared/best-configs";
 import { WEEKEND_CALENDAR_API, weekendState } from "@shared/race-weekend";
 import { loadWeekendCalendar } from "./race-weekend";
-import { DALLAS_FORT_WORTH_CITIES, HALF_MARATHON_CALENDARS } from "@shared/half-marathon-calendars";
+import { DALLAS_FORT_WORTH_CITIES, HALF_MARATHON_CALENDARS, halfMarathonCalendarFor } from "@shared/half-marathon-calendars";
 import { parseBlogPostSlug, blogPostHref } from "@shared/blog-months";
 import { computeRaceScore } from "@shared/race-score";
 import { canIndexRaceGuide, getRaceGuide, RACE_GUIDES, RACE_GUIDES_HREF, RACE_GUIDE_YEAR, raceGuideHeadline, raceGuideHref } from "@shared/race-guides";
@@ -1381,11 +1381,13 @@ const prefetchCityDistance: PrefetchFn = async (qc, params) => {
   }
 
   const dallasMetro = metroSlug === "dallas-tx" && distanceSlug === "half-marathons" && !monthSlug;
-  const calendar = dallasMetro ? HALF_MARATHON_CALENDARS["dallas-tx"] : undefined;
+  const cities = regionalRaceCalendar(metroSlug, distanceSlug)?.cities ?? (dallasMetro ? DALLAS_FORT_WORTH_CITIES : undefined);
+  const calendar = distanceSlug === "half-marathons" && !monthSlug ? halfMarathonCalendarFor(metroSlug) : undefined;
+  const nycFiveK = metroSlug === "new-york-ny" && distanceSlug === "5k-races" && !monthSlug ? NYC_FIVE_K_CALENDAR : undefined;
   const search: BestSearchParams = {
     state: metro.state.abbreviation,
-    city: dallasMetro ? undefined : metro.name,
-    cities: dallasMetro ? DALLAS_FORT_WORTH_CITIES : undefined,
+    city: cities ? undefined : metro.name,
+    cities,
     distance: distanceCfg.distance || undefined,
     surface: distanceCfg.surface || undefined,
     month: monthNum,
@@ -1401,8 +1403,8 @@ const prefetchCityDistance: PrefetchFn = async (qc, params) => {
   const url = monthSlug
     ? `${SITE_ORIGIN}/${metroSlug}/${distanceSlug}/${monthSlug.toLowerCase()}`
     : `${SITE_ORIGIN}/${metroSlug}/${distanceSlug}`;
-  const title = calendar?.title ?? `${distanceCfg.plural} in ${metro.name}, ${metro.state.abbreviation}${titleSuffix} | running.services`;
-  const description = calendar?.intro ?? (monthLabel
+  const title = calendar?.title ?? nycFiveK?.title ?? `${distanceCfg.plural} in ${metro.name}, ${metro.state.abbreviation}${titleSuffix} | running.services`;
+  const description = calendar?.intro ?? nycFiveK?.intro ?? (monthLabel
     ? `${distanceCfg.plural} in ${metro.name} during ${monthLabel}. Sorted by date with deterministic 0–100 scores.`
     : `Every ${distanceCfg.label.toLowerCase()} happening in or near ${metro.name}, ${metro.state.name}. Sorted by date with deterministic 0–100 scores.`);
 
@@ -1467,9 +1469,7 @@ const prefetchStateDistance: PrefetchFn = async (qc, params) => {
   qc.setQueryData(["/api/states", stateSlug, "cities"], cities);
 
   const url = `${SITE_ORIGIN}/state/${stateSlug}/${distanceSlug}`;
-  const calendar = distanceSlug === "half-marathons" && (stateSlug === "florida" || stateSlug === "colorado")
-    ? HALF_MARATHON_CALENDARS[stateSlug]
-    : undefined;
+  const calendar = distanceSlug === "half-marathons" ? halfMarathonCalendarFor(stateSlug) : undefined;
   const title = calendar?.title ?? `${distanceCfg.plural} in ${state.name} | running.services`;
   const description = calendar?.intro ?? `Every ${distanceCfg.label.toLowerCase()} we track across ${state.name}, sorted by date.`;
 

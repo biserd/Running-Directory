@@ -110,6 +110,156 @@ export const HALF_MARATHON_CALENDARS = {
       { label: "2027 Colorado race guide and map", href: "/race-guides/2027/colorado" },
     ],
   },
+  "new-york": {
+    title: "Half Marathons in New York | Statewide Race Calendar",
+    intro: "Find upcoming New York half marathons by date, from the NYC boroughs to the Finger Lakes and western New York. Compare courses, start locations, and entry rules to choose a 13.1-mile race.",
+    heading: "Compare NYC and upstate half marathons",
+    advice: "Check the entry route before planning travel. Some NYC races use drawings or guaranteed-entry programs. Point-to-point races such as Wineglass also need a plan for getting to the start.",
+    checkedOn: "2026-12-06",
+    examples: [
+      {
+        name: "United Airlines NYC Half",
+        city: "Brooklyn to Manhattan, NY",
+        date: "2027-03-21",
+        source: "https://prod.nyrr.org/races-and-events/2027/2027-united-airlines-nyc-half",
+        course: "Point-to-point road race starting in Brooklyn and finishing in Central Park.",
+        registration: "The general drawing application window has closed. Check NYRR for current charity and other guaranteed-entry options.",
+      },
+      {
+        name: "NYCRUNS Brooklyn Experience Half Marathon",
+        city: "Brooklyn, NY",
+        date: "2027-04-25",
+        source: "https://nycruns.com/race/nycruns-brooklyn-experience-half-marathon",
+        course: "Brooklyn road race with its own race-week expo and entry process through NYCRUNS.",
+      },
+      {
+        name: "RBC Brooklyn Half",
+        city: "Brooklyn, NY",
+        date: "2027-05-15",
+        source: "https://prod.nyrr.org/races-and-events/2027/2027-rbc-brooklyn-half",
+        course: "Road course through Prospect Park with a finish on the Coney Island boardwalk.",
+        registration: "NYRR publishes separate drawing and guaranteed-entry routes for this race.",
+      },
+      {
+        name: "Wegmans Wineglass Half Marathon",
+        city: "Campbell to Corning, NY",
+        date: "2027-10-03",
+        source: "https://www.wineglassmarathon.com/races/wegmans-wineglass-half-marathon/",
+        course: "Point-to-point road course from Campbell to Market Street in Corning.",
+        registration: "Check the organizer’s race-morning transportation instructions for the start in Campbell.",
+      },
+    ],
+    links: [
+      { label: "2027 New York race guide and map", href: "/race-guides/2027/new-york" },
+      { label: "NYC 5K calendar", href: "/new-york-ny/5k-races" },
+      { label: "Half-marathon pace calculator", href: "/tools#pace-calculator" },
+    ],
+  },
+  "los-angeles-ca": {
+    title: "Los Angeles Half Marathons | Dates & Race Calendar",
+    intro: "Find upcoming half marathons in Los Angeles, Pasadena, Long Beach, and nearby cities. Compare start locations, course terrain, and registration requirements before choosing a race.",
+    heading: "Compare Los Angeles–area half-marathon courses",
+    advice: "Check which city hosts the start and where you finish before booking your stay. Pasadena, Century City, and Long Beach have different race-morning travel and parking arrangements.",
+    checkedOn: "2026-12-06",
+    examples: [
+      {
+        name: "Rose Bowl Half Marathon",
+        city: "Pasadena, CA",
+        date: "2027-01-17",
+        source: "https://www.mccourtfoundation.org/event/rose-bowl-half-5k/faqs/",
+        course: "Road race in Pasadena with a finish inside the Rose Bowl stadium.",
+        cutoff: "4 hours from the last start-line crossing",
+      },
+      {
+        name: "LA Charity Half Marathon",
+        city: "Los Angeles, CA",
+        date: "2027-03-07",
+        source: "https://www.mccourtfoundation.org/join-now/",
+        course: "Point-to-point course from Dodger Stadium to Avenue of the Stars. The route is slightly longer than 13.1 miles.",
+        registration: "Entry is through fundraising for an official charity partner.",
+      },
+      {
+        name: "2XU Long Beach Half Marathon",
+        city: "Long Beach, CA",
+        date: "2027-10-03",
+        source: "https://www.runlongbeach.com/half-marathon",
+        course: "Urban road course with oceanfront sections and a Long Beach start and finish.",
+      },
+    ],
+    links: [
+      { label: "All California half marathons", href: "/state/california/half-marathons" },
+      { label: "2027 California race guide and map", href: "/race-guides/2027/california" },
+      { label: "Half-marathon pace calculator", href: "/tools#pace-calculator" },
+    ],
+  },
+  "philadelphia-pa": {
+    title: "Half Marathons in Philadelphia | Race Calendar",
+    intro: "Compare upcoming Philadelphia-area half marathons, from downtown road courses to the Wissahickon trails and suburban park loops. Check the course surface and the specific half-marathon entry before registering.",
+    heading: "Compare Philly road and trail half marathons",
+    advice: "Downtown road races and the Wissahickon trail course call for different pacing and footwear. Check the start address, course support, and distance before deciding.",
+    checkedOn: "2026-12-06",
+    examples: [
+      {
+        name: "Saucony Love Run Philly Half Marathon",
+        city: "Philadelphia, PA",
+        date: "2027-03-21",
+        source: "https://www.loverunphilly.com/half-marathon",
+        course: "City road course starting and finishing near the Philadelphia Museum of Art.",
+      },
+      {
+        name: "Philadelphia Trail Half Marathon",
+        city: "Philadelphia, PA",
+        date: "2027-04-10",
+        source: "https://ultrasignup.com/register.aspx?did=140609",
+        course: "Trail half marathon through Wissahickon Valley Park.",
+      },
+      {
+        name: "Philadelphia Distance Run",
+        city: "Philadelphia, PA",
+        date: "2027-09-19",
+        source: "https://www.philadelphiadistancerun.com/",
+        course: "Road half marathon with a separately registered 5K at the same event.",
+      },
+    ],
+    links: [
+      { label: "2027 Pennsylvania race guide and map", href: "/race-guides/2027/pennsylvania" },
+      { label: "Half marathons for first-timers", href: "/best/beginner-half-marathons" },
+    ],
+  },
+  "boston-ma": {
+    title: "Half Marathons Near Boston | Race Calendar",
+    intro: "Find upcoming half marathons in Boston and nearby Massachusetts communities, including North Shore races. Compare downtown and coastal courses, dates, and start locations.",
+    heading: "Compare Boston and North Shore half marathons",
+    advice: "Check where the course starts before picking a hotel or planning public transit. Downtown Boston and the North Shore are separate race destinations.",
+    checkedOn: "2026-12-06",
+    examples: [
+      {
+        name: "Marblehead Half Marathon",
+        city: "Marblehead, MA",
+        date: "2027-04-11",
+        source: "https://runsignup.com/Race/MA/Marblehead/MarbleheadHalfMarathon",
+        course: "North Shore road half marathon in Marblehead.",
+      },
+      {
+        name: "Twin Lights Half Marathon",
+        city: "Gloucester, MA",
+        date: "2027-05-02",
+        source: "https://www.yukanrun.com/twin-lights-half-marathon",
+        course: "Coastal road course with seashore views along much of the route.",
+      },
+      {
+        name: "Boston’s Run To Remember",
+        city: "Boston, MA",
+        date: "2027-05-30",
+        source: "https://www.runreg.com/13677",
+        course: "Boston road race with separate half-marathon and five-mile entries.",
+      },
+    ],
+    links: [
+      { label: "2027 Massachusetts race guide and map", href: "/race-guides/2027/massachusetts" },
+      { label: "Half marathons for first-timers", href: "/best/beginner-half-marathons" },
+    ],
+  },
   "dallas-tx": {
     title: "Half Marathons in Dallas–Fort Worth | Race Calendar",
     intro: "Find upcoming half marathons in Dallas, Fort Worth, Irving, and nearby North Texas cities. Compare dates and courses across the metro, including which side of town each race starts on.",
@@ -180,7 +330,13 @@ export type HalfMarathonCalendar = {
   heading: string;
   advice: string;
   examples: HalfMarathonExample[];
+  checkedOn?: string;
 };
+
+export function halfMarathonCalendarFor(slug: string) {
+  if (slug === "beginner" || !Object.hasOwn(HALF_MARATHON_CALENDARS, slug)) return undefined;
+  return HALF_MARATHON_CALENDARS[slug as Exclude<keyof typeof HALF_MARATHON_CALENDARS, "beginner">];
+}
 
 export const DALLAS_FORT_WORTH_CITIES = [
   "Dallas", "Fort Worth", "Irving", "Arlington", "Plano", "Frisco", "Denton", "Garland",

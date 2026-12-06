@@ -10,7 +10,7 @@ export function HalfMarathonComparison({ calendar, asOf }: { calendar: HalfMarat
   return <section className="space-y-3" aria-labelledby="course-comparison">
     <h2 id="course-comparison" className="font-heading text-2xl font-bold">{calendar.heading}</h2>
     <p className="max-w-3xl text-muted-foreground">{calendar.advice}</p>
-    <p className="text-sm text-muted-foreground">Organizer sources checked {raceDateLabel(HALF_MARATHON_FACTS_CHECKED)}. Check the organizer before paying or making travel plans.</p>
+    <p className="text-sm text-muted-foreground">Organizer sources checked {raceDateLabel(calendar.checkedOn ?? HALF_MARATHON_FACTS_CHECKED)}. Check the organizer before paying or making travel plans.</p>
     <div className="grid gap-4 md:grid-cols-2">
       {examples.map(race => {
         const fee = race.fee && race.fee.through >= asOf ? race.fee : undefined;

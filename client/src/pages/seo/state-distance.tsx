@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { SeoListing } from "@/components/seo/seo-listing";
 import { HalfMarathonComparison } from "@/components/seo/half-marathon-comparison";
 import { OrganizerCalendarCta } from "@/components/seo/organizer-calendar-cta";
-import { HALF_MARATHON_CALENDARS } from "@shared/half-marathon-calendars";
+import { halfMarathonCalendarFor } from "@shared/half-marathon-calendars";
 import { apiGetCitiesByState, apiGetState, apiSearchRaces, buildRaceSearchQs } from "@/lib/api";
 import { buildMetroSlug, DISTANCE_SLUG_TO_LABEL, DISTANCE_SLUGS, isValidDistanceSlug } from "@shared/metro";
 import { MapPin } from "lucide-react";
@@ -83,9 +83,7 @@ export default function StateDistancePage() {
     .map(([slug, cfg]) => ({ label: `${cfg.plural} in ${state.name}`, href: `/state/${stateSlug}/${slug}` }));
 
   const citySlugs = new Map(cities?.map(city => [city.name.trim().toLowerCase(), city.slug]));
-  const calendar = distanceSlug === "half-marathons" && (stateSlug === "florida" || stateSlug === "colorado")
-    ? HALF_MARATHON_CALENDARS[stateSlug]
-    : undefined;
+  const calendar = distanceSlug === "half-marathons" ? halfMarathonCalendarFor(stateSlug) : undefined;
   const cityCounts = new Map<string, { name: string; count: number }>();
   for (const race of list) {
     const name = race.city?.trim();

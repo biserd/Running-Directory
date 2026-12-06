@@ -41,6 +41,38 @@ export const DISTANCE_SLUG_TO_LABEL: Record<string, { distance: string; surface?
 
 export const DISTANCE_SLUGS = Object.keys(DISTANCE_SLUG_TO_LABEL);
 
+export const REGIONAL_RACE_CALENDARS = {
+  "los-angeles-ca/half-marathons": {
+    state: "CA",
+    cities: ["Los Angeles", "Pasadena", "Long Beach", "Santa Monica", "Glendale", "Burbank", "Venice", "San Pedro", "Culver City", "Manhattan Beach", "Redondo Beach", "Torrance", "Signal Hill"],
+  },
+  "philadelphia-pa/half-marathons": {
+    state: "PA",
+    cities: ["Philadelphia", "Wayne", "King of Prussia", "Conshohocken", "Norristown", "Media", "Bensalem", "Newtown", "Yardley", "Washington Crossing"],
+  },
+  "boston-ma/half-marathons": {
+    state: "MA",
+    cities: ["Boston", "Cambridge", "Somerville", "Quincy", "Newton", "Marblehead", "Salem", "Beverly", "Manchester-by-the-Sea", "Gloucester", "Ipswich", "Newburyport"],
+  },
+  "new-york-ny/5k-races": {
+    state: "NY",
+    cities: ["New York", "New York City", "Manhattan", "Brooklyn", "Queens", "Bronx", "The Bronx", "Staten Island", "Flushing", "Woodhaven", "Forest Hills", "Jackson Heights", "Corona", "Astoria", "Bayside", "Far Rockaway", "Rockaway Beach", "Long Island City", "Jamaica"],
+  },
+} satisfies Record<string, { state: string; cities: string[] }>;
+
+export function regionalRaceCalendar(metro: string, distance: string) {
+  const key = `${metro}/${distance}`;
+  return Object.hasOwn(REGIONAL_RACE_CALENDARS, key)
+    ? REGIONAL_RACE_CALENDARS[key as keyof typeof REGIONAL_RACE_CALENDARS]
+    : undefined;
+}
+
+export const NYC_FIVE_K_CALENDAR = {
+  name: "5K Races in NYC",
+  title: "5K Races in NYC | Five-Borough Race Calendar",
+  intro: "Find upcoming 5K races across New York City. Compare dates and start locations by borough, from Central Park and Prospect Park to Queens, the Bronx, and Staten Island. Check the organizer’s registration status before making plans.",
+};
+
 export function isValidDistanceSlug(slug: string): boolean {
   return slug in DISTANCE_SLUG_TO_LABEL;
 }

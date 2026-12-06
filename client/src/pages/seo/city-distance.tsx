@@ -4,7 +4,7 @@ import { SeoListing } from "@/components/seo/seo-listing";
 import { FeaturedSlot } from "@/components/seo/featured-slot";
 import { HalfMarathonComparison } from "@/components/seo/half-marathon-comparison";
 import { OrganizerCalendarCta } from "@/components/seo/organizer-calendar-cta";
-import { DALLAS_FORT_WORTH_CITIES, HALF_MARATHON_CALENDARS } from "@shared/half-marathon-calendars";
+import { DALLAS_FORT_WORTH_CITIES, halfMarathonCalendarFor } from "@shared/half-marathon-calendars";
 import { apiSearchRaces, buildRaceSearchQs } from "@/lib/api";
 import {
   DISTANCE_SLUG_TO_LABEL,
@@ -14,6 +14,8 @@ import {
   MONTH_NAMES,
   MONTH_SLUG_TO_NUM,
   MONTH_SLUGS,
+  NYC_FIVE_K_CALENDAR,
+  regionalRaceCalendar,
 } from "@shared/metro";
 import type { Race, City, State } from "@shared/schema";
 
@@ -42,12 +44,15 @@ export default function CityDistancePage() {
   const stateAbbr = metro?.state?.abbreviation;
   const cityName = metro?.city?.name;
   const dallasMetro = metroSlug === "dallas-tx" && distanceSlug === "half-marathons" && !monthSlug;
-  const calendar = dallasMetro ? HALF_MARATHON_CALENDARS["dallas-tx"] : undefined;
+  const region = regionalRaceCalendar(metroSlug, distanceSlug);
+  const cities = region?.cities ?? (dallasMetro ? DALLAS_FORT_WORTH_CITIES : undefined);
+  const calendar = distanceSlug === "half-marathons" && !monthSlug ? halfMarathonCalendarFor(metroSlug) : undefined;
+  const nycFiveK = metroSlug === "new-york-ny" && distanceSlug === "5k-races";
 
   const searchParams = {
     state: stateAbbr,
-    city: dallasMetro ? undefined : cityName,
-    cities: dallasMetro ? DALLAS_FORT_WORTH_CITIES : undefined,
+    city: cities ? undefined : cityName,
+    cities,
     distance: distanceCfg?.distance || undefined,
     surface: distanceCfg?.surface || undefined,
     month: monthNum,
@@ -117,8 +122,13 @@ export default function CityDistancePage() {
 
   const monthLabel = monthNum ? MONTH_NAMES[monthNum] : null;
   const titleSuffix = monthLabel ? ` in ${monthLabel}` : "";
-  const title = dallasMetro ? "Half Marathons in Dallas–Fort Worth" : `${distanceCfg.plural} in ${metro.city.name}, ${metro.state.abbreviation}${titleSuffix}`;
-  const intro = calendar?.intro ?? (monthLabel
+  const place = metroSlug === "boston-ma" && distanceSlug === "half-marathons"
+    ? "near Boston"
+    : `in ${metro.city.name}, ${metro.state.abbreviation}`;
+  const title = dallasMetro ? "Half Marathons in Dallas–Fort Worth"
+    : nycFiveK ? `${NYC_FIVE_K_CALENDAR.name}${titleSuffix}`
+    : `${distanceCfg.plural} ${place}${titleSuffix}`;
+  const intro = calendar?.intro ?? (nycFiveK && !monthLabel ? NYC_FIVE_K_CALENDAR.intro : undefined) ?? (monthLabel
     ? `Every ${distanceCfg.label.toLowerCase()} happening in or near ${metro.city.name} during ${monthLabel}. Sorted by date with deterministic 0–100 scores so you can pick the right one for your goal.`
     : `Every ${distanceCfg.label.toLowerCase()} happening in or near ${metro.city.name}, ${metro.state.name}. Sorted by date with deterministic 0–100 scores so you can pick the right one for your goal.`);
 
@@ -128,6 +138,10 @@ export default function CityDistancePage() {
 
   const relatedLinks = [
     ...(calendar?.links ?? []),
+    ...(nycFiveK && !monthLabel ? [
+      { label: "2027 New York race guide and map", href: "/race-guides/2027/new-york" },
+      { label: "New York half-marathon calendar", href: "/state/new-york/half-marathons" },
+    ] : []),
     ...(metroSlug === "orlando-fl" && distanceSlug === "half-marathons" && !monthSlug
       ? [{ label: "2027 Florida race guide and map", href: "/race-guides/2027/florida" }] : []),
     ...otherDistances,
@@ -184,11 +198,11 @@ export default function CityDistancePage() {
       </div>
       <div className="text-xs">
         <Link
-          href={`/races?state=${metro.state.abbreviation}&city=${encodeURIComponent(metro.city.name)}${distanceCfg.distance ? `&distance=${encodeURIComponent(distanceCfg.distance)}` : ""}${distanceCfg.surface ? `&surface=${encodeURIComponent(distanceCfg.surface)}` : ""}${monthNum ? `&month=${monthNum}` : ""}`}
+          href={`/races?state=${metro.state.abbreviation}${region ? "" : `&city=${encodeURIComponent(metro.city.name)}`}${distanceCfg.distance ? `&distance=${encodeURIComponent(distanceCfg.distance)}` : ""}${distanceCfg.surface ? `&surface=${encodeURIComponent(distanceCfg.surface)}` : ""}${monthNum ? `&month=${monthNum}` : ""}`}
           className="text-primary hover:underline"
           data-testid="link-open-in-search"
         >
-          Open in race search for full filters →
+          {region ? `Browse all ${metro.state.name} races with filters` : "Open in race search for full filters"} →
         </Link>
       </div>
     </div>
@@ -210,7 +224,7 @@ export default function CityDistancePage() {
       relatedLinks={relatedLinks}
       toolbar={toolbar}
       beforeRaces={calendar && <HalfMarathonComparison calendar={calendar} asOf={new Date().toISOString().slice(0, 10)} />}
-      raceDistance={calendar ? "Half Marathon" : undefined}
+      raceDistance={calendar ? "Half Marathon" : nycFiveK ? "5K" : undefined}
       emptyState={{
         title: monthLabel ? `No ${distanceCfg.plural} in ${monthLabel}` : `No ${distanceCfg.plural} listed yet`,
         body: monthLabel

@@ -120,6 +120,13 @@ export function RaceGuidePage() {
         <nav aria-label="On this page" className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-primary">
           <a href="#race-picks">Race picks</a>{prices.length > 0 && <a href="#entry-fees">Entry fees</a>}<a href="#race-map">Map</a><a href="#race-faq">FAQs</a>
           {guide.slug === "florida" && <Link href="/state/florida/half-marathons">Florida half-marathon calendar</Link>}
+          {guide.slug === "california" && <Link href="/los-angeles-ca/half-marathons">Los Angeles half-marathon calendar</Link>}
+          {guide.slug === "new-york" && <>
+            <Link href="/state/new-york/half-marathons">New York half-marathon calendar</Link>
+            <Link href="/new-york-ny/5k-races">NYC 5K calendar</Link>
+          </>}
+          {guide.slug === "pennsylvania" && <Link href="/philadelphia-pa/half-marathons">Philadelphia half-marathon calendar</Link>}
+          {guide.slug === "massachusetts" && <Link href="/boston-ma/half-marathons">Boston half-marathon calendar</Link>}
         </nav>
       </header>
 
