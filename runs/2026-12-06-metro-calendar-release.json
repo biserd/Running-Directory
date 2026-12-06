@@ -1,0 +1,198 @@
+{
+  "date": "2026-12-06",
+  "runner": "Codex manual race calendar release",
+  "commit": "71aa7ad567224838c9ec9e93fb10dfea924f11ec",
+  "previous_worker_version": "e93dcceb-ed29-438b-81a0-fdf6bdaaa665",
+  "active_worker_version": "406f6608-7d7f-44d8-8d17-802a64b47dd2",
+  "active_worker_traffic_percent": 100,
+  "changed_urls": [
+    {
+      "url": "https://running.services/los-angeles-ca/half-marathons",
+      "title": "Los Angeles Half Marathons | Dates & Race Calendar",
+      "linked_races_before": 33,
+      "linked_races_after": 60,
+      "canonical_and_indexable_verified": true,
+      "indexing_request": "accepted"
+    },
+    {
+      "url": "https://running.services/state/new-york/half-marathons",
+      "title": "Half Marathons in New York | Statewide Race Calendar",
+      "linked_races_before": 60,
+      "linked_races_after": 60,
+      "canonical_and_indexable_verified": true,
+      "indexing_request": "quota_exceeded"
+    },
+    {
+      "url": "https://running.services/philadelphia-pa/half-marathons",
+      "title": "Half Marathons in Philadelphia | Race Calendar",
+      "linked_races_before": 1,
+      "linked_races_after": 6,
+      "canonical_and_indexable_verified": true,
+      "indexing_request": "submission_error"
+    },
+    {
+      "url": "https://running.services/boston-ma/half-marathons",
+      "title": "Half Marathons Near Boston | Race Calendar",
+      "linked_races_before": 0,
+      "linked_races_after": 14,
+      "canonical_and_indexable_verified": true,
+      "indexing_request": "accepted"
+    },
+    {
+      "url": "https://running.services/new-york-ny/5k-races",
+      "title": "5K Races in NYC | Five-Borough Race Calendar",
+      "linked_races_before": 4,
+      "linked_races_after": 60,
+      "canonical_and_indexable_verified": true,
+      "indexing_request": "quota_exceeded"
+    }
+  ],
+  "sitemap": {
+    "url": "https://running.services/sitemap-seo.xml",
+    "all_five_listed": true,
+    "search_console_submission": "accepted"
+  },
+  "guide_cross_links_verified": true,
+  "catalog": {
+    "inserted": 10,
+    "updated_canonical_editions": 2,
+    "public_api_verified": 12,
+    "records": [
+      {
+        "url": "https://running.services/races/saucony-love-run-philly-half-marathon-philadelphia-pa",
+        "name": "Saucony Love Run Philly Half Marathon",
+        "city": "Philadelphia",
+        "state": "PA",
+        "date": "2027-03-21",
+        "organizer_source": "https://www.loverunphilly.com/half-marathon",
+        "operation": "inserted"
+      },
+      {
+        "url": "https://running.services/races/philadelphia-trail-marathon-half-marathon-philadelphia-pa",
+        "name": "Philadelphia Trail Marathon & Half Marathon",
+        "city": "Philadelphia",
+        "state": "PA",
+        "date": "2027-04-10",
+        "organizer_source": "https://ultrasignup.com/register.aspx?did=140609",
+        "operation": "inserted"
+      },
+      {
+        "url": "https://running.services/races/philly-half-marathon",
+        "name": "Dietz & Watson Philadelphia Half Marathon",
+        "city": "Philadelphia",
+        "state": "PA",
+        "date": "2027-11-20",
+        "organizer_source": "https://www.philadelphiamarathon.com/races/half-marathon/",
+        "operation": "updated_existing"
+      },
+      {
+        "url": "https://running.services/races/bostons-run-to-remember-boston-ma",
+        "name": "Boston’s Run To Remember",
+        "city": "Boston",
+        "state": "MA",
+        "date": "2027-05-30",
+        "organizer_source": "https://www.runreg.com/13677",
+        "operation": "inserted"
+      },
+      {
+        "url": "https://running.services/races/harborside-half-marathon-5k-newburyport-ma",
+        "name": "Harborside Half Marathon & 5K",
+        "city": "Newburyport",
+        "state": "MA",
+        "date": "2027-11-14",
+        "organizer_source": "https://harborsidehalf.com/race-details/",
+        "operation": "updated_existing"
+      },
+      {
+        "url": "https://running.services/races/nycruns-frozen-penguin-5k-new-york-ny",
+        "name": "NYCRUNS Frozen Penguin 5K",
+        "city": "New York",
+        "state": "NY",
+        "date": "2027-01-10",
+        "organizer_source": "https://nycruns.com/race/nycruns-frozen-penguin-5k",
+        "operation": "inserted"
+      },
+      {
+        "url": "https://running.services/races/nycruns-frozen-pigeon-5k-brooklyn-ny",
+        "name": "NYCRUNS Frozen Pigeon 5K",
+        "city": "Brooklyn",
+        "state": "NY",
+        "date": "2027-01-16",
+        "organizer_source": "https://nycruns.com/race/nycruns-frozen-pigeon-5k",
+        "operation": "inserted"
+      },
+      {
+        "url": "https://running.services/races/nycruns-frozen-bonsai-5k-brooklyn-ny",
+        "name": "NYCRUNS Frozen Bonsai 5K",
+        "city": "Brooklyn",
+        "state": "NY",
+        "date": "2027-03-06",
+        "organizer_source": "https://nycruns.com/race/nycruns-frozen-bonsai-5k",
+        "operation": "inserted"
+      },
+      {
+        "url": "https://running.services/races/nycruns-prospect-park-5k-brooklyn-ny",
+        "name": "NYCRUNS Prospect Park 5K Benefiting CAMBA",
+        "city": "Brooklyn",
+        "state": "NY",
+        "date": "2027-04-11",
+        "organizer_source": "https://nycruns.com/race/nycruns-prospect-park-5k",
+        "operation": "inserted"
+      },
+      {
+        "url": "https://running.services/races/nycruns-lousy-t-shirt-5k-brooklyn-ny",
+        "name": "NYCRUNS Lousy T-Shirt Race 5K",
+        "city": "Brooklyn",
+        "state": "NY",
+        "date": "2027-06-15",
+        "organizer_source": "https://nycruns.com/race/nycruns-lousy-t-shirt-race",
+        "operation": "inserted"
+      },
+      {
+        "url": "https://running.services/races/nycruns-queens-ice-cream-social-5k-10k-flushing-ny",
+        "name": "NYCRUNS Queens Ice Cream Social 5K & 10K",
+        "city": "Flushing",
+        "state": "NY",
+        "date": "2027-06-26",
+        "organizer_source": "https://nycruns.com/race/nycruns-queens-ice-cream-social-5k-10k",
+        "operation": "inserted"
+      },
+      {
+        "url": "https://running.services/races/nycruns-brooklyn-ice-cream-social-5k-brooklyn-ny",
+        "name": "NYCRUNS Brooklyn Ice Cream Social 5K",
+        "city": "Brooklyn",
+        "state": "NY",
+        "date": "2027-07-24",
+        "organizer_source": "https://nycruns.com/race/nycruns-brooklyn-ice-cream-social-5k",
+        "operation": "inserted"
+      }
+    ]
+  },
+  "checks": [
+    "Exact-commit TypeScript",
+    "Cloudflare client and server build",
+    "Wrangler dry run",
+    "Catalog insert, prior edition, duplicate and claim guard fixture",
+    "Production API, server-rendered headings, canonical and robots metadata",
+    "Sitemap eligibility and guide links"
+  ],
+  "dataforseo_spent_usd": 0,
+  "indexing_follow_up": {
+    "automation": "running-services-daily-seo",
+    "enabled": "2026-12-07 through 2026-12-09",
+    "next_scheduled_local": "2026-12-07T07:15:00-05:00",
+    "pending": [
+      "https://running.services/philadelphia-pa/half-marathons",
+      "https://running.services/new-york-ny/5k-races",
+      "https://running.services/state/new-york/half-marathons"
+    ],
+    "note": "Search Console rejected two requests against the daily quota and reported a submission error for Philadelphia. Repeat only the outstanding requests under Google’s quota."
+  },
+  "post_release_audit": {
+    "sitemaps": 8,
+    "sitemap_urls": 10127,
+    "pages_checked": 160,
+    "internal_targets_checked": 90,
+    "issues": []
+  }
+}
