@@ -1,0 +1,172 @@
+{
+  "date": "2026-12-08",
+  "triggered_at": "2026-12-08T12:11:50.587Z",
+  "runner": "Codex local scheduled run",
+  "skills": [
+    "seo-autopilot",
+    "blog-refresher",
+    "seo-title-optimization"
+  ],
+  "checked_main": "71aa7ad567224838c9ec9e93fb10dfea924f11ec",
+  "deployment_status": "No site edits qualified. The active regional release was verified at 100% traffic.",
+  "active_worker_version": "406f6608-7d7f-44d8-8d17-802a64b47dd2",
+  "active_worker_traffic_percent": 100,
+  "stages": {
+    "seo-autopilot": "The live audit found no crawl or metadata issues in the sample. All five regional calendars, twelve updated race listings, sitemap entries and guide links passed. Search Console accepted all three remaining indexing requests. Reused the recorded weekly DataForSEO batch. No technical issue or comparison page qualified.",
+    "blog-refresher": "The complete 28-day Web search report showed thirteen sitewide impressions. That is below the minimum of 25 impressions for a blog page and query with an average position of 8–20. No refresh qualified.",
+    "seo-title-optimization": "Thirteen sitewide impressions are below the 100-impression minimum for a page and device. No title or H1 edit qualified. History showed no pending title measurements or tracked blog edits."
+  },
+  "changed_urls": [],
+  "audit": {
+    "sitemaps": 8,
+    "sitemap_urls": 9978,
+    "pages_checked": 160,
+    "internal_targets_checked": 90,
+    "issues": []
+  },
+  "regional_release_live": {
+    "calendar_pages": [
+      {
+        "path": "/los-angeles-ca/half-marathons",
+        "title": "Los Angeles Half Marathons | Dates &amp; Race Calendar",
+        "linkedRaces": 60
+      },
+      {
+        "path": "/state/new-york/half-marathons",
+        "title": "Half Marathons in New York | Statewide Race Calendar",
+        "linkedRaces": 60
+      },
+      {
+        "path": "/philadelphia-pa/half-marathons",
+        "title": "Half Marathons in Philadelphia | Race Calendar",
+        "linkedRaces": 6
+      },
+      {
+        "path": "/boston-ma/half-marathons",
+        "title": "Half Marathons Near Boston | Race Calendar",
+        "linkedRaces": 13
+      },
+      {
+        "path": "/new-york-ny/5k-races",
+        "title": "5K Races in NYC | Five-Borough Race Calendar",
+        "linkedRaces": 60
+      }
+    ],
+    "updated_race_listings_verified": 12,
+    "sitemap_verified": true,
+    "guide_links_verified": true
+  },
+  "search_console": {
+    "source": "Signed-in Chrome, sc-domain:running.services, Web search",
+    "period": {
+      "start": "2026-11-09",
+      "end": "2026-12-06"
+    },
+    "clicks": 0,
+    "impressions": 13,
+    "ctr": 0,
+    "average_position": 59.9,
+    "previous_run": {
+      "start": "2026-11-08",
+      "end": "2026-12-05",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "average_position": 43.6
+    }
+  },
+  "ga4": {
+    "source": "Signed-in Chrome, Running.Services property 523756658",
+    "period": {
+      "start": "2026-11-10",
+      "end": "2026-12-07"
+    },
+    "organic_search_sessions": 22,
+    "organic_search_engaged_sessions": 16,
+    "previous_run": {
+      "start": "2026-11-09",
+      "end": "2026-12-06",
+      "organic_search_sessions": 23,
+      "organic_search_engaged_sessions": 17
+    },
+    "events": {
+      "generate_lead": {
+        "status": "No exact matching row",
+        "count": null
+      },
+      "race_claim_verified": {
+        "status": "No exact matching row",
+        "count": null
+      },
+      "excluded_qa_rows": [
+        "qa_generate_lead",
+        "qa_race_claim_verified"
+      ],
+      "note": "The report filters showed QA events only. Real conversion behavior could not be verified from these rows and no test events were generated."
+    }
+  },
+  "dataforseo": {
+    "weekly_batch_id": "2026-12-07",
+    "status": "Reused the completed batch with unchecked requests",
+    "record": "runs/2026-12-07-dataforseo-weekly.json",
+    "new_paid_requests": 0,
+    "new_confirmed_spend_usd": 0,
+    "rolling_ceiling_usd": 4.75,
+    "rolling_committed_usd": 0.286608,
+    "rolling_pending_reservations_usd": 0.006,
+    "rolling_available_usd": 4.463392
+  },
+  "keyword_map": {
+    "last_reviewed": "2026-11-30",
+    "monthly_review_due": false,
+    "updated": false,
+    "new_comparison_page": false
+  },
+  "state_guides": {
+    "weekly_review_completed": "2026-12-07",
+    "record": "runs/2026-12-07-codex-daily-seo.json"
+  },
+  "indexing_follow_up": {
+    "status": "complete",
+    "pending_urls": [],
+    "sitemap_url": "https://running.services/sitemap-seo.xml",
+    "sitemap_submitted_on": "2026-12-06",
+    "previously_accepted": [
+      "https://running.services/los-angeles-ca/half-marathons",
+      "https://running.services/boston-ma/half-marathons"
+    ],
+    "requests": [
+      {
+        "url": "https://running.services/philadelphia-pa/half-marathons",
+        "live_http": 200,
+        "live_self_canonical": true,
+        "live_index_eligible": true,
+        "before": "Discovered - currently not indexed",
+        "submission": "accepted",
+        "confirmation": "Indexing requested. URL was added to a priority crawl queue."
+      },
+      {
+        "url": "https://running.services/new-york-ny/5k-races",
+        "live_http": 200,
+        "live_self_canonical": true,
+        "live_index_eligible": true,
+        "before": "Discovered - currently not indexed",
+        "submission": "accepted",
+        "confirmation": "Indexing requested. URL was added to a priority crawl queue."
+      },
+      {
+        "url": "https://running.services/state/new-york/half-marathons",
+        "live_http": 200,
+        "live_self_canonical": true,
+        "live_index_eligible": true,
+        "before": "Discovered - currently not indexed",
+        "submission": "accepted",
+        "confirmation": "Indexing requested. URL was added to a priority crawl queue."
+      }
+    ]
+  },
+  "blockers": [
+    "No Search Console opportunity met the blog or title impression threshold.",
+    "GA4 listed no exact lead or race claim event in the selected period."
+  ]
+}
