@@ -1,7 +1,7 @@
 import type { Express, Request, Response, NextFunction } from "express";
 import { env } from "cloudflare:workers";
 import { z } from "zod";
-import { storage } from "./storage";
+import { storage, distributionStorage } from "./storage";
 import {
   sendMonetizationRequestAdminNotification,
   sendApiKeyIssuedEmail,
@@ -548,7 +548,7 @@ export function registerMonetizationRoutes(app: Express) {
       if (req.query.strollerFriendly === "true") filters.strollerFriendly = true;
       filters.limit = perPage;
       filters.offset = (page - 1) * perPage;
-      const list = await storage.getRacesAdvanced(filters as Parameters<typeof storage.getRacesAdvanced>[0]);
+      const list = await distributionStorage.getRacesAdvanced(filters as Parameters<typeof storage.getRacesAdvanced>[0]);
       res.json({
         page,
         perPage,
@@ -562,7 +562,7 @@ export function registerMonetizationRoutes(app: Express) {
 
   app.get("/api/v1/races/:slug", apiKeyAuth, async (req, res) => {
     try {
-      const race = await storage.getRaceBySlug(String(req.params.slug));
+      const race = await distributionStorage.getRaceBySlug(String(req.params.slug));
       if (!race) return res.status(404).json({ error: "Race not found" });
       res.json(pickRaceForApi(race));
     } catch (err) {
@@ -576,7 +576,7 @@ export function registerMonetizationRoutes(app: Express) {
       const cityId = req.query.cityId ? parseInt(String(req.query.cityId), 10) : undefined;
       const distance = typeof req.query.distance === "string" ? req.query.distance : undefined;
       const isTurkeyTrot = req.query.isTurkeyTrot === "true" ? true : undefined;
-      const list = await storage.getFeaturedRaces({ cityId, distance, isTurkeyTrot, limit: 24 });
+      const list = await distributionStorage.getFeaturedRaces({ cityId, distance, isTurkeyTrot, limit: 24 });
       res.json({ results: list.map(pickRaceForApi) });
     } catch (err) {
       console.error("[api/v1/featured] failed:", err);

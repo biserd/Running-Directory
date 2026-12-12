@@ -11,6 +11,7 @@ import { parseBlogPostSlug, blogPostHref } from "@shared/blog-months";
 import { computeRaceScore } from "@shared/race-score";
 import { canIndexRaceGuide, getRaceGuide, RACE_GUIDES, RACE_GUIDES_HREF, RACE_GUIDE_YEAR, raceGuideHeadline, raceGuideHref } from "@shared/race-guides";
 import { loadGuideRaces } from "./race-guides";
+import { eventOffers } from "@shared/offering";
 import { hasRaceListingValue, publishedRaceDistance, raceEventStartDate, raceListingDescription, stateRaceCalendarHref, RACE_CALENDAR_PAGE_SIZE } from "@shared/race-program";
 
 type PrefetchFn = (queryClient: QueryClient, params: Record<string, string>) => Promise<PageMeta>;
@@ -224,7 +225,7 @@ const prefetchRacesCity: PrefetchFn = async (qc, params) => {
         "@type": "CollectionPage",
         name: `${cityData.name} Races`,
         description: `Running races in ${cityData.name}, ${stateName}.`,
-        url: `https://running.services/races/state/${stateSlug}/city/${citySlug}`,
+        url: `https://running.services/state/${stateSlug}/city/${citySlug}`,
       },
     };
   }
@@ -289,13 +290,13 @@ const prefetchRaceDetail: PrefetchFn = async (qc, params) => {
     const venue = race.raceProgram?.venue;
     const description = raceListingDescription(race);
     const stateName = getStateName(race.state);
-    const registrationActive = race.registrationOpen === true && (!race.registrationDeadline || race.registrationDeadline >= new Date().toISOString().slice(0, 10));
+    const offers=eventOffers(race);
     let organizerInfo: { name: string; url?: string } | undefined;
     if (race.organizerId) {
       try {
         const orgs = await storage.getOrganizers({ limit: 500 });
         const org = orgs.find(o => o.id === race.organizerId);
-        if (org) organizerInfo = { name: org.name, url: org.website ?? undefined };
+        if (org?.isVerified) organizerInfo = { name: org.name, url: org.website ?? undefined };
       } catch { /* organizer lookup is non-critical */ }
     }
 
@@ -304,8 +305,10 @@ const prefetchRaceDetail: PrefetchFn = async (qc, params) => {
       "@type": "SportsEvent",
       name: race.name,
       startDate: raceEventStartDate(race.date, race.raceProgram),
-      eventStatus: "https://schema.org/EventScheduled",
-      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+      ...(race.raceProgram?.options.some(o=>o.date>race.date) ? {endDate:race.raceProgram.options.map(o=>o.date).sort().at(-1)} : {}),
+      ...(race.raceProgram?.status==="scheduled" ? {eventStatus:"https://schema.org/EventScheduled"} : {}),
+      ...(race.raceProgram?.status==="rescheduled" && race.raceProgram.previousDate
+        ? {eventStatus:"https://schema.org/EventRescheduled",previousStartDate:race.raceProgram.previousDate} : {}),
       location: {
         "@type": "Place",
         name: venue?.street ?? `${race.city}, ${stateName}`,
@@ -316,27 +319,18 @@ const prefetchRaceDetail: PrefetchFn = async (qc, params) => {
           addressCountry: "US",
           ...(venue ? { streetAddress: venue.street, ...(venue.postalCode ? { postalCode: venue.postalCode } : {}) } : {}),
         },
-        ...(race.lat != null && race.lng != null ? { geo: { "@type": "GeoCoordinates", latitude: race.lat, longitude: race.lng } } : {}),
+
       },
       description: race.description ? `${description} ${race.description}` : description,
       sport: "Running",
       url: canonicalUrl,
       ...(race.website ? { sameAs: race.website } : {}),
-      ...(registrationActive && race.registrationUrl && race.priceMin != null ? { offers: {
-        "@type": "Offer", price: race.priceMin, priceCurrency: race.priceCurrency || "USD",
-        url: race.registrationUrl, availability: "https://schema.org/InStock",
-      } } : {}),
+      ...(offers.length ? {offers} : {}),
       ...(organizerInfo ? {
         organizer: { "@type": "Organization", name: organizerInfo.name, ...(organizerInfo.url ? { url: organizerInfo.url } : {}) },
       } : {}),
     };
-    const additionalProperty: Array<Record<string, string | number>> = [];
-    if (race.terrain) additionalProperty.push({ "@type": "PropertyValue", name: "Terrain", value: race.terrain });
-    if (race.elevationGainM != null) additionalProperty.push({ "@type": "PropertyValue", name: "Elevation gain (m)", value: race.elevationGainM });
-    if (race.surface) additionalProperty.push({ "@type": "PropertyValue", name: "Surface", value: race.surface });
-    const distance = publishedRaceDistance(race);
-    if (distance) additionalProperty.push({ "@type": "PropertyValue", name: "Distances", value: distance });
-    if (additionalProperty.length > 0) jsonLd.additionalProperty = additionalProperty;
+
 
     // Add aggregateRating from review summary when there is at least 1 review.
     try {
@@ -360,7 +354,7 @@ const prefetchRaceDetail: PrefetchFn = async (qc, params) => {
       ogType: "article",
       canonicalUrl,
       noindex: !indexable,
-      jsonLd: indexable ? jsonLd : undefined,
+      jsonLd: indexable && venue?.street && race.lastVerifiedAt ? jsonLd : undefined,
       breadcrumbJsonLd: {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
@@ -750,7 +744,7 @@ const prefetchCityHub: PrefetchFn = async (qc, params) => {
 
     const stateName = stateData?.name || stateSlug;
     return {
-      title: `${cityData.name}, ${stateName} Running Hub | running.services`,
+      title: `${cityData.name}, ${stateName} Running Races & Routes | running.services`,
       description: `Races, routes, and running resources in ${cityData.name}, ${stateName}.`,
       ogTitle: `${cityData.name}, ${stateName} Running Hub`,
       ogDescription: `Discover races and routes in ${cityData.name}, ${stateName}.`,
@@ -1405,8 +1399,8 @@ const prefetchCityDistance: PrefetchFn = async (qc, params) => {
     : `${SITE_ORIGIN}/${metroSlug}/${distanceSlug}`;
   const title = calendar?.title ?? nycFiveK?.title ?? `${distanceCfg.plural} in ${metro.name}, ${metro.state.abbreviation}${titleSuffix} | running.services`;
   const description = calendar?.intro ?? nycFiveK?.intro ?? (monthLabel
-    ? `${distanceCfg.plural} in ${metro.name} during ${monthLabel}. Sorted by date with deterministic 0–100 scores.`
-    : `Every ${distanceCfg.label.toLowerCase()} happening in or near ${metro.name}, ${metro.state.name}. Sorted by date with deterministic 0–100 scores.`);
+    ? `${distanceCfg.plural} in ${metro.name} during ${monthLabel}. Compare race dates, start times and published entry fees.`
+    : `Browse ${distanceCfg.plural.toLowerCase()} in ${metro.name}, ${metro.state.name}. Compare race dates, local starts and fees by distance, then check entry with the organizer.`);
 
   return {
     title,
@@ -1419,7 +1413,7 @@ const prefetchCityDistance: PrefetchFn = async (qc, params) => {
       { name: "Home", href: "/" },
       { name: "Races", href: "/races" },
       { name: metro.state.name, href: `/races/state/${metro.state.slug}` },
-      { name: metro.name, href: `/races/state/${metro.state.slug}/city/${metro.slug}` },
+      { name: metro.name, href: `/state/${metro.state.slug}/city/${metro.slug}` },
       { name: monthLabel ? `${distanceCfg.plural} (${monthLabel})` : distanceCfg.plural },
     ]),
   } as PageMeta;
@@ -1471,7 +1465,7 @@ const prefetchStateDistance: PrefetchFn = async (qc, params) => {
   const url = `${SITE_ORIGIN}/state/${stateSlug}/${distanceSlug}`;
   const calendar = distanceSlug === "half-marathons" ? halfMarathonCalendarFor(stateSlug) : undefined;
   const title = calendar?.title ?? `${distanceCfg.plural} in ${state.name} | running.services`;
-  const description = calendar?.intro ?? `Every ${distanceCfg.label.toLowerCase()} we track across ${state.name}, sorted by date.`;
+  const description = calendar?.intro ?? `Find ${distanceCfg.plural.toLowerCase()} across ${state.name}. Compare dates and published fees by city, then check the race schedule and organizer’s entry page.`;
 
   return {
     title,
@@ -1575,7 +1569,7 @@ const prefetchConstraint: PrefetchFn = async (qc, params) => {
       { name: "Home", href: "/" },
       { name: "Races", href: "/races" },
       { name: metro.state.name, href: `/races/state/${metro.state.slug}` },
-      { name: metro.name, href: `/races/state/${metro.state.slug}/city/${metro.slug}` },
+      { name: metro.name, href: `/state/${metro.state.slug}/city/${metro.slug}` },
       { name: `${constraintLabel} 5Ks` },
     ]),
   } as PageMeta;

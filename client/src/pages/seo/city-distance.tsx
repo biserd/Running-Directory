@@ -1,3 +1,4 @@
+import { CalendarSummary } from "@/components/calendar-summary";
 import { useParams, Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { SeoListing } from "@/components/seo/seo-listing";
@@ -129,8 +130,8 @@ export default function CityDistancePage() {
     : nycFiveK ? `${NYC_FIVE_K_CALENDAR.name}${titleSuffix}`
     : `${distanceCfg.plural} ${place}${titleSuffix}`;
   const intro = calendar?.intro ?? (nycFiveK && !monthLabel ? NYC_FIVE_K_CALENDAR.intro : undefined) ?? (monthLabel
-    ? `Every ${distanceCfg.label.toLowerCase()} happening in or near ${metro.city.name} during ${monthLabel}. Sorted by date with deterministic 0–100 scores so you can pick the right one for your goal.`
-    : `Every ${distanceCfg.label.toLowerCase()} happening in or near ${metro.city.name}, ${metro.state.name}. Sorted by date with deterministic 0–100 scores so you can pick the right one for your goal.`);
+    ? `Browse ${distanceCfg.plural.toLowerCase()} ${cities ? "in and around" : "in"} ${metro.city.name} during ${monthLabel}. Compare starts and listed fees before choosing a race.`
+    : `Browse ${distanceCfg.plural.toLowerCase()} ${cities ? "in and around" : "in"} ${metro.city.name}, ${metro.state.name}. Compare starts and listed fees before choosing a race.`);
 
   const otherDistances = Object.entries(DISTANCE_SLUG_TO_LABEL)
     .filter(([slug]) => slug !== distanceSlug)
@@ -213,7 +214,7 @@ export default function CityDistancePage() {
       breadcrumbs={[
         { label: "Races", href: "/races" },
         { label: metro.state.name, href: `/races/state/${metro.state.slug}` },
-        { label: metro.city.name, href: `/races/state/${metro.state.slug}/city/${metro.city.slug}` },
+        { label: metro.city.name, href: `/state/${metro.state.slug}/city/${metro.city.slug}` },
         { label: monthLabel ? `${distanceCfg.plural} (${monthLabel})` : distanceCfg.plural },
       ]}
       eyebrow={`${distanceCfg.label} · ${metro.city.name}`}
@@ -223,8 +224,8 @@ export default function CityDistancePage() {
       isLoading={isLoading}
       relatedLinks={relatedLinks}
       toolbar={toolbar}
-      beforeRaces={calendar && <HalfMarathonComparison calendar={calendar} asOf={new Date().toISOString().slice(0, 10)} />}
-      raceDistance={calendar ? "Half Marathon" : nycFiveK ? "5K" : undefined}
+      beforeRaces={<><CalendarSummary rows={list} city={metro.city.name} />{calendar && <HalfMarathonComparison calendar={calendar} asOf={new Date().toISOString().slice(0, 10)} />}</>}
+      raceDistance={distanceCfg.distance || undefined}
       emptyState={{
         title: monthLabel ? `No ${distanceCfg.plural} in ${monthLabel}` : `No ${distanceCfg.plural} listed yet`,
         body: monthLabel

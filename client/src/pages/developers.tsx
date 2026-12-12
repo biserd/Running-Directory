@@ -146,7 +146,7 @@ export default function DevelopersPage() {
             </Button>
             <Button asChild size="lg" variant="outline"><a href="#race-search-mcp">Try public MCP search</a></Button>
           </div>
-          <p className="mt-4 text-sm text-muted-foreground">The free API tier includes 1,000 requests per month. See the <a className="font-medium text-primary underline" href="/races">U.S. race calendar</a> for the public catalog.</p>
+          <p className="mt-4 text-sm text-muted-foreground">The API and MCP cover a limited selection of independently curated races. The free API tier includes 1,000 requests per month. See the <a className="font-medium text-primary underline" href="/races">U.S. race calendar</a> for the public catalog.</p>
         </div>
       </section>
 

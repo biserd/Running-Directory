@@ -24,3 +24,8 @@ export function trackRegistrationClick(raceId?: number) {
 export function trackClaimVerified(method: "domain_match" | "email_link") {
   trackEvent("race_claim_verified", { verification_method: method });
 }
+
+export function growthEvent(event:"plan"|"prediction"|"form"|"compare"|"shopper"|"api_docs"|"organizer",surface:"race"|"compare"|"shopper"|"developers"|"organizers") {
+  if (typeof window==="undefined") return;
+  trackEvent("directory_"+event,{surface});
+}

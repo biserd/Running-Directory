@@ -1,3 +1,5 @@
+import { seasonal } from "@shared/offering";
+import type { Caller } from "./provider";
 import { storage } from "../storage";
 import { normalizeName, normalizeLocationKey, generateHashKey, computeQualityScore } from "./normalize";
 import type { InsertRace, InsertSourceRecord } from "@shared/schema";
@@ -104,6 +106,7 @@ export async function processRaceImport(records: RawRaceRecord[]): Promise<{
         lastVerifiedAt: verifiedAt,
         lat: record.lat,
         lng: record.lng,
+        ...seasonal(record.name, record.date),
         isActive: true,
         qualityScore,
       };
@@ -169,7 +172,8 @@ export async function markInactiveRaces(): Promise<number> {
   return count;
 }
 
-export async function refreshRaceData(options?: {
+export async function refreshRaceData(options: {
+  caller: Caller;
   states?: string[];
   startDate?: string;
   endDate?: string;
@@ -193,6 +197,7 @@ export async function refreshRaceData(options?: {
   const defaultEndDate = futureDate.toISOString().split("T")[0];
 
   const rawRecords = await fetchAllStates({
+    caller: options.caller,
     states: options?.states,
     startDate: options?.startDate || defaultStartDate,
     endDate: options?.endDate || defaultEndDate,

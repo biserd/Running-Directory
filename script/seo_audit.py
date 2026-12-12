@@ -10,7 +10,12 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 from xml.etree import ElementTree
 
 ORIGIN = "https://running.services"
+RACE_CALENDARS = (
+    "/los-angeles-ca/half-marathons", "/state/new-york/half-marathons",
+    "/philadelphia-pa/half-marathons", "/boston-ma/half-marathons", "/new-york-ny/5k-races",
+)
 PRIORITY = [
+    "/this-weekend", *RACE_CALENDARS,
     "/", "/races", "/blog", "/for-organizers", "/pricing", "/developers", "/contact",
     "/race-guides/2027", "/race-guides/2027/new-york", "/race-guides/2027/florida",
 ]
@@ -184,6 +189,18 @@ def audit(day):
                 issues.append({"url": url, "kind": "Non-200 or redirect on audited page",
                                "status": result["status"], "chain": result["chain"]})
                 continue
+            if urlsplit(url).path in RACE_CALENDARS:
+                # A 200 shell with no actual events is a broken calendar. Low seasonal
+                # inventory warrants review, never a forced indexability change.
+                details = {urlsplit(link).path for link in result["links"]
+                           if urlsplit(link).path.startswith("/races/")
+                           and urlsplit(link).path.count("/") == 2
+                           and urlsplit(link).path not in ("/races/usa", "/races/state")}
+                if len(details) < 5:
+                    issues.append({"url": url, "kind": "Check calendar inventory or rendering",
+                                   "detail_links": len(details)})
+                if url not in sitemap_urls and not result["noindex"]:
+                    issues.append({"url": url, "kind": "Indexable priority calendar missing from sitemap"})
             for target in result["links"]:
                 path = urlsplit(target).path
                 if not path.startswith(("/api/", "/auth/", "/admin", "/assets/", "/organizers/dashboard")):
@@ -218,5 +235,11 @@ def audit(day):
         expected = ORIGIN + ("/for-organizers" if url.endswith("/organizers") else "/")
         if result["status"] != 200 or result["url"] != expected or len(result["chain"]) != 1:
             issues.append({"url": url, "kind": "Known redirect regression", **result})
+    for alias, target in [("/races/state/new-york/city/new-york", "/state/new-york/city/new-york")]:
+        result, _ = fetch(ORIGIN + alias)
+        hops = result["chain"]
+        if (result["status"] != 200 or result["url"] != ORIGIN + target or len(hops) != 1
+                or hops[0]["status"] not in (301, 308)):
+            issues.append({"kind": "City canonical redirect regression", **result})
     return {"sitemaps": len(seen), "sitemap_urls": len(sitemap_urls), "pages_checked": len(selected),
             "internal_targets_checked": len(links), "issues": issues}

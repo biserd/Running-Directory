@@ -70,7 +70,7 @@ export default function ConstraintPage() {
       breadcrumbs={[
         { label: "Races", href: "/races" },
         { label: metro.state.name, href: `/races/state/${metro.state.slug}` },
-        { label: metro.city.name, href: `/races/state/${metro.state.slug}/city/${metro.city.slug}` },
+        { label: metro.city.name, href: `/state/${metro.state.slug}/city/${metro.city.slug}` },
         { label: `${constraintLabel} 5Ks` },
       ]}
       eyebrow={`${constraintLabel} · ${metro.city.name}`}

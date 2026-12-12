@@ -174,7 +174,7 @@ export function RaceCard({ race, showCompare = true, showAlert = true, targetDis
           {price && (
             <div className="flex items-center gap-1.5 bg-secondary/50 p-2 rounded" data-testid={`text-price-${race.id}`}>
               <DollarSign className="h-3 w-3 text-muted-foreground flex-shrink-0" />
-                  <span className="font-medium">{price}{targetDistance && " listed"}</span>
+                  <span className="font-medium">{price} listed</span>
             </div>
           )}
           {fieldSize && (

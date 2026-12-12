@@ -16,6 +16,7 @@ import type {
 import { eq, and, sql, desc, asc, ilike, inArray, gte, lte, or, isNotNull } from "drizzle-orm";
 import { createHash, randomBytes } from "crypto";
 import { hasRaceListingValue } from "@shared/race-program";
+import { projectOffering, seasonal } from "@shared/offering";
 import { raceWeekend } from "@shared/race-weekend";
 
 type RelatedRaceOrigin = Pick<Race, "id" | "city" | "state" | "date" | "distance" | "distanceOptions">;
@@ -198,7 +199,19 @@ export type SearchResult = {
   organizers: { id: number; name: string; slug: string; state: string | null; raceCount: number }[];
 };
 
+// Public directory access does not imply third-party distribution rights.
+// Apply this before sorting, paging and limit. Exclude mixed and unlinked rows.
+const independentListings = sql`${races.id} IN (
+  SELECT sr.canonical_race_id FROM source_records sr
+  LEFT JOIN sources s ON s.id = sr.source_id
+  WHERE sr.canonical_race_id IS NOT NULL
+  GROUP BY sr.canonical_race_id
+  HAVING min(CASE WHEN s.name = 'manual' THEN 1 ELSE 0 END) = 1
+) AND ${races.isActive} = 1 AND ${races.date} >= date('now')`;
+
 export class DatabaseStorage implements IStorage {
+  constructor(private readonly distributionOnly = false) {}
+
   async getStates(): Promise<State[]> {
     return db.select().from(states).orderBy(states.name);
   }
@@ -271,8 +284,10 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getRaceBySlug(slug: string): Promise<Race | undefined> {
-    const [race] = await db.select().from(races).where(eq(races.slug, slug));
-    return race;
+    const [race] = await db.select().from(races).where(and(
+      eq(races.slug, slug), this.distributionOnly ? independentListings : undefined,
+    ));
+    return race && { ...race, ...seasonal(race.name, race.date) };
   }
 
   async getUpcomingRaceIndex(limit: number) {
@@ -827,6 +842,7 @@ export class DatabaseStorage implements IStorage {
 
   async getRacesAdvanced(filters: RaceSearchFilters): Promise<Race[]> {
     const conditions = [eq(races.isActive, true)];
+    if (this.distributionOnly) conditions.push(independentListings);
 
     if (filters.q && filters.q.trim()) {
       // Free-text search across race name, city, and state. Matches the
@@ -852,16 +868,25 @@ export class DatabaseStorage implements IStorage {
     if (filters.surface) conditions.push(eq(races.surface, filters.surface));
     if (filters.terrain) conditions.push(eq(races.terrain, filters.terrain));
 
-    if (filters.year) conditions.push(sql`CAST(strftime('%Y', ${races.date}) AS INTEGER) = ${filters.year}`);
-    if (filters.month) conditions.push(sql`CAST(strftime('%m', ${races.date}) AS INTEGER) = ${filters.month}`);
-    if (filters.dateFrom) conditions.push(sql`${races.date} >= ${filters.dateFrom}`);
-    if (filters.dateTo) conditions.push(sql`${races.date} <= ${filters.dateTo}`);
-    if (!filters.year && !filters.month && !filters.dateFrom) {
-      conditions.push(sql`${races.date} >= date('now')`);
-    }
+    // A running festival can open with a Friday kids' mile and a Saturday half.
+    // Apply date and fee filters to the requested start, prior to pagination.
+    const forDistance = filters.distance && filters.distance !== "Other" ? filters.distance : null;
+    const start = forDistance ? sql`coalesce((
+      SELECT min(json_extract(o.value, '$.date')) FROM json_each(${races.raceProgram}, '$.options') o
+      WHERE coalesce(json_extract(o.value, '$.category'), json_extract(o.value, '$.distance')) = ${forDistance}
+    ), ${races.date})` : sql`${races.date}`;
+    if (filters.year) conditions.push(sql`CAST(strftime('%Y', ${start}) AS INTEGER) = ${filters.year}`);
+    if (filters.month) conditions.push(sql`CAST(strftime('%m', ${start}) AS INTEGER) = ${filters.month}`);
+    if (filters.dateFrom) conditions.push(sql`${start} >= ${filters.dateFrom}`);
+    if (filters.dateTo) conditions.push(sql`${start} <= ${filters.dateTo}`);
+    if (!filters.year && !filters.dateFrom) conditions.push(sql`${start} >= date('now')`);
 
-    if (filters.priceMin != null) conditions.push(sql`COALESCE(${races.priceMin}, ${races.priceMax}, 0) >= ${filters.priceMin}`);
-    if (filters.priceMax != null) conditions.push(sql`COALESCE(${races.priceMax}, ${races.priceMin}, 0) <= ${filters.priceMax}`);
+    const fee = forDistance ? sql`CASE WHEN json_array_length(${races.raceProgram}, '$.options') > 0 THEN (
+      SELECT min(json_extract(o.value, '$.fee')) FROM json_each(${races.raceProgram}, '$.options') o
+      WHERE coalesce(json_extract(o.value, '$.category'), json_extract(o.value, '$.distance')) = ${forDistance}
+    ) ELSE ${races.priceMin} END` : sql`${races.priceMin}`;
+    if (filters.priceMin != null) conditions.push(sql`${fee} >= ${filters.priceMin}`);
+    if (filters.priceMax != null) conditions.push(sql`${fee} <= ${filters.priceMax}`);
 
     if (filters.minBeginnerScore != null) conditions.push(sql`COALESCE(${races.beginnerScore}, 0) >= ${filters.minBeginnerScore}`);
     if (filters.minPrScore != null) conditions.push(sql`COALESCE(${races.prScore}, 0) >= ${filters.minPrScore}`);
@@ -875,11 +900,14 @@ export class DatabaseStorage implements IStorage {
     if (filters.kidsRace) conditions.push(eq(races.kidsRace, true));
     if (filters.charity) conditions.push(eq(races.charity, true));
     if (filters.bostonQualifier) conditions.push(eq(races.bostonQualifier, true));
-    if (filters.isTurkeyTrot) conditions.push(eq(races.isTurkeyTrot, true));
+    if (filters.isTurkeyTrot) conditions.push(eq(races.isTurkeyTrot, true),
+      sql`substr(${races.date}, 6, 2) IN ('10','11')`);
     if (filters.isFeatured) conditions.push(eq(races.isFeatured, true));
     if (filters.transitFriendly) conditions.push(eq(races.transitFriendly, true));
     if (filters.vibeTag) conditions.push(sql`EXISTS (SELECT 1 FROM json_each(${races.vibeTags}) WHERE value = ${filters.vibeTag})`);
-    if (filters.registrationOpen) conditions.push(or(eq(races.registrationOpen, true), sql`${races.registrationOpen} IS NULL`)!);
+    if (filters.registrationOpen) conditions.push(eq(races.registrationOpen, true),
+      sql`${races.lastVerifiedAt} >= unixepoch('now', '-7 days')*1000`,
+      sql`(${races.registrationDeadline} IS NULL OR ${races.registrationDeadline} >= date('now'))`);
     if (filters.priceIncreaseSoon) {
       conditions.push(sql`${races.nextPriceIncreaseAt} IS NOT NULL AND date(${races.nextPriceIncreaseAt}) <= date('now', '+14 days')`);
     }
@@ -905,7 +933,7 @@ export class DatabaseStorage implements IStorage {
 
     let orderBy;
     switch (filters.sort) {
-      case "price": orderBy = [asc(sql`COALESCE(${races.priceMin}, ${races.priceMax}, 999999)`), asc(races.date)]; break;
+      case "price": orderBy = [asc(sql`COALESCE(${fee}, 999999)`), asc(start)]; break;
       case "beginner": orderBy = [desc(sql`COALESCE(${races.beginnerScore}, 0)`), asc(races.date)]; break;
       case "pr": orderBy = [desc(sql`COALESCE(${races.prScore}, 0)`), asc(races.date)]; break;
       case "value": orderBy = [desc(sql`COALESCE(${races.valueScore}, 0)`), asc(races.date)]; break;
@@ -913,14 +941,24 @@ export class DatabaseStorage implements IStorage {
       case "family": orderBy = [desc(sql`COALESCE(${races.familyScore}, 0)`), asc(races.date)]; break;
       case "urgency": orderBy = [desc(sql`COALESCE(${races.urgencyScore}, 0)`), asc(races.date)]; break;
       case "quality": orderBy = [desc(races.qualityScore), asc(races.date)]; break;
-      default: orderBy = [asc(races.date), asc(races.id)];
+      default: orderBy = [asc(start), asc(races.id)];
     }
 
-    return db.select().from(races)
+    const rows = await db.select().from(races)
       .where(and(...conditions))
       .orderBy(...orderBy)
       .limit(filters.limit ?? 100)
       .offset(filters.offset ?? 0);
+    return rows.flatMap(row => {
+      if (forDistance && row.raceProgram?.options.length) {
+        const projected = projectOffering(row, forDistance, filters);
+        if (projected.length || filters.priceMin != null || filters.priceMax != null || filters.registrationOpen) return projected;
+        // Some older verified records list a distance without individual timing.
+        // Keep the edition discoverable, without attributing a sibling's fee or time to it.
+        return [{ ...row, startTime: null, priceMin: null, priceMax: null, registrationOpen: null, registrationDeadline: null }];
+      }
+      return [{ ...row, ...seasonal(row.name, row.date) }];
+    });
   }
 
   async getRaceWithScores(slug: string): Promise<Race | undefined> {
@@ -1676,6 +1714,7 @@ export class DatabaseStorage implements IStorage {
   async getFeaturedRaces(filter?: { cityId?: number; distance?: string; isTurkeyTrot?: boolean; limit?: number }): Promise<Race[]> {
     const conditions = [
       eq(races.isActive, true),
+      ...(this.distributionOnly ? [independentListings] : []),
       isNotNull(races.featuredUntil),
       sql`${races.featuredUntil} > unixepoch() * 1000`,
       sql`${races.date} >= date('now')`,
@@ -1956,7 +1995,7 @@ export class DatabaseStorage implements IStorage {
   async computeMarketReportData(metroSlug: string, distance: string): Promise<MarketReportData | undefined> {
     const metro = await this.getCityByMetroSlug(metroSlug);
     if (!metro) return undefined;
-    const racesList = await this.getRacesAdvanced({
+    const racesList = await distributionStorage.getRacesAdvanced({
       state: metro.state.abbreviation,
       city: metro.name,
       distance,
@@ -2258,3 +2297,4 @@ export class DatabaseStorage implements IStorage {
 }
 
 export const storage = new DatabaseStorage();
+export const distributionStorage = new DatabaseStorage(true);

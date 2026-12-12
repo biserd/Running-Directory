@@ -13,7 +13,8 @@ import { registerSEORoutes } from "./seo";
 import { registerAgentDiscoveryRoutes } from "./agent-discovery";
 import { createRaceMcp } from "./race-mcp";
 import { setupWorkerSSR } from "./ssr-render";
-import { storage } from "./storage";
+import { distributionStorage } from "./storage";
+import { canonicalCity, privatePath } from "./web-policy";
 
 const APP_PORT = 8787;
 const app = express();
@@ -33,9 +34,19 @@ declare module "express-session" {
 
 app.set("trust proxy", 1);
 app.use((req, res, next) => {
+  const city = canonicalCity(req.path);
+  if (city) {
+    const suffix = new URL(req.originalUrl, "https://running.services").search;
+    return res.redirect(301, "https://running.services" + city + suffix);
+  }
   if (req.hostname.toLowerCase() === "www.running.services") {
     return res.redirect(301, `https://running.services${req.originalUrl}`);
   }
+  if (req.hostname !== "running.services" || privatePath(req.path) ||
+      /[?&](lat|lng|lon|zip|radius|near|ids)=/i.test(req.originalUrl)) {
+    res.set("X-Robots-Tag", "noindex, nofollow");
+  }
+  res.set("Referrer-Policy", "strict-origin");
   next();
 });
 app.use(
@@ -128,7 +139,7 @@ app.use((error: unknown, _req: ExpressRequest, res: ExpressResponse, next: NextF
 
 server.listen(APP_PORT);
 const nodeHandler = httpServerHandler({ port: APP_PORT });
-const raceMcp = createRaceMcp((filters) => storage.getRacesAdvanced(filters));
+const raceMcp = createRaceMcp((filters) => distributionStorage.getRacesAdvanced(filters));
 
 export default {
   fetch(request, workerEnv, ctx) {

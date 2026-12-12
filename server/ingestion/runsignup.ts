@@ -1,5 +1,8 @@
 import type { RawRaceRecord } from "./pipeline";
 
+import { normalizeDistance } from "@shared/offering";
+import { providerRequest, type Caller } from "./provider";
+
 const BASE_URL = "https://api.runsignup.com/rest/races";
 export const US_STATES = [
   "AL","AK","AZ","AR","CA","CO","CT","DE","FL","GA",
@@ -50,7 +53,7 @@ function raceDate(value?: string | null): string | undefined {
 function dateTime(value?: string): string | undefined {
   const date = raceDate(value);
   const time = value?.match(/\s(\d{1,2}):(\d{2})(?::\d{2})?$/);
-  if (date && time) return `${date} ${time[1].padStart(2, "0")}:${time[2]}`;
+  if (date && time && +time[1]<24 && +time[2]<60) return `${date} ${time[1].padStart(2, "0")}:${time[2]}`;
 }
 
 function localTime(value: string) {
@@ -59,7 +62,7 @@ function localTime(value: string) {
 }
 
 function surfaceFor(event: RunSignupEvent, raceName: string): "Road" | "Trail" | undefined {
-  if (event.volunteer === "T" || /^test\b/i.test(event.name) || /\b(?:virtual|volunteer|test event|testing|practice registration)\b/i.test(event.name) ||
+  if (event.volunteer === "T" || /^test\b/i.test(event.name) || /\b(?:virtual|relay|volunteer|test event|testing|practice registration)\b/i.test(event.name) ||
     (/\bchallenge\b/i.test(event.name) && event.name.includes("+"))) return;
   if (["trail_race", "trail_run"].includes(event.event_type) || (["running_only", "running_race"].includes(event.event_type) && /\btrail\b/i.test(event.name))) return "Trail";
   if (["running_only", "running_race"].includes(event.event_type)) return "Road";
@@ -69,23 +72,7 @@ function surfaceFor(event: RunSignupEvent, raceName: string): "Road" | "Trail" |
 }
 
 function distanceFor(event: RunSignupEvent) {
-  const description = event.name.toLowerCase();
-  const advertised = description.match(/\b(\d+(?:\.\d+)?)\s*(k(?:m)?|mi(?:les?)?|meters?)\b/i);
-  const match = advertised ?? String(event.distance ?? "").trim()
-    .match(/^(\d+(?:\.\d+)?)\s*(k(?:m|ilometers?)?|mi(?:les?)?|meters?|m)$/i);
-  const value = match ? Number(match[1]) : typeof event.distance === "number" ? event.distance : null;
-  const unit = (match?.[2] ?? event.distance_units ?? "").toLowerCase();
-  const meters = value && unit ? Math.round(value * (unit.startsWith("k") ? 1000 : unit === "mi" || unit.startsWith("mile") ? 1609.344 : unit === "m" && !match ? 1609.344 : 1)) : undefined;
-  const label = meters && value ? `${value}${unit.startsWith("k") ? "K" : unit.startsWith("mi") ? " mi" : " m"}` : undefined;
-  if (meters && meters > 42500) return { distance: "Ultra", label, meters };
-  if (meters && meters >= 41000) return { distance: "Marathon", label: "Marathon", meters };
-  if ((meters && meters >= 20500 && meters <= 22000) || /half[ -]marathon|\b13\.1\b/.test(description)) return { distance: "Half Marathon", label: "Half Marathon", meters };
-  if ((meters && meters >= 9500 && meters <= 10500) || /\b10\s*k\b/.test(description)) return { distance: "10K", label: "10K", meters };
-  if ((meters && meters >= 4800 && meters <= 5200) || /\b5\s*k\b/.test(description)) return { distance: "5K", label: "5K", meters };
-  if (meters && meters >= 1500 && meters <= 1700) return { distance: "1 Mile", label: "1 Mile", meters };
-  if (/\bultra\b/.test(description)) return { distance: "Ultra", label: "Ultra", meters };
-  if (/\bmarathon\b/.test(description) && !meters) return { distance: "Marathon", label: "Marathon", meters };
-  return { distance: "Other", label, meters };
+  return normalizeDistance(event.name,event.distance,event.distance_units);
 }
 
 function cleanDescription(html?: string | null) {
@@ -115,7 +102,8 @@ export function transformRace(race: RunSignupRace, now = new Date()): RawRaceRec
   }).sort((a, b) => a.start.localeCompare(b.start));
   if (!events.length || events[0].start.slice(0, 10) > date) return null;
   const edition = events.filter(item => Date.parse(item.start.slice(0, 10)) - Date.parse(date) <= 3 * 86400000);
-  const primary = edition.find(item => item.distance !== "Other") ?? edition[0];
+  const primary = edition.find(item => item.distance !== "Other" && !/\b(kids?|youth|fun run)\b/i.test(item.event.name))
+    ?? edition.find(item=>item.distance!=="Other") ?? edition[0];
   const labels = [...new Set(edition.flatMap(item => item.label ? [item.label] : []))];
   if (!labels.length) return null;
   if (primary.meters && primary.meters > 500_000 && /\bchallenge\b/i.test(name)) return null;
@@ -133,11 +121,13 @@ export function transformRace(race: RunSignupRace, now = new Date()): RawRaceRec
   };
   const fees = periods.flatMap(feeFor);
   const deadline = periods.map(period => raceDate(period.registration_closes)).filter(Boolean).sort().at(-1);
-  const options = [...new Map(edition.map(({ event, start, label }) => {
+  const options = [...new Map(edition.map(({ event, start, label, meters, distance, surface }) => {
     const eventFees = (event.registration_periods ?? []).flatMap(feeFor);
     return [`${event.name}|${start}`, {
       name: event.name.trim(), date: start.slice(0, 10), startTime: localTime(start), distance: label,
-      fee: eventFees.length ? Math.min(...eventFees) : undefined,
+      fee: eventFees.length===1 ? eventFees[0] : undefined, meters, category: distance, surface,
+      open: eventFees.length>0 ? true : undefined,
+      deadline: (event.registration_periods ?? []).map(p=>raceDate(p.registration_closes)).filter(Boolean).sort().at(-1),
     }];
   })).values()].filter(option => option.name);
   const street = race.address.street?.trim();
@@ -155,7 +145,7 @@ export function transformRace(race: RunSignupRace, now = new Date()): RawRaceRec
     distanceMeters: primary.meters,
     surface: primary.surface,
     description,
-    website: /^https?:\/\//i.test(race.external_race_url ?? "") ? race.external_race_url! : race.url,
+    website: /^https:\/\//i.test(race.external_race_url ?? "") ? race.external_race_url! : race.url,
     registrationUrl: race.url,
     startTime: localTime(edition[0].start),
     registrationOpen: race.is_registration_open === "T" ? true : race.is_registration_open === "F" ? false : undefined,
@@ -170,10 +160,12 @@ interface FetchOptions {
   endDate?: string;
   modifiedSince?: string;
   maxPages?: number;
+  caller?: Caller;
   onExcluded?: (externalId: string) => void;
 }
 
 export async function fetchRacesByState(state: string, options: FetchOptions = {}): Promise<RawRaceRecord[]> {
+  if (!options.caller) throw new Error("Registered RunSignup caller required");
   if (!US_STATES.includes(state)) throw new Error(`Unknown U.S. state: ${state}`);
   const records = new Map<string, RawRaceRecord>();
   const pageSize = 200;
@@ -186,9 +178,15 @@ export async function fetchRacesByState(state: string, options: FetchOptions = {
       events: "T", start_date: start, end_date: end, search_start_date_only: "T",
     });
     if (options.modifiedSince) query.set("modified_since", options.modifiedSince);
-    const response = await fetch(`${BASE_URL}?${query}`, { signal: AbortSignal.timeout(30_000) });
-    if (!response.ok) throw new Error(`RunSignup failed for ${state} page ${page} (HTTP ${response.status})`);
-    const listing = await response.json() as { races?: { race: RunSignupRace }[] };
+    const url=new URL(BASE_URL);
+    url.search=query.toString();
+    if (!options.caller.acquire) throw new Error("Missing provider queue");
+    const release=await options.caller.acquire();
+    let listing:{races?:{race:RunSignupRace}[]};
+    try {
+      const response=await providerRequest(url,options.caller);
+      listing=await response.json() as typeof listing;
+    } finally { await release(); }
     if (!Array.isArray(listing.races)) throw new Error(`RunSignup omitted race data for ${state} page ${page}`);
     for (const { race } of listing.races) {
       const record = transformRace(race);
@@ -203,16 +201,7 @@ export async function fetchRacesByState(state: string, options: FetchOptions = {
     if (listing.races.length < pageSize) return [...records.values()];
     await new Promise(resolve => setTimeout(resolve, 450));
   }
-  // The public endpoint limits every query to 1,000 results. Divide dense
-  // states into date windows so their calendars are fetched without a key.
-  if (end <= start) throw new Error(`RunSignup reached the page cap for ${state} on ${start}`);
-  const dayMs = 86_400_000;
-  const midpoint = Date.parse(start) + Math.floor((Date.parse(end) - Date.parse(start)) / (2 * dayMs)) * dayMs;
-  const leftEnd = new Date(midpoint).toISOString().slice(0, 10);
-  const rightStart = new Date(midpoint + dayMs).toISOString().slice(0, 10);
-  const left = await fetchRacesByState(state, { ...options, startDate: start, endDate: leftEnd });
-  const right = await fetchRacesByState(state, { ...options, startDate: rightStart, endDate: end });
-  return [...new Map([...left, ...right].map(record => [record.externalId, record])).values()];
+  throw new Error("Provider page limit reached. Check approved incremental sync settings.");
 }
 
 export async function fetchAllStates(options: Omit<FetchOptions, "maxPages"> & {

@@ -1,3 +1,4 @@
+import { evidence, fresh } from "@shared/offering";
 import { useState, useMemo } from "react";
 import { Layout } from "@/components/layout";
 import { Link, useParams } from "wouter";
@@ -53,14 +54,14 @@ function pickRationale(race: Race, goal: Goal): string {
       break;
     case "pr":
       if (race.prScore && race.prScore >= 70) parts.push("high PR-potential score");
-      if (race.elevation && /flat/i.test(race.elevation)) parts.push("flat & fast");
+      if (race.elevation && /flat/i.test(race.elevation)) parts.push("listed as flat");
       if (race.bostonQualifier) parts.push("Boston qualifier");
       if ((race.fieldSize ?? 0) >= 1000) parts.push("strong competitive field");
       break;
     case "value":
       if (race.priceMin != null) parts.push(`entry from $${race.priceMin}`);
       if (race.valueScore && race.valueScore >= 70) parts.push("top value rating");
-      if ((race.fieldSize ?? 0) >= 1000) parts.push("big-event production");
+      if ((race.fieldSize ?? 0) >= 1000) parts.push("field of at least 1,000");
       break;
     case "vibe":
       if (race.vibeScore && race.vibeScore >= 70) parts.push("high-vibe rating");
@@ -74,16 +75,15 @@ function pickRationale(race: Race, goal: Goal): string {
       if (race.familyScore && race.familyScore >= 70) parts.push("strong family score");
       break;
     case "urgency":
-      if (race.nextPriceIncreaseAt) parts.push(`price hike on ${race.nextPriceIncreaseAt}`);
-      if (race.registrationDeadline) parts.push(`closes ${race.registrationDeadline}`);
-      if (race.urgencyScore && race.urgencyScore >= 70) parts.push("urgent — register soon");
+      if (race.registrationDeadline && fresh(race) && race.registrationOpen) parts.push(`listed deadline ${race.registrationDeadline}`);
       break;
   }
   if (parts.length === 0) {
-    if (race.qualityScore >= 70) parts.push("well-documented race");
-    else parts.push("matches your filters");
+    parts.push("matches your filters");
   }
-  return parts[0].charAt(0).toUpperCase() + parts.slice(0, 3).join(" · ").slice(1);
+  const {known,total}=evidence(race);
+  return parts[0].charAt(0).toUpperCase() + parts.slice(0, 3).join(" · ").slice(1)
+    + ` · ${known}/${total} planning details available`;
 }
 
 interface CategorizedSection {
@@ -137,7 +137,7 @@ function categorize(races: Race[], goal: Goal): CategorizedSection[] {
   const hidden = take(r => (r.fieldSize ?? 0) > 0 && (r.fieldSize ?? 0) < 500 && r.qualityScore >= 60, 4);
   if (hidden.length > 0) sections.push({ key: "hidden", title: "Hidden gems", blurb: "Smaller, well-documented races worth a look.", icon: Lightbulb, races: hidden });
 
-  const urgency = take(r => (r.urgencyScore ?? 0) >= 65 || !!r.nextPriceIncreaseAt, 4);
+  const urgency = take(r => fresh(r) && !!r.registrationOpen && !!r.registrationDeadline && r.registrationDeadline>=new Date().toISOString().slice(0,10), 4);
   if (urgency.length > 0 && goal !== "urgency") sections.push({ key: "urgency", title: "Sign up soon", blurb: "Closing fast or about to get pricier.", icon: Sparkles, races: urgency });
 
   return sections;

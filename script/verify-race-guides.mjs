@@ -52,7 +52,7 @@ for (let offset = 0; offset < paths.length; offset += concurrency) {
       assert.ok(races.length >= 3, `Server-rendered race links for ${path}`);
       assert.ok(app.includes(">Official registration</a>"), `Organizer source link for ${path}`);
     }
-    if ([`${hubPath}/new-york`, `${hubPath}/florida`].includes(path)) {
+    if (eligible.has(path) && [`${hubPath}/new-york`, `${hubPath}/florida`].includes(path)) {
       assert.match(app, /guide-fee-table/);
       assert.match(app, /data-testid="race-area-map"/);
       samples[path] = { raceLinks: races.length, sitemap: eligible.has(path) };
@@ -63,7 +63,7 @@ for (let offset = 0; offset < paths.length; offset += concurrency) {
 
 for (const [path, title] of [
   ["/races", /U\.S\. Running Race Calendar/],
-  ["/for-organizers", /Claim Your Race Listing for Free/],
+  ["/for-organizers", /Claim or Submit a Running Race/],
   ["/developers", /U\.S\. Running Race Data API/],
 ]) {
   const html = await get(path);

@@ -1,6 +1,8 @@
 import type { Express, Request, Response, NextFunction } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
+import { db } from "./db";
+import { sql } from "drizzle-orm";
 import { loadWeekendCalendar } from "./race-weekend";
 import { WEEKEND_CALENDAR_API, weekendState } from "@shared/race-weekend";
 import { refreshRaceData } from "./ingestion/pipeline";
@@ -727,46 +729,43 @@ export async function registerRoutes(
     res.json({ raceCount, routeCount, sources: sourcesList });
   });
 
-  app.post("/api/admin/ingest/races", adminAuth, async (req, res) => {
-    const { states: stateFilter, startDate, endDate } = req.body || {};
+  // The server obtains credentials only from Worker secrets after registration.
+  // A D1 lease limits all admin-triggered calls, including across Worker isolates.
+  async function reserveFeed() {
+    const owner = crypto.randomUUID();
+    await db.run(sql`CREATE TABLE IF NOT EXISTS provider_lease (
+      provider TEXT PRIMARY KEY, owner TEXT NOT NULL, expires INTEGER NOT NULL
+    )`);
+    const lease = await db.get(sql`INSERT INTO provider_lease(provider,owner,expires)
+      VALUES ('runsignup',${owner},unixepoch()+90)
+      ON CONFLICT(provider) DO UPDATE SET owner=excluded.owner, expires=excluded.expires
+      WHERE provider_lease.expires < unixepoch() RETURNING owner`);
+    if (!lease) throw new Error("Provider busy");
+    return async () => {
+      await db.run(sql`DELETE FROM provider_lease WHERE provider='runsignup' AND owner=${owner}`);
+    };
+  }
 
-    res.json({ status: "started", message: "Race ingestion started in background" });
-
-    setImmediate(async () => {
-      try {
-        const result = await refreshRaceData({
-          states: stateFilter,
-          startDate,
-          endDate,
-        });
-        console.log("Ingestion complete:", JSON.stringify(result));
-      } catch (err) {
-        console.error("Ingestion failed:", err);
-      }
-    });
-  });
-
-  app.post("/api/admin/ingest/races/state/:state", adminAuth, async (req, res) => {
-    const stateAbbr = req.params.state.toUpperCase();
-    const { startDate, endDate } = req.body || {};
-
+  app.post(["/api/admin/ingest/races", "/api/admin/ingest/races/state/:state"], adminAuth, async (req, res) => {
+    const token = process.env.RUNSIGNUP_CALLER_TOKEN;
+    const secret = process.env.RUNSIGNUP_CALLER_SECRET;
+    if (!token || !secret) return res.status(503).json({error: "Feed credentials unavailable"});
+    const state = typeof req.params.state === 'string' ? req.params.state.toUpperCase() : undefined;
+    const input = z.object({
+      states: z.array(z.string().regex(/^[A-Z]{2}$/)).min(1).max(51).optional(),
+      startDate: z.string().date().optional(), endDate: z.string().date().optional(),
+    }).safeParse(req.body ?? {});
+    if (!input.success || (state && !/^[A-Z]{2}$/.test(state))) return res.status(400).json({error: "Invalid request"});
+    const { startDate, endDate, states } = input.data;
+    if (startDate && endDate && startDate > endDate) return res.status(400).json({error: "Invalid date range"});
+    const caller = { token, secret, acquire: reserveFeed };
     try {
-      const records = await fetchRacesByState(stateAbbr, {
-        startDate,
-        endDate,
-      });
-
+      if (!state) return res.json(await refreshRaceData({ states, startDate, endDate, caller }));
+      const records = await fetchRacesByState(state, { startDate, endDate, caller });
       const { processRaceImport } = await import("./ingestion/pipeline");
-      const result = await processRaceImport(records);
-
-      res.json({
-        state: stateAbbr,
-        totalFetched: records.length,
-        ...result,
-      });
-    } catch (err) {
-      console.error(`Ingestion error for ${stateAbbr}:`, err);
-      res.status(500).json({ error: "Ingestion failed", details: String(err) });
+      return res.json({state, totalFetched: records.length, ...await processRaceImport(records)});
+    } catch {
+      return res.status(502).json({error: "Provider unavailable. Check credentials and use a narrower date range."});
     }
   });
 

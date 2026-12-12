@@ -93,16 +93,15 @@ ${sitemaps.map(s => `  <sitemap><loc>${BASE_URL}${s}</loc></sitemap>`).join("\n"
   });
 
   app.get("/sitemap-pages.xml", (_req, res) => {
-    const today = new Date().toISOString().split("T")[0];
     const entries = [
-      urlEntry("/", { changefreq: "daily", priority: "1.0", lastmod: today }),
-      urlEntry("/races", { changefreq: "daily", priority: "0.9", lastmod: today }),
-      urlEntry("/races/usa", { changefreq: "weekly", priority: "0.9", lastmod: today }),
-      urlEntry("/races/year/2026", { changefreq: "daily", priority: "0.8", lastmod: today }),
-      urlEntry("/races/year/2027", { changefreq: "daily", priority: "0.7", lastmod: today }),
-      urlEntry("/for-organizers", { changefreq: "monthly", priority: "0.6", lastmod: today }),
-      urlEntry("/pricing", { changefreq: "monthly", priority: "0.6", lastmod: today }),
-      urlEntry("/developers", { changefreq: "monthly", priority: "0.6", lastmod: today }),
+      urlEntry("/", { changefreq: "daily", priority: "1.0" }),
+      urlEntry("/races", { changefreq: "daily", priority: "0.9" }),
+      urlEntry("/races/usa", { changefreq: "weekly", priority: "0.9" }),
+      urlEntry("/races/year/2026", { changefreq: "daily", priority: "0.8" }),
+      urlEntry("/races/year/2027", { changefreq: "daily", priority: "0.7" }),
+      urlEntry("/for-organizers", { changefreq: "monthly", priority: "0.6" }),
+      urlEntry("/pricing", { changefreq: "monthly", priority: "0.6" }),
+      urlEntry("/developers", { changefreq: "monthly", priority: "0.6" }),
       urlEntry("/tools", { changefreq: "monthly", priority: "0.6" }),
       urlEntry("/about", { changefreq: "monthly", priority: "0.6" }),
       urlEntry("/contact", { changefreq: "monthly", priority: "0.5" }),
@@ -134,12 +133,11 @@ ${sitemaps.map(s => `  <sitemap><loc>${BASE_URL}${s}</loc></sitemap>`).join("\n"
   app.get("/sitemap-states.xml", async (_req, res) => {
     try {
       const statesList = await storage.getStates();
-      const today = new Date().toISOString().split("T")[0];
       const entries: string[] = [];
 
       for (const s of statesList) {
-        entries.push(urlEntry(`/state/${s.slug}`, { changefreq: "weekly", priority: "0.9", lastmod: today }));
-        entries.push(urlEntry(`/races/state/${s.slug}`, { changefreq: "weekly", priority: "0.8", lastmod: today }));
+        entries.push(urlEntry(`/state/${s.slug}`, { changefreq: "weekly", priority: "0.9" }));
+        entries.push(urlEntry(`/races/state/${s.slug}`, { changefreq: "weekly", priority: "0.8" }));
       }
 
       res.set("Content-Type", "application/xml").send(wrapUrlset(entries));
@@ -164,11 +162,10 @@ ${sitemaps.map(s => `  <sitemap><loc>${BASE_URL}${s}</loc></sitemap>`).join("\n"
 
   app.get("/sitemap-decision.xml", async (_req, res) => {
     try {
-      const today = new Date().toISOString().split("T")[0];
       const entries: string[] = [
-        urlEntry("/race-shopper", { changefreq: "weekly", priority: "0.9", lastmod: today }),
-        urlEntry("/this-weekend", { changefreq: "daily", priority: "0.9", lastmod: today }),
-        urlEntry("/price-watch", { changefreq: "daily", priority: "0.9", lastmod: today }),
+        urlEntry("/race-shopper", { changefreq: "weekly", priority: "0.9" }),
+        urlEntry("/this-weekend", { changefreq: "daily", priority: "0.9" }),
+        urlEntry("/price-watch", { changefreq: "daily", priority: "0.9" }),
       ];
 
       try {
@@ -180,7 +177,6 @@ ${sitemaps.map(s => `  <sitemap><loc>${BASE_URL}${s}</loc></sitemap>`).join("\n"
           entries.push(urlEntry(`/organizers/${o.slug}`, {
             changefreq: "weekly",
             priority: "0.6",
-            lastmod: today,
           }));
         }
       } catch (err) {
@@ -210,8 +206,8 @@ ${sitemaps.map(s => `  <sitemap><loc>${BASE_URL}${s}</loc></sitemap>`).join("\n"
       // combination of distance, city, state and month.
       const entries = new Set<string>(["/blog"]);
       const curated = await Promise.all(Object.entries(BEST_CONFIGS).map(async ([slug, config]) => {
-        const candidates = await storage.getRacesAdvanced({ ...config.search, limit: 1 });
-        return candidates.length ? `/best/${slug}` : null;
+        const candidates = await storage.getRacesAdvanced({ ...config.search, limit: 5 });
+        return candidates.length >= 5 ? `/best/${slug}` : null;
       }));
       for (const path of curated) if (path) entries.add(path);
 

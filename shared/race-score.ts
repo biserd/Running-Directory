@@ -6,6 +6,11 @@
 // race detail) without duplication.
 
 export type RaceScoreInput = {
+  timeLimit?:string|null;
+  courseMapUrl?:string|null;
+  startTime?:string|null;
+  packetPickup?:string|null;
+  lastVerifiedAt?:string|Date|null;
   beginnerScore?: number | null;
   prScore?: number | null;
   valueScore?: number | null;
@@ -126,9 +131,9 @@ export function computeRaceScore(input: RaceScoreInput): RaceScoreResult {
   // Bonuses: small lifts for trust signals. Capped at +8 total so they
   // can't run away with the score.
   const bonuses: RaceScoreBonus[] = [];
-  if (input.bostonQualifier) bonuses.push({ key: "bq", label: "Boston-qualifier certified", points: 3 });
+  if (input.bostonQualifier) bonuses.push({ key: "bq", label: "Boston qualification listed", points: 3 });
   if ((input.photoUrls?.length ?? 0) >= 3) bonuses.push({ key: "photos", label: "Course photos available", points: 2 });
-  if (input.elevationGainM != null) bonuses.push({ key: "elev", label: "Verified elevation profile", points: 1 });
+  if (input.elevationGainM != null) bonuses.push({ key: "elev", label: "Elevation gain listed", points: 1 });
   if ((input.fieldSize ?? 0) >= 1000) bonuses.push({ key: "field", label: "Large competitive field", points: 2 });
   if ((input.reviewCount ?? 0) >= 5 && (input.averageRating ?? 0) >= 4.0) {
     bonuses.push({ key: "reviews", label: "Highly-rated by runners", points: 3 });
@@ -137,9 +142,13 @@ export function computeRaceScore(input: RaceScoreInput): RaceScoreResult {
 
   const final = Math.round(clamp(core + bonusPoints));
 
-  // Confidence is driven by how much real data we had to work with.
+  // Coverage changes our confidence in a score, never its weights or paid placement.
+  const facts=[input.elevationGainM!=null,input.fieldSize!=null,!!input.startTime,!!input.courseMapUrl,
+    !!input.timeLimit,!!input.packetPickup].filter(Boolean).length;
+  const age=Date.now()-new Date(input.lastVerifiedAt ?? 0).getTime();
+  const recent=age>=0 && age<30*86400000;
   const confidence: RaceScoreResult["confidence"] =
-    totalWeight >= 0.7 ? "high" : totalWeight >= 0.4 ? "medium" : "low";
+    totalWeight>=0.7 && recent && facts>=4 ? "high" : totalWeight>=0.4 && facts>=2 ? "medium" : "low";
 
   // Headline — pick the highest contributor as the "why this score" hook.
   const sortedComps = [...components].sort((a, b) => b.contribution - a.contribution);

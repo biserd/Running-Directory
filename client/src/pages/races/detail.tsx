@@ -17,7 +17,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { ToolsCTA } from "@/components/tools-cta";
+import { RacePreparation } from "@/components/race-preparation";
 import { ReviewSection } from "@/components/review-section";
 import { ScoreBlock } from "@/components/score-block";
 import { BestForBadges } from "@/components/best-for-badges";
@@ -446,7 +446,7 @@ function RaceProgramDetails({ race }: { race: Race }) {
   const showDate = options.some(option => option.date !== race.date);
   const showFee = options.some(option => option.fee != null);
   const venue = program?.venue;
-  const verifiedAt = program ? race.lastSeenAt : race.lastVerifiedAt;
+  const verifiedAt = race.lastVerifiedAt;
   const sourceUrl = [race.sourceUrl, race.registrationUrl, race.website].find(url => /^https?:\/\//i.test(url ?? ""));
   return (
     <section aria-labelledby="race-program-heading" className="space-y-4" data-testid="race-day-details">
@@ -484,7 +484,7 @@ function RaceProgramDetails({ race }: { race: Race }) {
       {race.registrationDeadline && <p className="text-sm"><span className="font-semibold">Published registration deadline</span> {raceDateLabel(race.registrationDeadline)}</p>}
       {sourceUrl && (
         <p className="text-sm text-muted-foreground">
-          {showFee && "Listed fees exclude processing charges. "}
+          {showFee && "Listed fees may exclude processing charges. "}
           {verifiedAt && <>Details checked {raceDateLabel(new Date(verifiedAt).toISOString().slice(0, 10))}. </>}
           <a href={sourceUrl} className="text-primary underline" target="_blank" rel="noopener noreferrer">Confirm details with the organizer</a>.
         </p>
@@ -532,12 +532,7 @@ export default function RaceDetail() {
     staleTime: 1000 * 60 * 30,
   });
 
-  const { data: elevation } = useQuery({
-    queryKey: ["/api/elevation-profile", race?.city, race?.state],
-    queryFn: () => apiGetElevationProfile({ lat: race!.lat, lng: race!.lng, city: race!.city, state: race!.state }),
-    enabled: !!race,
-    staleTime: 1000 * 60 * 60,
-  });
+
 
   if (isLoading) {
     return (
@@ -682,10 +677,7 @@ export default function RaceDetail() {
             <PhotoCarousel photos={race.photoUrls} raceName={race.name} />
           )}
 
-          {/* Section 5: Course profile / elevation */}
-          {elevation?.type === "available" && (
-            <ElevationProfileChart elevation={elevation} />
-          )}
+
 
           {/* Section 6: Course features */}
           <section data-testid="section-course-features">
@@ -774,7 +766,7 @@ export default function RaceDetail() {
           </section>
 
           {/* Section 12: Tools CTA */}
-          <section><ToolsCTA /></section>
+          <RacePreparation key={race.id} race={race} />
         </div>
 
         <aside className="space-y-8">
@@ -789,7 +781,7 @@ export default function RaceDetail() {
               <li className="flex justify-between border-b pb-2"><span className="text-muted-foreground">Packet pickup</span><span className="font-medium text-right max-w-[60%]" data-testid="text-packet-pickup">{race.packetPickup || <span className="text-muted-foreground italic">Not provided</span>}</span></li>
               <li className="flex justify-between border-b pb-2"><span className="text-muted-foreground">Parking</span><span className="font-medium text-right max-w-[60%]" data-testid="text-parking">{race.parkingNotes || <span className="text-muted-foreground italic">Not provided</span>}</span></li>
               <li className="flex justify-between border-b pb-2"><span className="text-muted-foreground">Transit-friendly</span><span className="font-medium" data-testid="text-transit-friendly">{race.transitFriendly == null ? <span className="text-muted-foreground italic">Unknown</span> : (race.transitFriendly ? "Yes" : "No")}</span></li>
-              <li className="flex justify-between pt-2"><span className="text-muted-foreground">Boston Qualifier</span><span className={`font-medium ${race.bostonQualifier === true ? "text-green-600" : "text-muted-foreground"}`} data-testid="text-bq">{race.bostonQualifier == null ? <span className="text-muted-foreground italic">Unknown</span> : (race.bostonQualifier ? "Yes" : "No")}</span></li>
+              <li className="flex justify-between pt-2"><span className="text-muted-foreground">Boston Qualifier</span><span className={`font-medium ${race.bostonQualifier === true ? "text-green-600" : "text-muted-foreground"}`} data-testid="text-bq">{race.bostonQualifier !== true ? <span className="text-muted-foreground italic">Unknown</span> : (race.bostonQualifier ? "Yes" : "No")}</span></li>
             </ul>
           </div>
 

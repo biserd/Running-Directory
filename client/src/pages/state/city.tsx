@@ -82,11 +82,7 @@ export default function CityHub() {
               <MapPin className="h-5 w-5 text-primary" />
               Races in {cityName}
             </h2>
-            <Link href={`/races/state/${stateSlug}/city/${citySlug}`}>
-              <Button variant="ghost" size="sm" data-testid="link-view-all-races">
-                View all {cityName} races <ArrowRight className="h-4 w-4 ml-1" />
-              </Button>
-            </Link>
+
           </div>
 
           {racesLoading ? (

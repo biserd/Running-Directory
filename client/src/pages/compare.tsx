@@ -1,3 +1,7 @@
+import { useState } from "react";
+import { RacePreparation } from "@/components/race-preparation";
+import { projectOffering } from "@shared/offering";
+import { growthEvent } from "@/lib/analytics";
 import { Layout } from "@/components/layout";
 import { Link, useSearch, useLocation } from "wouter";
 import { useQuery } from "@tanstack/react-query";
@@ -116,7 +120,7 @@ function buildFieldGroups(): FieldGroup[] {
           render: r => (r.elevationGainM != null ? `${r.elevationGainM}m gain` : r.elevation || "—"),
         },
         {
-          label: "Entry fee",
+          label: "Listed fee",
           highlight: { key: "priceMin", better: "lower" },
           render: r => fmtPrice(r.priceMin, r.priceMax),
         },
@@ -249,7 +253,7 @@ function RegisterCTAs({ race }: { race: Race }) {
           onClick={() => apiTrackOutbound({ raceId: race.id, destination: race.registrationUrl ? "registration" : "website", targetUrl: url })}
         >
           <a href={url} target="_blank" rel="noopener noreferrer nofollow">
-            Register <ExternalLink className="ml-1 h-3.5 w-3.5" />
+            Check entry <ExternalLink className="ml-1 h-3.5 w-3.5" />
           </a>
         </Button>
       ) : (
@@ -379,19 +383,25 @@ export default function ComparePage() {
   const ids = parseIds(search);
   const { remove: removeFromCart, clear } = useCompareCart();
 
-  const { data: races, isLoading, error } = useQuery({
+  const { data: editions, isLoading, error } = useQuery({
     queryKey: ["/api/races/compare", ids.join(",")],
     queryFn: () => apiCompareRaces(ids),
     enabled: ids.length >= 2,
   });
 
+  const [goal,setGoal]=useState<number>();
+  const params=new URLSearchParams(search);
+  const races=editions?.map(row=>projectOffering(row,params.get("d"+row.id) ?? undefined)[0] ?? row);
+  const chosen=races?.find(row=>row.id===goal);
   const handleRemove = (id: number) => {
     removeFromCart(id);
     const next = ids.filter(x => x !== id);
     if (next.length === 0) {
       setLocation("/compare");
     } else {
-      setLocation(`/compare?ids=${next.join(",")}`);
+      params.set("ids",next.join(","));
+      params.delete("d"+id);
+      setLocation("/compare?"+params);
     }
   };
 
@@ -415,7 +425,7 @@ export default function ComparePage() {
               Side-by-side race comparison
             </h1>
             <p className="text-muted-foreground text-lg max-w-2xl" data-testid="text-compare-description">
-              Stack 2–4 races against each other on entry fee, elevation, weather, vibe, value, and PR potential. Best value in each row is highlighted.
+              Stack 2–4 races against each other on entry fee, elevation, weather, vibe, value, and PR potential. Listed fees can change. Check current prices with the organizer.
             </p>
           </div>
 
@@ -445,6 +455,26 @@ export default function ComparePage() {
             <Card><CardContent className="p-10 text-center text-muted-foreground" data-testid="text-compare-not-found">Some of those races aren't in our database. Try picking different ones.</CardContent></Card>
           ) : (
             <>
+              <div className="grid gap-3 mb-6 md:grid-cols-2">
+                {editions?.map(row=><div key={row.id} className="min-w-0 rounded-lg border p-3">
+                  <label className="block font-medium">{row.name}
+                    <select className="mt-2 w-full border rounded-md bg-background p-2" value={params.get("d"+row.id) ?? ""}
+                      onChange={e=>{
+                        const qs=new URLSearchParams({ids:ids.join(",")});
+                        for (const race of editions) {
+                          const v=race.id===row.id ? e.target.value:params.get("d"+race.id);
+                          if (v && race.distanceOptions.includes(v)) qs.set("d"+race.id,v);
+                        }
+                        setLocation("/compare?"+qs);growthEvent("compare","compare");
+                      }}>
+                      <option value="">All events</option>
+                      {row.distanceOptions.filter(d=>projectOffering(row,d).length).map(d=><option key={d}>{d}</option>)}
+                    </select>
+                  </label>
+                  <button className="text-sm underline mt-3" onClick={()=>setGoal(row.id)}>Plan for this race</button>
+                </div>)}
+              </div>
+              {chosen && <div className="mb-6"><RacePreparation key={chosen.id+chosen.distance} race={chosen} surface="compare" /></div>}
               <DesktopCompareTable races={races} groups={groups} onRemove={handleRemove} />
               <MobileCompareCards races={races} groups={groups} onRemove={handleRemove} />
               <div className="mt-8 flex flex-wrap items-center justify-between gap-3">

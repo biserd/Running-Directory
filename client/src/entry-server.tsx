@@ -1,5 +1,5 @@
 import { renderToString } from "react-dom/server";
-import { QueryClient, dehydrate } from "@tanstack/react-query";
+import { QueryClient, dehydrate, skipToken } from "@tanstack/react-query";
 import { Router } from "wouter";
 import App from "./App";
 
@@ -31,6 +31,8 @@ export async function render(
   const queryClient = new QueryClient({
     defaultOptions: {
       queries: {
+        // Only explicit server prefetches populate this request. Private browser queries stay disabled.
+        queryFn: skipToken,
         retry: false,
         staleTime: Infinity,
       },

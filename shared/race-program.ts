@@ -3,12 +3,17 @@ import { getStateName, getStateSlug } from "./states";
 export interface RaceProgram {
   venue?: { street: string; postalCode?: string };
   timeZone?: string;
-  options: { name: string; date: string; startTime: string; distance?: string; fee?: number }[];
+  status?: "scheduled" | "cancelled" | "postponed" | "rescheduled";
+  previousDate?: string;
+  options: { name: string; date: string; startTime: string; distance?: string; fee?: number;
+    meters?:number; category?:string; surface?:string; open?:boolean; deadline?:string;
+    format?:"individual"|"relay"|"virtual"; eligibility?:string; registrationUrl?:string }[];
 }
 
 export function raceOptionsForDistance(program: RaceProgram | null | undefined, distance: string) {
   return program?.options?.filter(option =>
-    option.distance?.toLowerCase() === distance.toLowerCase() &&
+    (option.category ?? option.distance)?.toLowerCase() === distance.toLowerCase() &&
+    (!option.format || option.format==="individual") &&
     !/\b(?:virtual|wheelchair|relay|challenge|kids?|youth|junior|volunteer)\b/i.test(option.name)
   ) ?? [];
 }
@@ -66,7 +71,7 @@ export function raceListingDescription(race: RaceFacts) {
 export function raceEventStartDate(date: string, program?: RaceProgram | null) {
   const start = program?.options[0];
   const clock = start?.startTime.match(/^(\d{1,2}):(\d{2}) (AM|PM)$/);
-  if (!clock || start?.date !== date || !program?.timeZone) return date;
+  if (!clock || Number(clock[1])<1 || Number(clock[1])>12 || Number(clock[2])>59 || start?.date !== date || !program?.timeZone) return date;
   const hours = Number(clock[1]) % 12 + (clock[3] === "PM" ? 12 : 0);
   const local = `${date}T${String(hours).padStart(2, "0")}:${clock[2]}:00`;
   try {

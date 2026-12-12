@@ -1,3 +1,4 @@
+import { CalendarSummary } from "@/components/calendar-summary";
 import { useParams, Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { SeoListing } from "@/components/seo/seo-listing";
@@ -140,12 +141,12 @@ export default function StateDistancePage() {
       ]}
       eyebrow={`${distanceCfg.label} · ${state.name}`}
       title={`${distanceCfg.plural} in ${state.name}`}
-      intro={calendar?.intro ?? `Every ${distanceCfg.label.toLowerCase()} we track across ${state.name}, sorted by date. Each card shows deterministic 0–100 scores for beginner-friendliness, PR potential, value, vibe, and family appeal.`}
+      intro={calendar?.intro ?? `Find ${distanceCfg.plural.toLowerCase()} across ${state.name}. Compare dates, check local starts, and follow the organizer’s link before booking travel.`}
       races={list}
       isLoading={isLoading}
       toolbar={toolbar}
-      beforeRaces={calendar && <HalfMarathonComparison calendar={calendar} asOf={new Date().toISOString().slice(0, 10)} />}
-      raceDistance={calendar ? "Half Marathon" : undefined}
+      beforeRaces={<><CalendarSummary rows={list} />{calendar && <HalfMarathonComparison calendar={calendar} asOf={new Date().toISOString().slice(0, 10)} />}</>}
+      raceDistance={distanceCfg.distance || undefined}
       relatedLinks={[
         ...(calendar?.links ?? []),
         ...otherDistances,
