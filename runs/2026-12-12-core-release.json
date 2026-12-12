@@ -1,0 +1,417 @@
+{
+  "date": "2026-12-12",
+  "recorded_at": "2026-12-12T17:56:32-05:00",
+  "runner": "Codex release and post-deploy audit",
+  "skills": [
+    "seo-autopilot",
+    "blog-refresher",
+    "seo-title-optimization"
+  ],
+  "checked_main": "11e5ea40023b90b33db1f79df9e47110431e2c4c",
+  "previous_main": "71aa7ad567224838c9ec9e93fb10dfea924f11ec",
+  "active_worker_version": "f68566a2-e764-4b9f-a555-2c4cfe440d7d",
+  "active_worker_traffic_percent": 100,
+  "deployment_status": "GitHub main verified. Promoted Cloudflare Worker version 34 after preview checks. Production traffic and public HTML verified.",
+  "stages": {
+    "seo-autopilot": "Permanent city canonical redirects, calendar summaries, direct comparisons by event, race preparation and referral links, conservative event markup, data corrections, reduced third-party inventory and expanded daily SEO checks. Five new regional keyword mappings.",
+    "blog-refresher": "Search Console reported 38 sitewide Web search impressions. The leading page had 11 impressions and the leading reported queries had two each. No page and query could reach the 25-impression minimum for a refresh in positions 8–20.",
+    "seo-title-optimization": "The leading page recorded 11 impressions across all devices, below the 100-impression threshold for a page and device. No title or H1 change qualified. No title measurements or tracked blog edits were pending."
+  },
+  "changed_urls": [
+    "https://running.services/austin-tx/10k-races",
+    "https://running.services/austin-tx/5k-races",
+    "https://running.services/austin-tx/half-marathons",
+    "https://running.services/boston-ma/5k-races",
+    "https://running.services/boston-ma/half-marathons",
+    "https://running.services/denver-co/10k-races",
+    "https://running.services/denver-co/5k-races",
+    "https://running.services/denver-co/half-marathons",
+    "https://running.services/denver-co/marathons",
+    "https://running.services/los-angeles-ca/10k-races",
+    "https://running.services/los-angeles-ca/5k-races",
+    "https://running.services/los-angeles-ca/half-marathons",
+    "https://running.services/los-angeles-ca/marathons",
+    "https://running.services/miami-fl/10k-races",
+    "https://running.services/miami-fl/5k-races",
+    "https://running.services/miami-fl/half-marathons",
+    "https://running.services/miami-fl/marathons",
+    "https://running.services/new-york-ny/5k-races",
+    "https://running.services/new-york-ny/half-marathons",
+    "https://running.services/new-york-ny/marathons",
+    "https://running.services/philadelphia-pa/10k-races",
+    "https://running.services/philadelphia-pa/5k-races",
+    "https://running.services/philadelphia-pa/half-marathons",
+    "https://running.services/philadelphia-pa/marathons",
+    "https://running.services/state/california/10k-races",
+    "https://running.services/state/california/5k-races",
+    "https://running.services/state/california/half-marathons",
+    "https://running.services/state/california/marathons",
+    "https://running.services/state/colorado/10k-races",
+    "https://running.services/state/colorado/5k-races",
+    "https://running.services/state/colorado/half-marathons",
+    "https://running.services/state/colorado/marathons",
+    "https://running.services/state/florida/10k-races",
+    "https://running.services/state/florida/5k-races",
+    "https://running.services/state/florida/half-marathons",
+    "https://running.services/state/florida/marathons",
+    "https://running.services/state/new-york/10k-races",
+    "https://running.services/state/new-york/5k-races",
+    "https://running.services/state/new-york/half-marathons",
+    "https://running.services/state/new-york/marathons",
+    "https://running.services/state/texas/10k-races",
+    "https://running.services/state/texas/5k-races",
+    "https://running.services/state/texas/half-marathons",
+    "https://running.services/state/texas/marathons",
+    "https://running.services/races/rivertown-races-grand-rapids-mi",
+    "https://running.services/races/winterfest-5k-fun-run-thornton-co",
+    "https://running.services/races/spring-in-the-vines-5k-williamstown-nj",
+    "https://running.services/races/ktc-premier-series-knoxville-tn",
+    "https://running.services/races/nycruns-frozen-penguin-5k-new-york-ny",
+    "https://running.services/developers",
+    "https://running.services/compare",
+    "https://running.services/race-shopper",
+    "https://running.services/races/state/new-york/city/new-york",
+    "https://running.services/sitemap-pages.xml",
+    "https://running.services/sitemap-seo.xml"
+  ],
+  "coverage": "Representative template examples only. Guide inventory and scheduled runs are dynamic.",
+  "metrics_source": "runs/2026-12-12-codex-daily-seo.json",
+  "baseline": {
+    "search_console": {
+      "source": "Signed-in Chrome, sc-domain:running.services, Web search",
+      "period": {
+        "start": "2026-11-13",
+        "end": "2026-12-10"
+      },
+      "clicks": 0,
+      "impressions": 38,
+      "ctr": 0,
+      "average_position": 76.1,
+      "highest_page_impressions": 11,
+      "highest_impression_page": "https://running.services/los-angeles-ca/half-marathons",
+      "highest_reported_query_impressions": 2,
+      "previous_saved_run": {
+        "date": "2026-12-10",
+        "start": "2026-11-10",
+        "end": "2026-12-07",
+        "clicks": 0,
+        "impressions": 16,
+        "ctr": 0,
+        "average_position": 63.6
+      }
+    },
+    "ga4": {
+      "source": "Signed-in Chrome, Running.Services property 523756658",
+      "period": {
+        "start": "2026-11-14",
+        "end": "2026-12-11"
+      },
+      "organic_search_sessions": 28,
+      "organic_search_engaged_sessions": 20,
+      "previous_saved_run": {
+        "date": "2026-12-10",
+        "start": "2026-11-12",
+        "end": "2026-12-09",
+        "organic_search_sessions": 26,
+        "organic_search_engaged_sessions": 19
+      },
+      "events": {
+        "generate_lead": {
+          "status": "No exact matching row",
+          "count": null
+        },
+        "race_claim_verified": {
+          "status": "No exact matching row",
+          "count": null
+        },
+        "excluded_qa_rows": [
+          "qa_generate_lead",
+          "qa_race_claim_verified"
+        ],
+        "note": "Both filters returned only a QA event. Production conversion behavior was unverified. No test events were generated."
+      }
+    }
+  },
+  "after_metrics": "Await complete 7 and 28 day reporting windows. No production lead, traffic lift, or incremental indexing attributed to this release.",
+  "audit_before": {
+    "sitemaps": 8,
+    "sitemap_urls": 9946,
+    "pages_checked": 160,
+    "internal_targets_checked": 90,
+    "issues": []
+  },
+  "audit": {
+    "sitemaps": 8,
+    "sitemap_urls": 9945,
+    "pages_checked": 166,
+    "internal_targets_checked": 90,
+    "issues": []
+  },
+  "checks": {
+    "tests_passed": 11,
+    "build": "TypeScript, client and SSR passed. Main client chunk warning.",
+    "compare_urls_checked": 69,
+    "race_sitemap_before_after": [
+      8534,
+      8534
+    ],
+    "upcoming_records": 8602,
+    "calendar_summaries": [
+      0,
+      44
+    ],
+    "comparison_links": [
+      0,
+      38
+    ],
+    "calendar_inventory": {
+      "/austin-tx/10k-races": [
+        36,
+        36
+      ],
+      "/austin-tx/5k-races": [
+        39,
+        39
+      ],
+      "/austin-tx/half-marathons": [
+        29,
+        29
+      ],
+      "/boston-ma/5k-races": [
+        5,
+        5
+      ],
+      "/boston-ma/half-marathons": [
+        13,
+        13
+      ],
+      "/denver-co/10k-races": [
+        10,
+        10
+      ],
+      "/denver-co/5k-races": [
+        25,
+        25
+      ],
+      "/denver-co/half-marathons": [
+        7,
+        7
+      ],
+      "/denver-co/marathons": [
+        1,
+        1
+      ],
+      "/los-angeles-ca/10k-races": [
+        38,
+        38
+      ],
+      "/los-angeles-ca/5k-races": [
+        48,
+        48
+      ],
+      "/los-angeles-ca/half-marathons": [
+        60,
+        60
+      ],
+      "/los-angeles-ca/marathons": [
+        2,
+        2
+      ],
+      "/miami-fl/10k-races": [
+        1,
+        1
+      ],
+      "/miami-fl/5k-races": [
+        17,
+        17
+      ],
+      "/miami-fl/half-marathons": [
+        1,
+        1
+      ],
+      "/miami-fl/marathons": [
+        1,
+        1
+      ],
+      "/new-york-ny/5k-races": [
+        60,
+        60
+      ],
+      "/new-york-ny/half-marathons": [
+        2,
+        2
+      ],
+      "/new-york-ny/marathons": [
+        1,
+        1
+      ],
+      "/philadelphia-pa/10k-races": [
+        3,
+        3
+      ],
+      "/philadelphia-pa/5k-races": [
+        18,
+        18
+      ],
+      "/philadelphia-pa/half-marathons": [
+        6,
+        6
+      ],
+      "/philadelphia-pa/marathons": [
+        1,
+        1
+      ],
+      "/state/california/10k-races": [
+        60,
+        60
+      ],
+      "/state/california/5k-races": [
+        60,
+        60
+      ],
+      "/state/california/half-marathons": [
+        60,
+        60
+      ],
+      "/state/california/marathons": [
+        30,
+        30
+      ],
+      "/state/colorado/10k-races": [
+        60,
+        60
+      ],
+      "/state/colorado/5k-races": [
+        60,
+        60
+      ],
+      "/state/colorado/half-marathons": [
+        60,
+        60
+      ],
+      "/state/colorado/marathons": [
+        8,
+        8
+      ],
+      "/state/florida/10k-races": [
+        60,
+        60
+      ],
+      "/state/florida/5k-races": [
+        60,
+        60
+      ],
+      "/state/florida/half-marathons": [
+        60,
+        60
+      ],
+      "/state/florida/marathons": [
+        45,
+        45
+      ],
+      "/state/new-york/10k-races": [
+        60,
+        60
+      ],
+      "/state/new-york/5k-races": [
+        60,
+        60
+      ],
+      "/state/new-york/half-marathons": [
+        60,
+        60
+      ],
+      "/state/new-york/marathons": [
+        15,
+        15
+      ],
+      "/state/texas/10k-races": [
+        60,
+        60
+      ],
+      "/state/texas/5k-races": [
+        60,
+        60
+      ],
+      "/state/texas/half-marathons": [
+        60,
+        60
+      ],
+      "/state/texas/marathons": [
+        38,
+        38
+      ]
+    },
+    "curated_sitemap_change": "/best/flat-fast-marathons omitted below five results. Recheck eligible inventory.",
+    "guides": {
+      "guides": 50,
+      "indexable": 50,
+      "excluded": 0,
+      "maps": 49,
+      "samples": {
+        "/race-guides/2027/florida": {
+          "raceLinks": 48,
+          "sitemap": true
+        },
+        "/race-guides/2027/new-york": {
+          "raceLinks": 47,
+          "sitemap": true
+        }
+      },
+      "suppressed": []
+    },
+    "chrome": "Philadelphia calendar to three preselected half marathons to a training plan link. No horizontal overflow at 390px viewport. No lead test or external signup.",
+    "data": "Three guarded corrections. Decimal fun-run distance and two seasonal tags. Rivertown half returned Apr 17 at 7:55 AM with a listed $60 price, separate from Apr 16 youth mile.",
+    "distribution": "Public MCP discovery and anonymous search verified with the repository protocol. Only independently curated inventory in /api/v1 and MCP. Anonymous REST returned 401."
+  },
+  "indexing": {
+    "source": "Search Console Page indexing and URL Inspection via signed-in Chrome",
+    "latest_report_date": "2026-12-06",
+    "indexed": 21,
+    "not_indexed_approx": 13600,
+    "discovered_not_indexed": 11736,
+    "crawled_not_indexed": 143,
+    "index_and_seo_sitemaps": "Success on Dec 12, before recrawl of changes",
+    "on_google": [
+      "/state/florida/half-marathons",
+      "/state/colorado/half-marathons"
+    ],
+    "priority_queue_confirmed": [
+      "/state/new-york/5k-races",
+      "/state/california/half-marathons",
+      "/state/texas/half-marathons"
+    ],
+    "status": "Discovered and not indexed at inspection. Priority crawl requests accepted. Check current result before considering a new request."
+  },
+  "dataforseo": {
+    "weekly_batch_id": "2026-12-07",
+    "new_paid_requests": 0,
+    "rolling_ceiling_usd": 4.75,
+    "rolling_committed_usd": 0.286608,
+    "rolling_available_usd": 4.463392
+  },
+  "automation": {
+    "active": true,
+    "daily_local_time": "07:15 America/New_York",
+    "weekly": "Monday, with missed-batch recovery",
+    "monthly": "30 day map and measurement review"
+  },
+  "next_actions": [
+    {
+      "check": "2026-12-14",
+      "work": "Recheck queued canonical calendars and review coverage, weekly competitor and mobile rank and AI samples without duplicate paid calls. Keep the anti-overlap lock."
+    },
+    {
+      "check": "2026-12-20",
+      "work": "Review the first seven complete post-release days once complete data exists. Compare events, visits, organic clicks and impressions by landing URL. Recheck the sparse curated calendar."
+    },
+    {
+      "check": "2027-01-10",
+      "work": "Evaluate the first 28 complete days once available. Preserve pending title locks and measure actual conversions separately from outbound clicks."
+    }
+  ],
+  "blockers": [
+    "Automated feed refresh remains inactive. Use independently verified corrections. Do not enable further third-party distribution.",
+    "No fresh editorial eligibility or verified post-release conversion outcome."
+  ]
+}
