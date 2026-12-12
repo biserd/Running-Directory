@@ -1,0 +1,148 @@
+{
+  "date": "2026-12-12",
+  "triggered_at": "2026-12-12T12:11:05.725Z",
+  "runner": "Codex local scheduled run",
+  "skills": [
+    "seo-autopilot",
+    "blog-refresher",
+    "seo-title-optimization"
+  ],
+  "checked_main": "71aa7ad567224838c9ec9e93fb10dfea924f11ec",
+  "deployment_status": "No site edit qualified. Verified that the active regional Worker deployment serves 100% of production traffic.",
+  "active_worker_version": "406f6608-7d7f-44d8-8d17-802a64b47dd2",
+  "active_worker_traffic_percent": 100,
+  "stages": {
+    "seo-autopilot": "The production audit found no issues in the sitemap, robots, redirects, internal links, canonicals or metadata in its sample. All five regional calendars and twelve updated race listings passed production checks. Reused the December 7 weekly DataForSEO batch. No technical fix or comparison page qualified.",
+    "blog-refresher": "Search Console reported 38 sitewide Web search impressions. The leading page had 11 impressions and the leading reported queries had two each. No page and query could reach the 25-impression minimum for a refresh in positions 8–20.",
+    "seo-title-optimization": "The leading page recorded 11 impressions across all devices, below the 100-impression threshold for a page and device. No title or H1 change qualified. No title measurements or tracked blog edits were pending."
+  },
+  "changed_urls": [],
+  "audit": {
+    "sitemaps": 8,
+    "sitemap_urls": 9946,
+    "pages_checked": 160,
+    "internal_targets_checked": 90,
+    "issues": []
+  },
+  "regional_release_live": {
+    "calendar_pages": [
+      {
+        "path": "/los-angeles-ca/half-marathons",
+        "title": "Los Angeles Half Marathons | Dates &amp; Race Calendar",
+        "linkedRaces": 60
+      },
+      {
+        "path": "/state/new-york/half-marathons",
+        "title": "Half Marathons in New York | Statewide Race Calendar",
+        "linkedRaces": 60
+      },
+      {
+        "path": "/philadelphia-pa/half-marathons",
+        "title": "Half Marathons in Philadelphia | Race Calendar",
+        "linkedRaces": 6
+      },
+      {
+        "path": "/boston-ma/half-marathons",
+        "title": "Half Marathons Near Boston | Race Calendar",
+        "linkedRaces": 13
+      },
+      {
+        "path": "/new-york-ny/5k-races",
+        "title": "5K Races in NYC | Five-Borough Race Calendar",
+        "linkedRaces": 60
+      }
+    ],
+    "updated_race_listings_verified": 12,
+    "sitemap_verified": true,
+    "guide_links_verified": true,
+    "most_recent_google_url_inspection": {
+      "date": "2026-12-09",
+      "indexed": 5,
+      "inspected": 5,
+      "record": "runs/2026-12-09-codex-daily-seo.json"
+    }
+  },
+  "search_console": {
+    "source": "Signed-in Chrome, sc-domain:running.services, Web search",
+    "period": {
+      "start": "2026-11-13",
+      "end": "2026-12-10"
+    },
+    "clicks": 0,
+    "impressions": 38,
+    "ctr": 0,
+    "average_position": 76.1,
+    "highest_page_impressions": 11,
+    "highest_impression_page": "https://running.services/los-angeles-ca/half-marathons",
+    "highest_reported_query_impressions": 2,
+    "previous_saved_run": {
+      "date": "2026-12-10",
+      "start": "2026-11-10",
+      "end": "2026-12-07",
+      "clicks": 0,
+      "impressions": 16,
+      "ctr": 0,
+      "average_position": 63.6
+    }
+  },
+  "ga4": {
+    "source": "Signed-in Chrome, Running.Services property 523756658",
+    "period": {
+      "start": "2026-11-14",
+      "end": "2026-12-11"
+    },
+    "organic_search_sessions": 28,
+    "organic_search_engaged_sessions": 20,
+    "previous_saved_run": {
+      "date": "2026-12-10",
+      "start": "2026-11-12",
+      "end": "2026-12-09",
+      "organic_search_sessions": 26,
+      "organic_search_engaged_sessions": 19
+    },
+    "events": {
+      "generate_lead": {
+        "status": "No exact matching row",
+        "count": null
+      },
+      "race_claim_verified": {
+        "status": "No exact matching row",
+        "count": null
+      },
+      "excluded_qa_rows": [
+        "qa_generate_lead",
+        "qa_race_claim_verified"
+      ],
+      "note": "Both filters returned only a QA event. Production conversion behavior was unverified. No test events were generated."
+    }
+  },
+  "dataforseo": {
+    "weekly_batch_id": "2026-12-07",
+    "status": "Reused the completed batch with unchecked requests",
+    "record": "runs/2026-12-07-dataforseo-weekly.json",
+    "mobile_queries_checked": 14,
+    "mobile_unchecked": 4,
+    "ai_samples_checked": 8,
+    "ai_unchecked": 1,
+    "new_paid_requests": 0,
+    "new_confirmed_spend_usd": 0,
+    "rolling_ceiling_usd": 4.75,
+    "rolling_committed_usd": 0.286608,
+    "rolling_pending_reservations_usd": 0.006,
+    "rolling_available_usd": 4.463392
+  },
+  "keyword_map": {
+    "last_reviewed": "2026-11-30",
+    "monthly_review_due": false,
+    "updated": false,
+    "new_comparison_page": false
+  },
+  "state_guides": {
+    "weekly_review_completed": "2026-12-07",
+    "record": "runs/2026-12-07-codex-daily-seo.json"
+  },
+  "blockers": [
+    "No Search Console opportunity met the blog or title impression threshold.",
+    "GA4 listed no exact lead or race claim event in the selected period."
+  ]
+}
