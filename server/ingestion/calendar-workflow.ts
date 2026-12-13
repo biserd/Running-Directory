@@ -1,5 +1,5 @@
 import { WorkflowEntrypoint, type WorkflowEvent, type WorkflowStep } from "cloudflare:workers";
-import { fetch2027Page, initCalendar, priorPage, saveCalendarPage, YEAR_PAGE_SIZE } from "./annual";
+import { calendarWindow, fetch2027Page, initCalendar, priorPage, saveCalendarPage, YEAR_PAGE_SIZE } from "./annual";
 import { reserveFeed } from "./feed-lease";
 import { fetchChangedRaces, US_STATES } from "./runsignup";
 import { runScheduledImport } from "./scheduled";
@@ -59,7 +59,8 @@ export class RaceCalendarImport extends WorkflowEntrypoint<Env, Job> {
           if(done) return done;
           const release=await reserveFeed();
           try{
-            const {fetched,records}=await fetch2027Page({token,secret},state,page,new Date());
+            const window=await calendarWindow(db,run,state,page);
+            const {fetched,records}=await fetch2027Page({token,secret},state,window.page,new Date(),fetch,window.from);
             return await saveCalendarPage(db,run,state,page,fetched,records,Date.now());
           } finally { await release(); }
         });

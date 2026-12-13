@@ -2,7 +2,7 @@ import {test} from "node:test";
 import assert from "node:assert/strict";
 import {DatabaseSync} from "node:sqlite";
 import {readdirSync,readFileSync} from "node:fs";
-import {fetch2027Page,initCalendar,priorPage,saveCalendarPage} from "./annual";
+import {calendarWindow,fetch2027Page,initCalendar,priorPage,saveCalendarPage} from "./annual";
 
 test("full year has no modification cutoff and only imports eligible US race events",async()=>{
   const race=(id:number,date="12/31/2027",state="NY",type="running_race")=>({race:{
@@ -52,6 +52,11 @@ test("calendar pages are atomic, preserve claims, archive prior editions and cou
     distanceOptions:["5K"],raceProgram:{options:[]},priceMin:15}));
   const first=await saveCalendarPage(db,"first","NY",1,100,input,111);
   assert.equal(first.created,100);
+  assert.deepEqual(await calendarWindow(db,"first","NY",10),{page:10,from:"2027-01-01"});
+  assert.deepEqual(await calendarWindow(db,"first","NY",11),{page:1,from:"2027-03-12"});
+  const overlap=await saveCalendarPage(db,"first","NY",11,100,input,123);
+  assert.equal(overlap.created+overlap.updated,0);
+  await assert.rejects(calendarWindow(db,"first","TX",11),/No confirmed date/);
   assert.equal((await priorPage(db,"first","NY",1))?.created,100);
   const n=(query:string)=>sql.prepare(query).get()?.n;
   assert.equal(n("SELECT count(*) n FROM races WHERE city_id=1 AND state_id=1 AND json_valid(race_program) AND json_valid(distance_options)"),100);

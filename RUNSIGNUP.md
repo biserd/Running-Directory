@@ -57,7 +57,10 @@ incomplete job can resume with the same instance ID and saved page ledger.
 Avoid starting another job for the same calendar while a run is active.
 
 The job requests January 1 through December 31 for each state and D.C.
-without a modification filter. It checks the actual event date, public listing
+without a modification filter. After ten full pages it starts a narrower date
+range on the last confirmed race date. Counts of fetched rows can include
+overlap at that boundary. New and refreshed counts are distinct by source ID
+and race ID. The importer checks the actual event date, public listing
 quality and location, preserves organizer-controlled records and older
 editions, and commits the source mapping and field provenance with the race.
 No other listings are deactivated. The annual scan never advances the

@@ -8,14 +8,16 @@ import { transformRace, US_STATES } from "./runsignup";
 
 // One public, state-scoped provider page. Never request participant data.
 export const YEAR_PAGE_SIZE = 100;
-export async function fetch2027Page(caller: Caller, state: string, page: number, now: Date, request = fetch) {
-  if (!US_STATES.includes(state) || !Number.isInteger(page) || page < 1 || page > 50) {
+export async function fetch2027Page(caller: Caller, state: string, page: number, now: Date, request = fetch,
+  from = "2027-01-01") {
+  if (!US_STATES.includes(state) || !Number.isInteger(page) || page < 1 || page > 10 ||
+      !/^2027-\d\d-\d\d$/.test(from) || from > "2027-12-31") {
     throw new Error("Invalid 2027 calendar page");
   }
   const url = new URL("https://api.runsignup.com/rest/races");
   url.search = new URLSearchParams({
     format: "json", country: "US", state, events: "T", include_event_days: "T",
-    start_date: "2027-01-01", end_date: "2027-12-31", search_start_date_only: "T",
+    start_date: from, end_date: "2027-12-31", search_start_date_only: "T",
     sort: "date ASC", page: String(page), results_per_page: String(YEAR_PAGE_SIZE),
   }).toString();
   const response = await providerRequest(url, caller, request);
@@ -26,11 +28,24 @@ export async function fetch2027Page(caller: Caller, state: string, page: number,
   for (const item of data.races) {
     if (!item?.race?.race_id) throw new Error("Missing race ID");
     const r = transformRace(item.race, now);
-    if (r && r.state === state && r.date.startsWith("2027-") && r.date >= today &&
+    if (r && r.state === state && r.date.startsWith("2027-") && r.date >= from && r.date >= today &&
         hasRaceListingValue({...r, distance:r.distance ?? "Other"}) &&
         !/\b(?:virtual only|test event|practice registration)\b/i.test(r.name)) records.set(r.externalId,r);
   }
   return {fetched:data.races.length, records:[...records.values()]};
+}
+
+// The public feed supports ten 100-result pages per date range. Include
+// the last date again to cover a day split across two pages. The item
+// ledger excludes any IDs already written in this run.
+export async function calendarWindow(db:D1Database, run:string, state:string, page:number) {
+  const offset = Math.floor((page-1)/10)*10;
+  if (!offset) return {page, from:"2027-01-01"};
+  const row = await db.prepare(`SELECT max(r.date) AS boundary FROM rsu_year_items i
+    JOIN races r ON r.id=i.race_id WHERE i.run=? AND i.state=? AND i.page BETWEEN ? AND ?`)
+    .bind(run,state,offset-9,offset).first<{boundary:string|null}>();
+  if (!row?.boundary?.startsWith("2027-")) throw new Error("No confirmed date for next calendar window");
+  return {page:page-offset,from:row.boundary};
 }
 
 function prepare(r: RawRaceRecord) {
