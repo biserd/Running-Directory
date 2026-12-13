@@ -1,0 +1,680 @@
+{
+  "date": "2026-12-13",
+  "runner": "Owner-requested full USA 2027 calendar import",
+  "checked_main": "21849c157d336f93a6fdb0ef06595304cdb47f6a",
+  "deployment_status": "GitHub main and Cloudflare production verified. Annual instance complete. Daily instance complete with zero repeat writes.",
+  "deployment": {
+    "release": "16d823f8-1d8f-4dfb-96ec-b0c1ae2807ab",
+    "percent": 100,
+    "number": 42,
+    "workflow": "running-directory-calendar",
+    "bound": true,
+    "callerReady": true,
+    "crons": [
+      "0 * * * *",
+      "15 10 * * *"
+    ]
+  },
+  "scope": "Registered public RunSignup calendar, Jan 1 to Dec 31 2027. All 50 states and DC. No modified-since filter, stale sweep, participant data or third-party feed export.",
+  "before": {
+    "active_2027": 7473,
+    "source_links": 22709,
+    "guide_links": 1756,
+    "guide_count": 50,
+    "race_sitemap": 8166
+  },
+  "after": {
+    "total_27": 9931,
+    "covered": 51,
+    "highlights": 2330,
+    "links": 23661,
+    "ids": 23661,
+    "unique_races": 23661,
+    "unlinked": 0,
+    "archived": 435,
+    "net_active_2027_change": 2458
+  },
+  "import": {
+    "run": "cf_685dbb31ee91c33f0aeed912659300dae1cd0a3060618ce71b37a41975033530",
+    "pages": 154,
+    "regions": 51,
+    "fetched": 12720,
+    "eligible": 9790,
+    "created": 952,
+    "updated": 8783,
+    "skipped": 2985,
+    "terminal_pages": 51,
+    "last_utc": "2026-12-13 22:05:01"
+  },
+  "verification": {
+    "written": 9735,
+    "distinct_races": 9735,
+    "distinct_ids": 9735,
+    "created": 952,
+    "refreshed": 8783,
+    "active": 9735,
+    "valid_year": 9735,
+    "match_state": 9735,
+    "protected": 0,
+    "match_source": 9735,
+    "sourced": 9735,
+    "first_seen_matches": 9735
+  },
+  "links": {
+    "guides": 51,
+    "sitemap": 10624,
+    "linked": 9914,
+    "checked": 9735,
+    "created": 952,
+    "missingGuide": 0,
+    "missingSitemap": 0,
+    "newGuideMisses": 0,
+    "newSitemapMisses": 0,
+    "examples": [],
+    "detailSamples": 51,
+    "verified": 51
+  },
+  "guide_verification": {
+    "guides": 51,
+    "indexable": 50,
+    "excluded": 1,
+    "maps": 50,
+    "samples": {
+      "/race-guides/2027/florida": {
+        "raceLinks": 1073,
+        "sitemap": true
+      },
+      "/race-guides/2027/new-york": {
+        "raceLinks": 326,
+        "sitemap": true
+      }
+    },
+    "suppressed": [
+      "/race-guides/2027/district-of-columbia"
+    ]
+  },
+  "regions": [
+    {
+      "state": "AK",
+      "region": "alaska",
+      "active": 27,
+      "added": 9,
+      "refreshed": 18,
+      "first_date": "2027-01-01",
+      "last_date": "2027-11-25"
+    },
+    {
+      "state": "AL",
+      "region": "alabama",
+      "active": 195,
+      "added": 19,
+      "refreshed": 176,
+      "first_date": "2027-01-01",
+      "last_date": "2027-12-11"
+    },
+    {
+      "state": "AR",
+      "region": "arkansas",
+      "active": 127,
+      "added": 6,
+      "refreshed": 121,
+      "first_date": "2027-01-01",
+      "last_date": "2027-12-04"
+    },
+    {
+      "state": "AZ",
+      "region": "arizona",
+      "active": 128,
+      "added": 13,
+      "refreshed": 115,
+      "first_date": "2027-01-02",
+      "last_date": "2027-12-11"
+    },
+    {
+      "state": "CA",
+      "region": "california",
+      "active": 619,
+      "added": 56,
+      "refreshed": 563,
+      "first_date": "2027-01-01",
+      "last_date": "2027-12-04"
+    },
+    {
+      "state": "CO",
+      "region": "colorado",
+      "active": 236,
+      "added": 18,
+      "refreshed": 218,
+      "first_date": "2027-01-01",
+      "last_date": "2027-12-05"
+    },
+    {
+      "state": "CT",
+      "region": "connecticut",
+      "active": 93,
+      "added": 6,
+      "refreshed": 87,
+      "first_date": "2027-01-01",
+      "last_date": "2027-11-27"
+    },
+    {
+      "state": "DC",
+      "region": "district-of-columbia",
+      "active": 7,
+      "added": 1,
+      "refreshed": 6,
+      "first_date": "2027-01-10",
+      "last_date": "2027-11-07"
+    },
+    {
+      "state": "DE",
+      "region": "delaware",
+      "active": 39,
+      "added": 2,
+      "refreshed": 37,
+      "first_date": "2027-01-01",
+      "last_date": "2027-11-28"
+    },
+    {
+      "state": "FL",
+      "region": "florida",
+      "active": 1053,
+      "added": 108,
+      "refreshed": 945,
+      "first_date": "2027-01-01",
+      "last_date": "2027-12-19"
+    },
+    {
+      "state": "GA",
+      "region": "georgia",
+      "active": 480,
+      "added": 63,
+      "refreshed": 417,
+      "first_date": "2027-01-01",
+      "last_date": "2027-12-11"
+    },
+    {
+      "state": "HI",
+      "region": "hawaii",
+      "active": 25,
+      "added": 2,
+      "refreshed": 23,
+      "first_date": "2027-01-01",
+      "last_date": "2027-11-25"
+    },
+    {
+      "state": "IA",
+      "region": "iowa",
+      "active": 129,
+      "added": 8,
+      "refreshed": 121,
+      "first_date": "2027-01-01",
+      "last_date": "2027-12-11"
+    },
+    {
+      "state": "ID",
+      "region": "idaho",
+      "active": 47,
+      "added": 0,
+      "refreshed": 47,
+      "first_date": "2027-01-01",
+      "last_date": "2027-11-20"
+    },
+    {
+      "state": "IL",
+      "region": "illinois",
+      "active": 262,
+      "added": 28,
+      "refreshed": 234,
+      "first_date": "2027-01-01",
+      "last_date": "2027-12-12"
+    },
+    {
+      "state": "IN",
+      "region": "indiana",
+      "active": 235,
+      "added": 12,
+      "refreshed": 223,
+      "first_date": "2027-01-01",
+      "last_date": "2027-12-11"
+    },
+    {
+      "state": "KS",
+      "region": "kansas",
+      "active": 77,
+      "added": 4,
+      "refreshed": 73,
+      "first_date": "2027-01-01",
+      "last_date": "2027-11-25"
+    },
+    {
+      "state": "KY",
+      "region": "kentucky",
+      "active": 165,
+      "added": 15,
+      "refreshed": 150,
+      "first_date": "2027-01-01",
+      "last_date": "2027-12-11"
+    },
+    {
+      "state": "LA",
+      "region": "louisiana",
+      "active": 126,
+      "added": 13,
+      "refreshed": 113,
+      "first_date": "2027-01-01",
+      "last_date": "2027-12-11"
+    },
+    {
+      "state": "MA",
+      "region": "massachusetts",
+      "active": 141,
+      "added": 13,
+      "refreshed": 128,
+      "first_date": "2027-01-01",
+      "last_date": "2027-12-12"
+    },
+    {
+      "state": "MD",
+      "region": "maryland",
+      "active": 169,
+      "added": 13,
+      "refreshed": 156,
+      "first_date": "2027-01-01",
+      "last_date": "2027-12-12"
+    },
+    {
+      "state": "ME",
+      "region": "maine",
+      "active": 62,
+      "added": 4,
+      "refreshed": 58,
+      "first_date": "2027-01-10",
+      "last_date": "2027-11-25"
+    },
+    {
+      "state": "MI",
+      "region": "michigan",
+      "active": 390,
+      "added": 42,
+      "refreshed": 348,
+      "first_date": "2027-01-01",
+      "last_date": "2027-11-27"
+    },
+    {
+      "state": "MN",
+      "region": "minnesota",
+      "active": 93,
+      "added": 4,
+      "refreshed": 89,
+      "first_date": "2027-01-01",
+      "last_date": "2027-12-11"
+    },
+    {
+      "state": "MO",
+      "region": "missouri",
+      "active": 196,
+      "added": 17,
+      "refreshed": 179,
+      "first_date": "2027-01-01",
+      "last_date": "2027-12-31"
+    },
+    {
+      "state": "MS",
+      "region": "mississippi",
+      "active": 38,
+      "added": 12,
+      "refreshed": 26,
+      "first_date": "2027-01-01",
+      "last_date": "2027-11-25"
+    },
+    {
+      "state": "MT",
+      "region": "montana",
+      "active": 79,
+      "added": 0,
+      "refreshed": 79,
+      "first_date": "2027-01-01",
+      "last_date": "2027-11-25"
+    },
+    {
+      "state": "NC",
+      "region": "north-carolina",
+      "active": 483,
+      "added": 45,
+      "refreshed": 438,
+      "first_date": "2027-01-01",
+      "last_date": "2027-12-04"
+    },
+    {
+      "state": "ND",
+      "region": "north-dakota",
+      "active": 11,
+      "added": 1,
+      "refreshed": 10,
+      "first_date": "2027-02-06",
+      "last_date": "2027-09-10"
+    },
+    {
+      "state": "NE",
+      "region": "nebraska",
+      "active": 45,
+      "added": 7,
+      "refreshed": 38,
+      "first_date": "2027-01-02",
+      "last_date": "2027-11-25"
+    },
+    {
+      "state": "NH",
+      "region": "new-hampshire",
+      "active": 55,
+      "added": 4,
+      "refreshed": 51,
+      "first_date": "2027-01-01",
+      "last_date": "2027-11-27"
+    },
+    {
+      "state": "NJ",
+      "region": "new-jersey",
+      "active": 272,
+      "added": 23,
+      "refreshed": 249,
+      "first_date": "2027-01-01",
+      "last_date": "2027-12-18"
+    },
+    {
+      "state": "NM",
+      "region": "new-mexico",
+      "active": 60,
+      "added": 8,
+      "refreshed": 52,
+      "first_date": "2027-01-09",
+      "last_date": "2027-11-25"
+    },
+    {
+      "state": "NV",
+      "region": "nevada",
+      "active": 58,
+      "added": 6,
+      "refreshed": 52,
+      "first_date": "2027-01-03",
+      "last_date": "2027-11-25"
+    },
+    {
+      "state": "NY",
+      "region": "new-york",
+      "active": 311,
+      "added": 34,
+      "refreshed": 277,
+      "first_date": "2027-01-01",
+      "last_date": "2027-12-31"
+    },
+    {
+      "state": "OH",
+      "region": "ohio",
+      "active": 382,
+      "added": 44,
+      "refreshed": 338,
+      "first_date": "2027-01-01",
+      "last_date": "2027-11-27"
+    },
+    {
+      "state": "OK",
+      "region": "oklahoma",
+      "active": 156,
+      "added": 13,
+      "refreshed": 143,
+      "first_date": "2027-01-02",
+      "last_date": "2027-11-25"
+    },
+    {
+      "state": "OR",
+      "region": "oregon",
+      "active": 72,
+      "added": 4,
+      "refreshed": 68,
+      "first_date": "2027-01-02",
+      "last_date": "2027-11-13"
+    },
+    {
+      "state": "PA",
+      "region": "pennsylvania",
+      "active": 362,
+      "added": 29,
+      "refreshed": 333,
+      "first_date": "2027-01-01",
+      "last_date": "2027-12-05"
+    },
+    {
+      "state": "RI",
+      "region": "rhode-island",
+      "active": 25,
+      "added": 5,
+      "refreshed": 20,
+      "first_date": "2027-01-01",
+      "last_date": "2027-11-22"
+    },
+    {
+      "state": "SC",
+      "region": "south-carolina",
+      "active": 213,
+      "added": 29,
+      "refreshed": 184,
+      "first_date": "2027-01-01",
+      "last_date": "2027-12-04"
+    },
+    {
+      "state": "SD",
+      "region": "south-dakota",
+      "active": 14,
+      "added": 3,
+      "refreshed": 11,
+      "first_date": "2027-02-13",
+      "last_date": "2027-09-19"
+    },
+    {
+      "state": "TN",
+      "region": "tennessee",
+      "active": 207,
+      "added": 29,
+      "refreshed": 178,
+      "first_date": "2027-01-01",
+      "last_date": "2027-12-05"
+    },
+    {
+      "state": "TX",
+      "region": "texas",
+      "active": 872,
+      "added": 99,
+      "refreshed": 773,
+      "first_date": "2027-01-01",
+      "last_date": "2027-12-31"
+    },
+    {
+      "state": "UT",
+      "region": "utah",
+      "active": 72,
+      "added": 12,
+      "refreshed": 60,
+      "first_date": "2027-01-01",
+      "last_date": "2027-11-25"
+    },
+    {
+      "state": "VA",
+      "region": "virginia",
+      "active": 325,
+      "added": 35,
+      "refreshed": 290,
+      "first_date": "2027-01-01",
+      "last_date": "2027-12-05"
+    },
+    {
+      "state": "VT",
+      "region": "vermont",
+      "active": 34,
+      "added": 5,
+      "refreshed": 29,
+      "first_date": "2027-01-17",
+      "last_date": "2027-11-25"
+    },
+    {
+      "state": "WA",
+      "region": "washington",
+      "active": 227,
+      "added": 12,
+      "refreshed": 215,
+      "first_date": "2027-01-01",
+      "last_date": "2027-11-27"
+    },
+    {
+      "state": "WI",
+      "region": "wisconsin",
+      "active": 196,
+      "added": 14,
+      "refreshed": 182,
+      "first_date": "2027-01-01",
+      "last_date": "2027-11-25"
+    },
+    {
+      "state": "WV",
+      "region": "west-virginia",
+      "active": 39,
+      "added": 3,
+      "refreshed": 36,
+      "first_date": "2027-01-01",
+      "last_date": "2027-11-25"
+    },
+    {
+      "state": "WY",
+      "region": "wyoming",
+      "active": 6,
+      "added": 0,
+      "refreshed": 6,
+      "first_date": "2027-05-08",
+      "last_date": "2027-09-25"
+    }
+  ],
+  "notes": [
+    "The initial hosted request timed out. Paused that instance, completed its pages through the same registered importer on production D1 and resumed the instance against its saved ledger.",
+    "Larger public calendars continued from the last available race date. Fetched and skipped totals include date overlaps. Created and updated are distinct IDs.",
+    "D1 reset during Pennsylvania. Resumed on the second page after confirming the first was committed. Reconciled database counts with indexed reads.",
+    "Calendar details link back to their 2027 guide. Each guide includes a server-rendered monthly directory when there are more races than the shortlist. Existing eligibility rules still apply to indexing.",
+    "Added a missing District of Columbia region record. Restored its calendar and state hub to HTTP 200. Reconciled 1,361 pre-existing wrong state IDs, matching 1,251 cities by name and state and leaving 110 without an ambiguous city link. No coordinates changed.",
+    "All 50 state guides passed the existing sitemap criteria. The D.C. guide is accessible but remains noindex under the multi-city minimum. All imported D.C. race pages are in the race sitemap.",
+    "The net active increase includes both newly created records and existing races refreshed into the 2027 calendar."
+  ],
+  "daily": {
+    "schedule_utc": "15 10 * * *",
+    "next_utc": "2026-12-14T10:15:00Z",
+    "initial_run": {
+      "fetched": 0,
+      "created": 0,
+      "updated": 0,
+      "skipped": 0
+    },
+    "checkpoint": {
+      "modified": "2026-12-13",
+      "page": 1,
+      "created": 35,
+      "updated": 172
+    },
+    "provider_check": "Read-only daily request succeeded on Dec 12 feed with 5 records.",
+    "mode": "Process all available completed Eastern-day changes once per day. Hourly alerts unchanged.",
+    "manual_check_finished": "2026-12-13T22:07:34.642Z",
+    "manual_check_id": "cf_67d6b47ab738b9170320244de7ec232aa2e6225aa747f05b37fd19eb1eccde4e",
+    "read_only_check_id": "cf_d025cfe3154241cc5af5751151e87670bfd0f14001faada892e403638470dec6"
+  },
+  "workflow_result": {
+    "fetched": 12720,
+    "created": 952,
+    "updated": 8783,
+    "skipped": 2985
+  },
+  "checks": [
+    "16 regression tests",
+    "TypeScript",
+    "Production build",
+    "Cloudflare D1 simulation with 100 additions and 100 updates",
+    "Live guide and sitemap checks"
+  ],
+  "changed_urls": [
+    "https://running.services/race-guides/2027",
+    "https://running.services/sitemap-races.xml",
+    "https://running.services/sitemap-race-guides.xml",
+    "https://running.services/race-guides/2027/alaska",
+    "https://running.services/race-guides/2027/alabama",
+    "https://running.services/race-guides/2027/arkansas",
+    "https://running.services/race-guides/2027/arizona",
+    "https://running.services/race-guides/2027/california",
+    "https://running.services/race-guides/2027/colorado",
+    "https://running.services/race-guides/2027/connecticut",
+    "https://running.services/race-guides/2027/district-of-columbia",
+    "https://running.services/race-guides/2027/delaware",
+    "https://running.services/race-guides/2027/florida",
+    "https://running.services/race-guides/2027/georgia",
+    "https://running.services/race-guides/2027/hawaii",
+    "https://running.services/race-guides/2027/iowa",
+    "https://running.services/race-guides/2027/idaho",
+    "https://running.services/race-guides/2027/illinois",
+    "https://running.services/race-guides/2027/indiana",
+    "https://running.services/race-guides/2027/kansas",
+    "https://running.services/race-guides/2027/kentucky",
+    "https://running.services/race-guides/2027/louisiana",
+    "https://running.services/race-guides/2027/massachusetts",
+    "https://running.services/race-guides/2027/maryland",
+    "https://running.services/race-guides/2027/maine",
+    "https://running.services/race-guides/2027/michigan",
+    "https://running.services/race-guides/2027/minnesota",
+    "https://running.services/race-guides/2027/missouri",
+    "https://running.services/race-guides/2027/mississippi",
+    "https://running.services/race-guides/2027/montana",
+    "https://running.services/race-guides/2027/north-carolina",
+    "https://running.services/race-guides/2027/north-dakota",
+    "https://running.services/race-guides/2027/nebraska",
+    "https://running.services/race-guides/2027/new-hampshire",
+    "https://running.services/race-guides/2027/new-jersey",
+    "https://running.services/race-guides/2027/new-mexico",
+    "https://running.services/race-guides/2027/nevada",
+    "https://running.services/race-guides/2027/new-york",
+    "https://running.services/race-guides/2027/ohio",
+    "https://running.services/race-guides/2027/oklahoma",
+    "https://running.services/race-guides/2027/oregon",
+    "https://running.services/race-guides/2027/pennsylvania",
+    "https://running.services/race-guides/2027/rhode-island",
+    "https://running.services/race-guides/2027/south-carolina",
+    "https://running.services/race-guides/2027/south-dakota",
+    "https://running.services/race-guides/2027/tennessee",
+    "https://running.services/race-guides/2027/texas",
+    "https://running.services/race-guides/2027/utah",
+    "https://running.services/race-guides/2027/virginia",
+    "https://running.services/race-guides/2027/vermont",
+    "https://running.services/race-guides/2027/washington",
+    "https://running.services/race-guides/2027/wisconsin",
+    "https://running.services/race-guides/2027/west-virginia",
+    "https://running.services/race-guides/2027/wyoming",
+    "https://running.services/state/district-of-columbia",
+    "https://running.services/races/state/district-of-columbia"
+  ],
+  "sample_additions": [
+    "https://running.services/races/2027-mhrrc-recover-from-the-holidays-50k-staatsburg-ny",
+    "https://running.services/races/new-year-5k-10k-13-1m-at-orlando-fl-53-01",
+    "https://running.services/races/fit4mom-resolution-run-cedar-park-tx",
+    "https://running.services/races/steam-whistle-12k-run-and-6k-walk-hattiesburg-ms"
+  ],
+  "blockers": [],
+  "next_actions": [
+    {
+      "check": "2026-12-14",
+      "work": "Read the daily incremental cursor after the daily calendar Workflow. Do not trigger an overlapping import."
+    }
+  ],
+  "regional_check": {
+    "items": 9735,
+    "state_mismatch": 0,
+    "other_city_state": 0,
+    "name_mismatch": 0,
+    "coords": 0,
+    "same_coords": 0
+  },
+  "workflow_end": "2026-12-13T22:07:15.925Z"
+}
