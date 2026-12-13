@@ -33,8 +33,11 @@ FROM runsignup_sync WHERE id = 1
 ## Scope
 
 The importer starts with the last complete Eastern day of provider changes,
-then advances a day at a time. Each tick reads at most five US listings in
-the upcoming 18-month window, with one request in flight. The admin and
+then advances a day at a time. Each tick processes at most five US listings
+in the upcoming 18-month window, with one request in flight. The saved page
+counts five-record batches. After batch 50, the importer requests larger
+provider pages and selects only the matching five positions to stay within
+RunSignup's 50-page limit. The admin and
 scheduled paths share a D1 lease. Failed pages keep their place. A partial
 refresh never removes listings. Earlier records require a separate backfill.
 

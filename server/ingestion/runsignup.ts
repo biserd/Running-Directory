@@ -177,9 +177,20 @@ interface FetchOptions {
 // A stable, completed Eastern day of edits keeps pagination independent of
 // the rolling "today" default. Keep each batch below the D1 invocation limit.
 export const IMPORT_PAGE_SIZE = 5;
+const MAX_PROVIDER_PAGE = 50;
+const MAX_PROVIDER_RESULTS = 1000;
 export async function fetchChangedRaces(
   caller: Caller, modified: string, page: number, now: Date, request = fetch,
 ) {
+  // The saved page always represents five positions. RunSignup rejects page
+  // numbers above 50, so request the smallest multiple of five that reaches
+  // the same offset and process only the current slice of the response.
+  if (!Number.isSafeInteger(page) || page < 1) throw new Error("Invalid import page");
+  const batchesPerPage = Math.ceil(page / MAX_PROVIDER_PAGE);
+  const pageSize = batchesPerPage * IMPORT_PAGE_SIZE;
+  if (pageSize > MAX_PROVIDER_RESULTS) throw new Error("RunSignup daily result limit reached");
+  const providerPage = Math.ceil(page / batchesPerPage);
+  const sliceStart = ((page - 1) % batchesPerPage) * IMPORT_PAGE_SIZE;
   const offset = (days: number) =>
     new Date(Date.parse(modified) + days * 86400000).toISOString().slice(0, 10);
   const start = offset(1);
@@ -189,23 +200,24 @@ export async function fetchChangedRaces(
     format: "json", country: "US", events: "T", include_event_days: "T", sort: "date ASC",
     start_date: start, end_date: end, search_start_date_only: "T",
     modified_since: modified, modified_on_or_before: modified,
-    page: String(page), results_per_page: String(IMPORT_PAGE_SIZE),
+    page: String(providerPage), results_per_page: String(pageSize),
   }).toString();
   const response = await providerRequest(url, caller, request);
   const listing = await response.json() as { races?: { race: RunSignupRace }[]; error?: unknown };
-  if (listing?.error || !Array.isArray(listing?.races) || listing.races.length > IMPORT_PAGE_SIZE) {
+  if (listing?.error || !Array.isArray(listing?.races) || listing.races.length > pageSize) {
     throw new Error("Invalid RunSignup page");
   }
+  const batch = listing.races.slice(sliceStart, sliceStart + IMPORT_PAGE_SIZE);
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(now);
   const records = new Map<string, RawRaceRecord>();
-  for (const item of listing.races) {
+  for (const item of batch) {
     if (!item?.race?.race_id) throw new Error("Missing external race ID");
     const record = transformRace(item.race, now);
     if (record && record.date >= start && record.date >= today && record.date <= end) {
       records.set(record.externalId, record);
     }
   }
-  return { fetched: listing.races.length, records: [...records.values()] };
+  return { fetched: batch.length, records: [...records.values()] };
 }
 
 export async function fetchRacesByState(state: string, options: FetchOptions = {}): Promise<RawRaceRecord[]> {

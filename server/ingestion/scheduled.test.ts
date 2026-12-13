@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { registerHooks } from "node:module";
 import { DatabaseSync } from "node:sqlite";
 import { getTableColumns, getTableName } from "drizzle-orm";
-import { transformRace } from "./runsignup";
+import { fetchChangedRaces, transformRace } from "./runsignup";
 import { races, raceClaims, raceOccurrences, sources, sourceRecords, raceFieldProvenance } from "../../shared/schema";
 
 test("clock-only starts require the matching event day and Eastern registration window", () => {
@@ -20,6 +20,36 @@ test("clock-only starts require the matching event day and Eastern registration 
   assert.equal(transformRace({...sample,race_event_days:[]}),null);
   assert.equal(transformRace({...sample,is_private_race:"T"}),null);
   assert.equal(transformRace({...sample,is_draft_race:"T"}),null);
+});
+
+test("a five-record cursor survives the provider page cap, partial tails and exact multiples", async () => {
+  const now = new Date("2026-12-13T14:07Z");
+  const caller = {token:"fixture",secret:"fixture"};
+  let total = 335;
+  const request: typeof fetch = async input => {
+    const params = new URL(String(input)).searchParams;
+    const page = Number(params.get("page"));
+    const size = Number(params.get("results_per_page"));
+    assert.ok(page >= 1 && page <= 50 && size <= 1000);
+    const offset = (page - 1) * size;
+    return Response.json({races:Array.from({length:Math.max(0,Math.min(total-offset,size))},(_,i)=>({
+      race:{race_id:offset+i+1,name:"Park 5K",next_date:"04/16/2027",
+        address:{country_code:"US",city:"Example",state:"NY"},url:"https://runsignup.com/Race/NY/Example/Park",
+        events:[{name:"5K",event_type:"running_race",start_time:"04/16/2027 09:00"}]},
+    }))});
+  };
+  const get = (page:number) => fetchChangedRaces(caller,"2026-12-12",page,now,request);
+  const ids = async (page:number) => (await get(page)).records.map(r=>Number(r.externalId));
+  assert.deepEqual(await ids(50),[246,247,248,249,250]);
+  assert.deepEqual(await ids(51),[251,252,253,254,255]);
+  assert.deepEqual(await ids(52),[256,257,258,259,260]);
+  assert.deepEqual(await ids(67),[331,332,333,334,335]);
+  assert.equal((await get(68)).fetched,0);
+  total = 503;
+  assert.deepEqual(await ids(100),[496,497,498,499,500]);
+  assert.deepEqual(await ids(101),[501,502,503]);
+  assert.equal((await get(101)).fetched,3);
+  await assert.rejects(get(10001),/daily result limit/);
 });
 
 test("scheduled RunSignup sync uses a bounded public page, preserves claims and resumes safely", async t => {
