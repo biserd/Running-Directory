@@ -6,12 +6,11 @@ import { storage } from "./storage";
 export async function loadWeekendCalendar(state?: string) {
   const dates = raceWeekend();
   const search = { state, dateFrom: dates.firstUpcoming, dateTo: dates.sunday, sort: "date" as const, limit: 80 };
-  const earlier = new Date(`${dates.firstUpcoming}T00:00:00Z`);
-  earlier.setUTCDate(earlier.getUTCDate() - 2);
-  const distanceSearch = { ...search, dateFrom: earlier.toISOString().slice(0, 10) };
+  // Storage filters on the distance start before LIMIT. A lookback here lets
+  // already-finished races fill the entire national result set on Sundays.
   const [fiveK, half, all] = await Promise.all([
-    storage.getRacesAdvanced({ ...distanceSearch, distance: "5K" }),
-    storage.getRacesAdvanced({ ...distanceSearch, distance: "Half Marathon" }),
+    storage.getRacesAdvanced({ ...search, distance: "5K" }),
+    storage.getRacesAdvanced({ ...search, distance: "Half Marathon" }),
     storage.getRacesAdvanced(search),
   ]);
   function distanceResults(races: Race[], distance: string) {

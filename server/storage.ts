@@ -871,8 +871,15 @@ export class DatabaseStorage implements IStorage {
     // A running festival can open with a Friday kids' mile and a Saturday half.
     // Apply date and fee filters to the requested start, prior to pagination.
     const forDistance = filters.distance && filters.distance !== "Other" ? filters.distance : null;
+    // A festival may run the same distance on Saturday and Sunday. Prefer
+    // the first qualifying day. If every start is past, retain the old date
+    // so the outer date filter excludes it instead of using the festival date.
+    const optionDate = sql`json_extract(o.value, '$.date')`;
+    const firstStart = filters.dateFrom
+      ? sql`coalesce(min(${optionDate}) FILTER (WHERE ${optionDate} >= ${filters.dateFrom}), min(${optionDate}))`
+      : sql`min(${optionDate})`;
     const start = forDistance ? sql`coalesce((
-      SELECT min(json_extract(o.value, '$.date')) FROM json_each(${races.raceProgram}, '$.options') o
+      SELECT ${firstStart} FROM json_each(${races.raceProgram}, '$.options') o
       WHERE coalesce(json_extract(o.value, '$.category'), json_extract(o.value, '$.distance')) = ${forDistance}
     ), ${races.date})` : sql`${races.date}`;
     if (filters.year) conditions.push(sql`CAST(strftime('%Y', ${start}) AS INTEGER) = ${filters.year}`);

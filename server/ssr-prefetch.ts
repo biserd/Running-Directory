@@ -1059,14 +1059,26 @@ const prefetchCompare: PrefetchFn = async () => ({
 
 const prefetchThisWeekendPage: PrefetchFn = async (qc, params) => {
   const state = weekendState(params.state);
-  try {
-    qc.setQueryData([WEEKEND_CALENDAR_API, state], await loadWeekendCalendar(state || undefined));
-  } catch {}
+  const calendar = await loadWeekendCalendar(state || undefined).catch(() => undefined);
+  if (calendar) qc.setQueryData([WEEKEND_CALENDAR_API, state], calendar);
+  const canonicalUrl = `${SITE_ORIGIN}/this-weekend`;
+  const description = "Find U.S. 5K races, half marathons and other runs this Friday through Sunday. Filter by state, compare dates and check official registration.";
+  // A race with two distances has two cards but only one detail URL.
+  const cards = calendar ? [...calendar.fiveK, ...calendar.half, ...calendar.other] : [];
+  const races = Array.from(new Map(cards.map(race => [race.slug, race])).values());
   return {
     title: "Running Races This Weekend | 5Ks & Half Marathons",
-    description: "Find U.S. 5K races, half marathons and other runs this Friday through Sunday. Filter by state, compare dates and check official registration.",
+    description,
     ogType: "website",
-    canonicalUrl: "https://running.services/this-weekend",
+    canonicalUrl,
+    jsonLd: races.length ? buildCollectionJsonLd(
+      "Running Races This Weekend", description, state ? `${canonicalUrl}?state=${state}` : canonicalUrl, races, races.length,
+    ) : undefined,
+    breadcrumbJsonLd: buildBreadcrumbJsonLd([
+      { name: "Home", href: "/" },
+      { name: "Races", href: "/races" },
+      { name: "This weekend" },
+    ]),
   };
 };
 
@@ -1253,7 +1265,7 @@ function buildBreadcrumbJsonLd(items: Array<{ name: string; href?: string }>) {
   };
 }
 
-function buildCollectionJsonLd(name: string, description: string, url: string, races: Array<{ name: string; slug: string }>) {
+function buildCollectionJsonLd(name: string, description: string, url: string, races: Array<{ name: string; slug: string }>, limit = 25) {
   return {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -1263,7 +1275,7 @@ function buildCollectionJsonLd(name: string, description: string, url: string, r
     mainEntity: {
       "@type": "ItemList",
       numberOfItems: races.length,
-      itemListElement: races.slice(0, 25).map((r, i) => ({
+      itemListElement: races.slice(0, limit).map((r, i) => ({
         "@type": "ListItem",
         position: i + 1,
         name: r.name,
