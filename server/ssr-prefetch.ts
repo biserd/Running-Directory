@@ -12,7 +12,8 @@ import { computeRaceScore } from "@shared/race-score";
 import { canIndexRaceGuide, getRaceGuide, RACE_GUIDES, RACE_GUIDES_HREF, RACE_GUIDE_YEAR, raceGuideHeadline, raceGuideHref } from "@shared/race-guides";
 import { loadGuideRaces } from "./race-guides";
 import { eventOffers } from "@shared/offering";
-import { hasRaceListingValue, publishedRaceDistance, raceEventStartDate, raceListingDescription, stateRaceCalendarHref, RACE_CALENDAR_PAGE_SIZE } from "@shared/race-program";
+import { editionName, organizerExcerpt, planningSummary, raceHead } from "@shared/race-content";
+import { MIN_MONTH_RACES, hasRaceListingValue, publishedRaceDistance, raceEventStartDate, stateRaceCalendarHref, RACE_CALENDAR_PAGE_SIZE } from "@shared/race-program";
 
 type PrefetchFn = (queryClient: QueryClient, params: Record<string, string>) => Promise<PageMeta>;
 
@@ -48,19 +49,21 @@ const prefetchRaceGuide: PrefetchFn = async (qc, params) => {
   const headline = raceGuideHeadline(guide);
   const featured = guide.picks.length > 0;
   const indexable = canIndexRaceGuide(guide, races);
+  const description = featured || !races.length ? guide.description :
+    `Explore ${races.length} running races in ${guide.name} for ${RACE_GUIDE_YEAR}. Compare dates, distances, start times and listed fees, then find events on the map.`;
   const title = featured
     ? `Best ${guide.name} Races in ${RACE_GUIDE_YEAR} | Entry Fees & Map`
     : `${RACE_GUIDE_YEAR} ${guide.name} Running Race Guide | Dates & Map`;
   return {
-    title, description: guide.description,
+    title, description,
     canonicalUrl, ogTitle: headline, ogType: featured ? "article" : "website", noindex: !indexable,
     jsonLd: indexable && featured ? {
-      "@context": "https://schema.org", "@type": "Article", headline, description: guide.description,
+      "@context": "https://schema.org", "@type": "Article", headline, description,
       mainEntityOfPage: canonicalUrl, author: { "@type": "Organization", name: "running.services", url: "https://running.services/" },
       publisher: { "@type": "Organization", name: "running.services" },
       about: { "@type": "Place", name: guide.name },
     } : indexable ? {
-      "@context": "https://schema.org", "@type": "CollectionPage", name: headline, description: guide.description, url: canonicalUrl,
+      "@context": "https://schema.org", "@type": "CollectionPage", name: headline, description, url: canonicalUrl,
       mainEntity: { "@type": "ItemList", itemListElement: races.filter(r => !r.additional).map((race, index) => ({
         "@type": "ListItem", position: index + 1, name: race.name, url: `https://running.services/races/${race.slug}`,
       })) },
@@ -180,10 +183,11 @@ const prefetchRacesState: PrefetchFn = async (qc, params) => {
     if (!races.length && page > 1) return notFound;
     const pageUrl = `https://running.services${stateRaceCalendarHref(stateData.abbreviation, page)}`;
     const label = `${stateData.name} Race Calendar${page > 1 ? ` – Page ${page}` : ""}`;
+    const current = races.slice(0, RACE_CALENDAR_PAGE_SIZE);
 
     return {
       title: `${label} | running.services`,
-      description: `Browse upcoming running events in ${stateData.name} by date, location, and distance.`,
+      description: current.length ? `Browse ${stateData.name} running events from ${current[0].date} to ${current.at(-1)!.date}${page > 1 ? ` on page ${page}` : ""}. Compare race distances, locations and registration details.` : `Browse upcoming running events in ${stateData.name}.`,
       ogType: "website",
       canonicalUrl: pageUrl,
       jsonLd: {
@@ -236,20 +240,27 @@ const prefetchRacesCity: PrefetchFn = async (qc, params) => {
 const prefetchRacesYear: PrefetchFn = async (qc, params) => {
   const year = parseInt(params.year);
   const month = params.month ? parseInt(params.month) : undefined;
-  const races = await storage.getRaces({ year, month });
-  qc.setQueryData(["/api/races", { year, month }], races);
+  if (params.month && (!month || month > 12)) return { title:"Month not found", description:"", is404:true, noindex:true };
+  const period = month ? year+"-"+String(month).padStart(2,"0") : "";
+  const [races, listings] = await Promise.all([
+    storage.getRaces({ year, month, limit: month ? 12 : 100 }),
+    period ? storage.monthListings(period) : Promise.resolve([]),
+  ]);
+  qc.setQueryData(["/api/races", { year, month, limit: month ? 12 : 100 }], races);
+  if (period) qc.setQueryData(["/api/races", { year, month, view: "month" }], listings);
 
   const title = month && month >= 1 && month <= 12
     ? `${MONTH_NAMES[month - 1]} ${year} Races | running.services`
     : `${year} Race Calendar | running.services`;
 
   const desc = month && month >= 1 && month <= 12
-    ? `Running races happening in ${MONTH_NAMES[month - 1]} ${year}. Browse marathons, 5Ks, and more.`
+    ? `Compare ${listings.length} upcoming U.S. running races in ${MONTH_NAMES[month - 1]} ${year}. Browse by state, date and distance, then check start times and entry details.`
     : `Browse all running races scheduled for ${year}. Find marathons, half marathons, and trail races.`;
 
   return {
     title,
     description: desc,
+    noindex: Boolean(month && listings.length < MIN_MONTH_RACES),
     ogType: "website",
     canonicalUrl: month
       ? `https://running.services/races/year/${year}/month/${String(month).padStart(2, "0")}`
@@ -288,7 +299,8 @@ const prefetchRaceDetail: PrefetchFn = async (qc, params) => {
     const canonicalUrl = `https://running.services/races/${encodeURIComponent(slug)}`;
     const indexable = race.isActive && race.date >= new Date().toISOString().slice(0, 10) && hasRaceListingValue(race);
     const venue = race.raceProgram?.venue;
-    const description = raceListingDescription(race);
+    const head = raceHead(race);
+    const description = [planningSummary(race), organizerExcerpt(race)].filter(Boolean).join(" ");
     const stateName = getStateName(race.state);
     const offers=eventOffers(race);
     let organizerInfo: { name: string; url?: string } | undefined;
@@ -303,7 +315,7 @@ const prefetchRaceDetail: PrefetchFn = async (qc, params) => {
     const jsonLd: Record<string, unknown> = {
       "@context": "https://schema.org",
       "@type": "SportsEvent",
-      name: race.name,
+      name: editionName(race),
       startDate: raceEventStartDate(race.date, race.raceProgram),
       ...(race.raceProgram?.options.some(o=>o.date>race.date) ? {endDate:race.raceProgram.options.map(o=>o.date).sort().at(-1)} : {}),
       ...(race.raceProgram?.status==="scheduled" ? {eventStatus:"https://schema.org/EventScheduled"} : {}),
@@ -321,7 +333,7 @@ const prefetchRaceDetail: PrefetchFn = async (qc, params) => {
         },
 
       },
-      description: race.description ? `${description} ${race.description}` : description,
+      description,
       sport: "Running",
       url: canonicalUrl,
       ...(race.website ? { sameAs: race.website } : {}),
@@ -347,10 +359,9 @@ const prefetchRaceDetail: PrefetchFn = async (qc, params) => {
     } catch { /* non-critical */ }
 
     return {
-      title: `${race.name} | ${race.city}, ${race.state} · running.services`,
-      description: `${race.name}. ${description}`,
-      ogTitle: race.name,
-      ogDescription: description,
+      ...head,
+      ogTitle: head.title,
+      ogDescription: head.description,
       ogType: "article",
       canonicalUrl,
       noindex: !indexable,
@@ -362,7 +373,7 @@ const prefetchRaceDetail: PrefetchFn = async (qc, params) => {
           { "@type": "ListItem", position: 1, name: "Home", item: "https://running.services/" },
           { "@type": "ListItem", position: 2, name: "Races", item: "https://running.services/races" },
           { "@type": "ListItem", position: 3, name: stateName, item: `https://running.services${stateRaceCalendarHref(race.state)}` },
-          { "@type": "ListItem", position: 4, name: race.name, item: canonicalUrl },
+          { "@type": "ListItem", position: 4, name: editionName(race), item: canonicalUrl },
         ],
       },
     };

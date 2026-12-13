@@ -161,5 +161,9 @@ export function canIndexRaceGuide(guide: RaceGuide, listings: GuideRace[]) {
   if (priced.filter(race => picks.has(race.slug)).length >= 3 && cities.size >= 3) return true;
   const months = new Set(races.map(race => race.date.slice(0, 7)));
   const documented = races.filter(race => race.venue || race.startTime || race.entries.some(entry => entry.fee != null));
+  // D.C. is a single city. Require a broad season of distinct, documented dates instead.
+  if (guide.state === "DC") {
+    return months.size >= 4 && new Set(documented.map(race => race.date)).size >= 5 && priced.length >= 3;
+  }
   return races.length >= 5 && cities.size >= 3 && months.size >= 2 && documented.length >= 3;
 }

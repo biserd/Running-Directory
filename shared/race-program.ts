@@ -40,12 +40,12 @@ export function publishedRaceDistance(race: Pick<RaceFacts, "distance" | "distan
   return label && !/^(?:other|unknown|tbd|various|n\/a)$/i.test(label) ? label : undefined;
 }
 
+export function demoRegistration(url?: string | null) {
+  return /^https?:\/\/(?:www\.)?runsignup\.com\/Race\/(?:MI\/Brighton\/FantasticFake5K|VA\/Richmond\/MakeMyWebsite)\/?(?:[?#]|$)/i.test(url ?? "");
+}
+
 export function hasRaceListingValue(race: RaceFacts) {
-  // RunSignup publishes this demo at a public registration URL, but its
-  // description explicitly says it isn't a real event.
-  if ([race.registrationUrl, race.website].some(url =>
-    /^https:\/\/(?:www\.)?runsignup\.com\/Race\/MI\/Brighton\/FantasticFake5K\/?(?:[?#]|$)/i.test(url ?? "")
-  )) return false;
+  if ([race.registrationUrl, race.website].some(demoRegistration)) return false;
   const knownLogistics = race.startTime?.trim() || race.registrationDeadline || race.priceMin != null
     || race.courseMapUrl || race.packetPickup?.trim();
   return Boolean(race.name.trim() && /^\d{4}-\d{2}-\d{2}$/.test(race.date) && race.city.trim() && race.state.trim()
@@ -92,3 +92,17 @@ export function stateRaceCalendarHref(state: string, page = 1) {
 }
 
 export const RACE_CALENDAR_PAGE_SIZE = 24;
+
+export interface CalendarListing {
+  slug: string;
+  name: string;
+  state: string;
+  city: string;
+  distance: string;
+  date: string;
+}
+
+export const MIN_MONTH_RACES = 5;
+export function monthCalendarHref(period:string) {
+  return "/races/year/" + period.slice(0,4) + "/month/" + period.slice(5,7);
+}

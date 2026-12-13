@@ -1,5 +1,6 @@
 import { and, eq, gte, inArray, lt, lte, or, sql } from "drizzle-orm";
 import { FEATURED_RACE_GUIDES, RACE_GUIDE_YEAR, type GuideRace, type RaceGuide } from "@shared/race-guides";
+import { editionName } from "@shared/race-content";
 import { hasRaceListingValue, publishedRaceDistance } from "@shared/race-program";
 import { cities, races } from "@shared/schema";
 import { db } from "./db";
@@ -74,7 +75,7 @@ function toGuideRace(race: GuideRow, guide: RaceGuide): GuideRace[] {
   if (!source) return [];
   const pick = guide.picks.find(candidate => candidate.slug === race.slug);
   if (race.monthRank > 4 && !pick) return [{
-    slug: race.slug, name: race.name, city: race.city, date: race.date, source,
+    slug: race.slug, name: editionName(race), city: race.city, date: race.date, source,
     distance: publishedRaceDistance(race)!, surface: race.surface, additional: true, entries: [],
   }];
   const options = race.raceProgram?.options ?? [];
@@ -90,7 +91,7 @@ function toGuideRace(race: GuideRow, guide: RaceGuide): GuideRace[] {
   );
   const checked = race.lastVerifiedAt ?? race.lastSeenAt;
   return [{
-    slug: race.slug, name: race.name, city: race.city, date: race.date, source,
+    slug: race.slug, name: editionName(race), city: race.city, date: race.date, source,
     distance: publishedRaceDistance(race)!, surface: race.surface,
     coordinates: race.lat != null && race.lng != null ? [race.lat, race.lng] : undefined,
     checkedDate: checked ? new Date(checked).toISOString().slice(0, 10) : undefined,

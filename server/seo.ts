@@ -1,6 +1,7 @@
 import type { Express } from "express";
 import { storage } from "./storage";
 import { RACE_GUIDES, RACE_GUIDES_HREF, canIndexRaceGuide, raceGuideHref } from "@shared/race-guides";
+import { MIN_MONTH_RACES, monthCalendarHref } from "@shared/race-program";
 import { loadAllGuideRaces } from "./race-guides";
 
 const SITEMAP_MAX = 45000;
@@ -116,13 +117,20 @@ ${sitemaps.map(s => `  <sitemap><loc>${BASE_URL}${s}</loc></sitemap>`).join("\n"
   app.get("/sitemap-races.xml", async (_req, res) => {
     try {
       const races = await storage.getRaceSitemapEntries(SITEMAP_MAX);
-      const entries = races.map(r =>
+      const counts = new Map<string, number>();
+      for (const race of races) {
+        const month = race.date.slice(0,7);
+        counts.set(month, (counts.get(month) ?? 0) + 1);
+      }
+      const entries = [...counts].filter(([,n]) => n >= MIN_MONTH_RACES)
+        .map(([month]) => urlEntry(monthCalendarHref(month), { changefreq: "daily", priority: "0.8" }));
+      entries.push(...races.map(r =>
         urlEntry(`/races/${encodeURIComponent(r.slug)}`, {
           changefreq: "weekly",
           priority: "0.7",
           lastmod: r.lastSeenAt ? toISODate(r.lastSeenAt) : undefined,
         })
-      );
+      ));
 
       res.set("Content-Type", "application/xml").send(wrapUrlset(entries));
     } catch {

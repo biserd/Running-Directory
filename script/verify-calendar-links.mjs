@@ -12,7 +12,7 @@ const get=async path=>{
 };
 const paths=[...new Set([...((await get("/race-guides/2027")).split('<footer')[0]).matchAll(/href="(\/race-guides\/2027\/[a-z-]+)"/g)].map(m=>m[1]))];
 const map=await get("/sitemap-races.xml");
-const sitemap=new Set([...map.matchAll(/<loc>https:\/\/running.services\/races\/([^<]+)<\/loc>/g)].map(m=>m[1]));
+const sitemap=new Set([...map.matchAll(/<loc>https:\/\/running.services\/races\/([a-z0-9-]+)<\/loc>/g)].map(m=>m[1]));
 const graph={};
 for(let i=0;i<paths.length;i+=3){
   await Promise.all(paths.slice(i,i+3).map(async p=>{

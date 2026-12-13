@@ -18,6 +18,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { RaceScoreBadge } from "@/components/race-score-badge";
 import { trackRegistrationClick } from "@/lib/analytics";
+import { editionName } from "@shared/race-content";
 import { raceOptionsForDistance } from "@shared/race-program";
 
 function fmtPrice(min: number | null | undefined, max: number | null | undefined): string | null {
@@ -153,7 +154,7 @@ export function RaceCard({ race, showCompare = true, showAlert = true, targetDis
         <div className="flex items-start gap-3 mb-2">
           <Link href={`/races/${race.slug}`} className="block group-hover:text-primary transition-colors flex-1 min-w-0" data-testid={`link-race-${race.id}`}>
             <h3 className="font-heading font-bold text-lg leading-tight line-clamp-2">
-              {race.name}
+              {editionName(race)}
             </h3>
           </Link>
           <RaceScoreBadge race={race} size="sm" testIdSuffix={race.id} />

@@ -1,5 +1,6 @@
 import type { RawRaceRecord } from "./pipeline";
 
+import { demoRegistration } from "@shared/race-program";
 import { normalizeDistance } from "@shared/offering";
 import { providerRequest, type Caller } from "./provider";
 
@@ -99,6 +100,7 @@ export function transformRace(race: RunSignupRace, now = new Date()): RawRaceRec
     /\b(?:RaceDay Certification|test (?:race|page|site)|demo race|charity demo|run template|teams test|check.in testing|practice registration|mailing list)\b/i.test(name)) return null;
   if (!/^https?:\/\/(?:www\.)?runsignup\.com\/Race\//i.test(race.url)) return null;
 
+  if (demoRegistration(race.url)) return null;
   const date = raceDate(race.next_date);
   if (!date) return null;
   const events = (race.events ?? []).flatMap(event => {

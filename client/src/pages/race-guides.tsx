@@ -11,7 +11,7 @@ import { setPendingAction } from "@/lib/pending-action";
 import { apiSubscribeToRaceGuide } from "@/lib/api";
 import { trackLead, trackRegistrationClick } from "@/lib/analytics";
 import { getRaceGuide, RACE_GUIDES, RACE_GUIDES_HREF, RACE_GUIDE_YEAR, raceGuideHeadline, raceGuideHref, raceGuideMapHref, relatedRaceGuides, type GuideRace, type RaceGuide } from "@shared/race-guides";
-import { raceDateLabel, stateRaceCalendarHref } from "@shared/race-program";
+import { monthCalendarHref, raceDateLabel, stateRaceCalendarHref } from "@shared/race-program";
 
 const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2, minimumFractionDigits: 0 });
 
@@ -110,6 +110,9 @@ export function RaceGuidePage() {
   const prices = feeRaces.flatMap(race => race.entries.flatMap(entry => entry.fee == null ? [] : [{ race, entry, fee: entry.fee }]))
     .sort((a, b) => a.fee - b.fee);
   const lowest = prices[0];
+  const busiest = months.map(month => ({ month, dates: races.filter(r => r.date.startsWith(month)) }))
+    .sort((a,b)=>b.dates.length-a.dates.length)[0];
+  const choices = busiest?.dates.filter(r => !r.additional).slice(0, 2) ?? [];
   return <Layout>
     <article className="container mx-auto max-w-5xl space-y-9 px-4 py-8 sm:py-12">
       <Breadcrumbs items={[{ label: `${RACE_GUIDE_YEAR} race guides`, href: RACE_GUIDES_HREF }, { label: guide.name }]} />
@@ -129,6 +132,18 @@ export function RaceGuidePage() {
           {guide.slug === "massachusetts" && <Link href="/boston-ma/half-marathons">Boston half-marathon calendar</Link>}
         </nav>
       </header>
+
+      {busiest && choices.length>0 && months.length>1 && <section className="space-y-3" data-testid="season-comparison">
+        <h2 className="font-heading text-2xl font-bold">When are there the most races in {guide.name}?</h2>
+        <p>{monthLabel(busiest.month)} has {busiest.dates.length} {busiest.dates.length===1?"listing":"listings"}, the highest monthly count in this guide.
+          {" "}Compare {new Set(busiest.dates.map(r=>r.date)).size} distinct race dates in the{" "}
+          <Link href={monthCalendarHref(busiest.month)} className="text-primary underline">{monthLabel(busiest.month)} {RACE_GUIDE_YEAR} U.S. calendar</Link>.</p>
+        <ul className="grid gap-3 sm:grid-cols-2">{choices.map(r => <li key={r.slug} className="rounded-xl border p-4">
+          <h3 className="font-heading font-semibold"><Link className="text-primary hover:underline" href={`/races/${r.slug}`}>{r.name}</Link></h3>
+          <p className="mt-1 text-sm">{raceDateLabel(r.date)} · {r.city} · {r.distance}</p>
+          {r.startTime && <p className="mt-1 text-sm text-muted-foreground">First listed start at {r.startTime} local time</p>}
+        </li>)}</ul>
+      </section>}
 
       <RaceGuideSignup key={guide.slug} guide={guide} />
 
@@ -156,7 +171,7 @@ export function RaceGuidePage() {
             const monthRaces = furtherRaces.filter(race => race.date.startsWith(month));
             if (!monthRaces.length) return null;
             return <section key={month} className="rounded-xl border p-4">
-              <h4 className="font-heading text-lg font-bold">{monthLabel(month)}</h4>
+              <h3 className="font-heading text-lg font-bold">{monthLabel(month)} races in {guide.name}</h3>
               <ul className="mt-2 divide-y">
                 {monthRaces.map(race => <li key={race.slug} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
                   <div>
@@ -181,6 +196,7 @@ export function RaceGuidePage() {
             const listings = races.filter(r => r.date.startsWith(month));
             return <details key={month} className="group py-3">
               <summary className="cursor-pointer font-semibold">{monthLabel(month)} {RACE_GUIDE_YEAR} · {listings.length} {listings.length === 1 ? "race" : "races"}</summary>
+              <Link className="mt-3 inline-block text-sm text-primary underline" href={monthCalendarHref(month)}>Compare {monthLabel(month)} races across the U.S.</Link>
               <ul className="mt-2 divide-y">
                 {listings.map(r => <li key={r.slug} className="grid gap-1 py-3 sm:grid-cols-[8rem_1fr]">
                   <time dateTime={r.date} className="text-sm text-muted-foreground">{raceDateLabel(r.date)}</time>

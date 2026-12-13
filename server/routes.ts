@@ -255,6 +255,13 @@ export async function registerRoutes(
 
   app.get("/api/races", async (req, res) => {
     const { state, distance, surface, city, year, month, limit } = req.query;
+    if (req.query.view === "month") {
+      if (typeof year !== "string" || typeof month !== "string" || !/^20\d\d$/.test(year) || !/^(0?[1-9]|1[012])$/.test(month)) {
+        return res.status(400).json({message:"Choose a valid calendar month."});
+      }
+      res.set("Cache-Control", "public, max-age=300");
+      return res.json(await storage.monthListings(year+"-"+month.padStart(2,"0")));
+    }
     const races = await storage.getRaces({
       state: state as string | undefined,
       distance: distance as string | undefined,

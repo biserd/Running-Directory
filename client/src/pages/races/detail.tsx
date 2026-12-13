@@ -34,7 +34,7 @@ import { format } from "date-fns";
 import { parseRaceDate } from "@/lib/dates";
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
 import type { Race, RaceAlert } from "@shared/schema";
-import { RACE_GUIDE_YEAR, RACE_GUIDES, raceGuideHref } from "@shared/race-guides";
+import { RACE_GUIDE_YEAR, RACE_GUIDES, raceGuideHref, raceGuideMapHref } from "@shared/race-guides";
 import { getStateSlug, getStateName } from "@/lib/states";
 import { useAuth } from "@/hooks/use-auth";
 import { setPendingAction } from "@/lib/pending-action";
@@ -42,7 +42,8 @@ import { trackClaimVerified, trackLead, trackRegistrationClick } from "@/lib/ana
 import { useToast } from "@/hooks/use-toast";
 import { useCompareCart } from "@/hooks/use-compare-cart";
 import { cn } from "@/lib/utils";
-import { publishedRaceDistance, raceDateLabel, raceListingDescription, stateRaceCalendarHref } from "@shared/race-program";
+import { editionName, organizerExcerpt, planningSummary, validDeadline } from "@shared/race-content";
+import { publishedRaceDistance, raceDateLabel, stateRaceCalendarHref } from "@shared/race-program";
 
 function getWeatherIcon(code?: number) {
   if (code === undefined) return <Sun className="h-8 w-8 text-amber-500" />;
@@ -412,7 +413,8 @@ function AlertToggle({ race }: { race: Race }) {
   );
 }
 
-function SimilarRacesGrid({ slug, currentId }: { slug: string; currentId: number }) {
+function SimilarRacesGrid({ race }: { race: Race }) {
+  const { slug, id: currentId } = race;
   const { data, isLoading } = useQuery({
     queryKey: ["/api/races", slug, "similar"],
     queryFn: () => apiSimilarRaces(slug, 6),
@@ -428,8 +430,9 @@ function SimilarRacesGrid({ slug, currentId }: { slug: string; currentId: number
           <Card className="h-full hover-elevate cursor-pointer">
             <CardContent className="p-4">
               {publishedRaceDistance(r) && <Badge variant="secondary" className="text-[10px] mb-2 whitespace-normal">{publishedRaceDistance(r)}</Badge>}
-              <div className="font-semibold leading-tight line-clamp-2">{r.name}</div>
+              <div className="font-semibold leading-tight line-clamp-2">{editionName(r)}</div>
               <div className="text-xs text-muted-foreground mt-2 space-y-0.5">
+                <div className="font-medium text-primary">{dateGap(race.date, r.date)}{r.city === race.city ? " · Same city" : ""}</div>
                 <div className="flex items-center gap-1"><Calendar className="h-3 w-3" />{format(parseRaceDate(r.date), "MMM d, yyyy")}</div>
                 <div className="flex items-center gap-1"><MapPin className="h-3 w-3" />{r.city}, {r.state}</div>
               </div>
@@ -441,34 +444,44 @@ function SimilarRacesGrid({ slug, currentId }: { slug: string; currentId: number
   );
 }
 
+function dateGap(date: string, other: string) {
+  const days = (Date.parse(other) - Date.parse(date)) / 86400000;
+  if (!days) return "Same day";
+  return Math.abs(days) + (Math.abs(days) === 1 ? " day" : " days") + (days < 0 ? " earlier" : " later");
+}
+
 function RaceProgramDetails({ race }: { race: Race }) {
   const program = race.raceProgram;
   const options = program?.options ?? [];
   const showDate = options.some(option => option.date !== race.date);
   const showFee = options.some(option => option.fee != null);
   const venue = program?.venue;
+  const address = venue ? [venue.street, race.city, race.state, venue.postalCode].filter(Boolean).join(", ") : null;
+  const showDeadline = options.some(o => validDeadline(o.deadline, o.date));
   const verifiedAt = race.lastVerifiedAt;
   const sourceUrl = [race.sourceUrl, race.registrationUrl, race.website].find(url => /^https?:\/\//i.test(url ?? ""));
   return (
     <section aria-labelledby="race-program-heading" className="space-y-4" data-testid="race-day-details">
-      <h2 id="race-program-heading" className="font-heading font-bold text-2xl border-l-4 border-blue-500 pl-3">Race day details</h2>
-      <p className="text-muted-foreground" data-testid="race-fact-summary">{raceListingDescription(race)}</p>
-      {venue && (
+      <h2 id="race-program-heading" className="font-heading font-bold text-2xl border-l-4 border-blue-500 pl-3">Race day in {race.city}</h2>
+      <p className="text-muted-foreground" data-testid="race-fact-summary">{planningSummary(race)}</p>
+      {address && (
         <p className="text-sm" data-testid="race-venue">
           <span className="font-semibold block">Published event address</span>
-          {venue.street}, {race.city}, {race.state}{venue.postalCode ? ` ${venue.postalCode}` : ""}
+          <a className="text-primary underline" target="_blank" rel="noopener noreferrer" href={"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(address)}>{address} <ExternalLink className="inline h-3 w-3" aria-hidden /></a>
+          <span className="mt-1 block text-muted-foreground">Confirm the start line and packet pickup location before traveling.</span>
         </p>
       )}
       {options.length > 0 && (
-        <div className="overflow-x-auto rounded-lg border">
+        <div className="overflow-x-auto rounded-lg border" tabIndex={0} role="region" aria-label="Event schedule">
           <table className="w-full text-sm text-left">
-            <caption className="p-3 text-left font-semibold">Event schedule</caption>
+            <caption className="p-3 text-left font-semibold">Event schedule for {format(parseRaceDate(race.date), "MMMM yyyy")}</caption>
             <thead className="border-y bg-muted/50"><tr>
               <th scope="col" className="p-3">Event</th>
               <th scope="col" className="p-3">Distance</th>
               {showDate && <th scope="col" className="p-3">Date</th>}
               <th scope="col" className="p-3">Local start</th>
               {showFee && <th scope="col" className="p-3">Listed fee</th>}
+              {showDeadline && <th scope="col" className="p-3">Register by</th>}
             </tr></thead>
             <tbody>{options.map(option => (
               <tr key={`${option.name}-${option.date}-${option.startTime}`} className="border-b last:border-b-0">
@@ -477,12 +490,13 @@ function RaceProgramDetails({ race }: { race: Race }) {
                 {showDate && <td className="p-3">{raceDateLabel(option.date)}</td>}
                 <td className="p-3 whitespace-nowrap">{option.startTime}</td>
                 {showFee && <td className="p-3">{option.fee == null ? "—" : fmtPrice(option.fee, null)}</td>}
+                {showDeadline && <td className="p-3">{validDeadline(option.deadline, option.date) ? format(parseRaceDate(option.deadline!), "MMM d, yyyy") : "—"}</td>}
               </tr>
             ))}</tbody>
           </table>
         </div>
       )}
-      {race.registrationDeadline && <p className="text-sm"><span className="font-semibold">Published registration deadline</span> {raceDateLabel(race.registrationDeadline)}</p>}
+      {!showDeadline && validDeadline(race.registrationDeadline, race.date) && <p className="text-sm"><span className="font-semibold">Published registration deadline</span> {raceDateLabel(race.registrationDeadline!)}</p>}
       {sourceUrl && (
         <p className="text-sm text-muted-foreground">
           {showFee && "Listed fees may exclude processing charges. "}
@@ -559,6 +573,10 @@ export default function RaceDetail() {
   }
 
   const price = fmtPrice(race.priceMin, race.priceMax);
+  const name = editionName(race);
+  const about = organizerExcerpt(race);
+  const deadline = validDeadline(race.registrationDeadline, race.date);
+  const uniformDeadline = deadline && (race.raceProgram?.options ?? []).every(o => !o.deadline || o.deadline === deadline);
   const calendarHref = stateRaceCalendarHref(race.state);
   const yearGuide = race.date.startsWith(`${RACE_GUIDE_YEAR}-`) && RACE_GUIDES.find(guide => guide.state === race.state);
   const hasScores = [race.beginnerScore, race.prScore, race.valueScore, race.vibeScore, race.familyScore, race.urgencyScore].some(score => score != null);
@@ -588,12 +606,12 @@ export default function RaceDetail() {
             <Breadcrumbs items={[
               { label: "Races", href: "/races" },
               { label: getStateName(race.state), href: calendarHref },
-              { label: race.name }
+              { label: name }
             ]} />
           </div>
 
           <div className="mt-8 flex flex-col md:flex-row justify-between items-start gap-8">
-            <div>
+            <div className="min-w-0 max-w-full [overflow-wrap:anywhere]">
               <div className="flex flex-wrap gap-2 mb-4">
                 {publishedRaceDistance(race) && <Badge variant="secondary" className="bg-white/20 text-white border-white/30 backdrop-blur font-semibold whitespace-normal" data-testid="badge-race-distance">{publishedRaceDistance(race)}</Badge>}
                 <Badge variant="outline" className="bg-white/20 text-white border-white/30 backdrop-blur" data-testid="badge-race-surface">{race.surface}</Badge>
@@ -607,17 +625,18 @@ export default function RaceDetail() {
                 )}
               </div>
               <div className="flex items-start gap-3">
-                <h1 className="font-heading font-extrabold text-4xl md:text-5xl tracking-tight mb-4 flex-1 text-white drop-shadow-lg" data-testid="text-race-name">{race.name}</h1>
+                <h1 className="font-heading font-extrabold text-4xl md:text-5xl tracking-tight mb-4 flex-1 text-white drop-shadow-lg" data-testid="text-race-name">{name}
+                  <span className="mt-3 flex items-center gap-2 text-lg font-semibold tracking-normal" data-testid="text-race-date"><Calendar aria-hidden className="h-5 w-5" />{format(parseRaceDate(race.date), "EEEE, MMMM d, yyyy")}</span>
+                </h1>
                 <FavoriteButton itemType="race" itemId={race.id} className="mt-2" />
               </div>
               <div className="flex flex-wrap gap-6 text-white/80">
-                <div className="flex items-center gap-2"><Calendar className="h-5 w-5" /><span className="font-medium text-white" data-testid="text-race-date">{format(parseRaceDate(race.date), "MMMM d, yyyy")}</span></div>
                 <div className="flex items-center gap-2"><MapPin className="h-5 w-5" /><span className="font-medium text-white" data-testid="text-race-location">{race.city}, {getStateName(race.state)}</span></div>
                 {race.elevation !== "Unknown" && <div className="flex items-center gap-2"><Trophy className="h-5 w-5" /><span className="font-medium text-white" data-testid="text-race-elevation">{race.elevation} Course</span></div>}
               </div>
             </div>
 
-            <div className="flex flex-col gap-3 min-w-[220px]">
+            <div className="flex w-full md:w-auto flex-col gap-3 min-w-[220px]">
               <div className="bg-white/95 backdrop-blur rounded-xl p-3 shadow-lg" data-testid="hero-race-score">
                 <RaceScoreBadge race={race} size="lg" showHeadline testIdSuffix={race.id} />
               </div>
@@ -658,8 +677,13 @@ export default function RaceDetail() {
         </div>
       </div>}
 
-      <div className="container mx-auto px-4 py-12 grid grid-cols-1 lg:grid-cols-3 gap-12">
-        <div className="lg:col-span-2 space-y-12">
+      <div className="container mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-3 gap-10 [overflow-wrap:anywhere]">
+        <div className="min-w-0 lg:col-span-2 space-y-8">
+          {yearGuide && <nav aria-label="Explore this race season" className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-primary underline">
+            <Link href={raceGuideHref(yearGuide.slug)}>{yearGuide.name} {RACE_GUIDE_YEAR} race guide</Link>
+            <Link href={raceGuideMapHref(yearGuide.state)}>View the {yearGuide.name} race map</Link>
+            <a href="#compare-dates">Compare race dates</a>
+          </nav>}
           <RaceProgramDetails race={race} />
           {hasScores && <section data-testid="section-best-for">
             <h2 className="font-heading font-bold text-2xl mb-3 border-l-4 border-emerald-500 pl-3">Best for</h2>
@@ -667,12 +691,14 @@ export default function RaceDetail() {
           </section>}
 
           {/* Section 4: About */}
-          {race.description?.trim() && <section>
-            <h2 className="font-heading font-bold text-2xl mb-4 border-l-4 border-blue-500 pl-3">About the race</h2>
+          {about && <section>
+            <h2 className="font-heading font-bold text-2xl mb-4 border-l-4 border-blue-500 pl-3">About {name}</h2>
             <div className="prose max-w-none text-muted-foreground">
-              <p data-testid="text-race-description">{race.description}</p>
+              <p data-testid="text-race-description">{about}</p>
             </div>
           </section>}
+
+          <RacePreparation key={race.id} race={race} />
 
           {/* Course preview photos (uploaded by organizer) */}
           {race.photoUrls && race.photoUrls.length > 0 && (
@@ -753,9 +779,9 @@ export default function RaceDetail() {
           </div>
 
           {/* Section 11: Similar races */}
-          <section data-testid="section-similar-races">
-            <h2 className="font-heading font-bold text-2xl mb-4 border-l-4 border-orange-500 pl-3 flex items-center gap-2"><Lightbulb className="h-5 w-5" />Similar races worth a look</h2>
-            <SimilarRacesGrid slug={race.slug} currentId={race.id} />
+          <section id="compare-dates" className="scroll-mt-24" data-testid="section-similar-races">
+            <h2 className="font-heading font-bold text-2xl mb-4 border-l-4 border-orange-500 pl-3 flex items-center gap-2"><Lightbulb className="h-5 w-5" />Compare race dates in {getStateName(race.state)}</h2>
+            <SimilarRacesGrid race={race} />
             <ul className="text-sm mt-4 space-y-2">
               {yearGuide && <li><Link href={raceGuideHref(yearGuide.slug)} className="text-primary hover:underline">
                 Compare {RACE_GUIDE_YEAR} races in {yearGuide.name} by month
@@ -770,8 +796,6 @@ export default function RaceDetail() {
             </ul>
           </section>
 
-          {/* Section 12: Tools CTA */}
-          <RacePreparation key={race.id} race={race} />
         </div>
 
         <aside className="space-y-8">
@@ -780,13 +804,13 @@ export default function RaceDetail() {
             <h3 className="font-heading font-semibold mb-4">Race Logistics</h3>
             <ul className="space-y-3 text-sm">
               <li className="flex justify-between border-b pb-2"><span className="text-muted-foreground">Start Time</span><span className="font-medium" data-testid="text-start-time">{race.startTime || "TBA"}</span></li>
-              <li className="flex justify-between border-b pb-2"><span className="text-muted-foreground">Time Limit</span><span className="font-medium" data-testid="text-time-limit">{race.timeLimit || "Not published"}</span></li>
+              {race.timeLimit && <li className="flex justify-between border-b pb-2"><span className="text-muted-foreground">Time Limit</span><span className="font-medium" data-testid="text-time-limit">{race.timeLimit || "Not published"}</span></li>}
               {race.distanceLabel && race.distanceLabel !== race.distance && <li className="flex justify-between gap-4 border-b pb-2"><span className="text-muted-foreground">Distances</span><span className="font-medium text-right" data-testid="text-distance-label">{race.distanceLabel}</span></li>}
               <li className="flex justify-between border-b pb-2"><span className="text-muted-foreground">Surface</span><span className="font-medium">{race.surface}</span></li>
-              <li className="flex justify-between border-b pb-2"><span className="text-muted-foreground">Packet pickup</span><span className="font-medium text-right max-w-[60%]" data-testid="text-packet-pickup">{race.packetPickup || <span className="text-muted-foreground italic">Not provided</span>}</span></li>
-              <li className="flex justify-between border-b pb-2"><span className="text-muted-foreground">Parking</span><span className="font-medium text-right max-w-[60%]" data-testid="text-parking">{race.parkingNotes || <span className="text-muted-foreground italic">Not provided</span>}</span></li>
-              <li className="flex justify-between border-b pb-2"><span className="text-muted-foreground">Transit-friendly</span><span className="font-medium" data-testid="text-transit-friendly">{race.transitFriendly == null ? <span className="text-muted-foreground italic">Unknown</span> : (race.transitFriendly ? "Yes" : "No")}</span></li>
-              <li className="flex justify-between pt-2"><span className="text-muted-foreground">Boston Qualifier</span><span className={`font-medium ${race.bostonQualifier === true ? "text-green-600" : "text-muted-foreground"}`} data-testid="text-bq">{race.bostonQualifier !== true ? <span className="text-muted-foreground italic">Unknown</span> : (race.bostonQualifier ? "Yes" : "No")}</span></li>
+              {race.packetPickup && <li className="flex justify-between border-b pb-2"><span className="text-muted-foreground">Packet pickup</span><span className="font-medium text-right max-w-[60%]" data-testid="text-packet-pickup">{race.packetPickup}</span></li>}
+              {race.parkingNotes && <li className="flex justify-between border-b pb-2"><span className="text-muted-foreground">Parking</span><span className="font-medium text-right max-w-[60%]" data-testid="text-parking">{race.parkingNotes}</span></li>}
+              {race.transitFriendly != null && <li className="flex justify-between border-b pb-2"><span className="text-muted-foreground">Transit-friendly</span><span className="font-medium" data-testid="text-transit-friendly">{race.transitFriendly ? "Yes" : "No"}</span></li>}
+              {race.bostonQualifier === true && <li className="flex justify-between pt-2"><span className="text-muted-foreground">Boston Qualifier</span><span className={`font-medium ${race.bostonQualifier === true ? "text-green-600" : "text-muted-foreground"}`} data-testid="text-bq">{race.bostonQualifier !== true ? <span className="text-muted-foreground italic">Unknown</span> : (race.bostonQualifier ? "Yes" : "No")}</span></li>}
             </ul>
           </div>
 
@@ -794,15 +818,16 @@ export default function RaceDetail() {
           <div className="bg-card border border-t-4 border-amber-500 rounded-xl p-6 shadow-sm" data-testid="card-pricing">
             <h3 className="font-heading font-semibold mb-4 flex items-center gap-2"><DollarSign className="h-4 w-4" />Pricing & registration</h3>
             <ul className="space-y-3 text-sm">
+              {!price && !uniformDeadline && <li>Check the organizer’s registration page for current entry fees and availability.</li>}
               {price && <li className="flex justify-between"><span className="text-muted-foreground">Listed entry fee</span><span className="font-medium" data-testid="text-entry-fee">{price}</span></li>}
-              {race.registrationDeadline && (
-                <li className="flex justify-between"><span className="text-muted-foreground">Closes</span><span className="font-medium" data-testid="text-deadline">{format(parseRaceDate(race.registrationDeadline), "MMM d, yyyy")}</span></li>
+              {uniformDeadline && (
+                <li className="flex justify-between"><span className="text-muted-foreground">Closes</span><span className="font-medium" data-testid="text-deadline">{format(parseRaceDate(deadline), "MMM d, yyyy")}</span></li>
               )}
               {race.nextPriceIncreaseAt && (
                 <li className="flex justify-between text-amber-700"><span className="inline-flex items-center gap-1"><AlarmClock className="h-3.5 w-3.5" />Price hike</span><span className="font-semibold" data-testid="text-next-price-hike">{format(parseRaceDate(race.nextPriceIncreaseAt), "MMM d")}{race.nextPriceIncreaseAmount ? ` (+$${race.nextPriceIncreaseAmount})` : ""}</span></li>
               )}
-              <li className="border-t pt-2"><span className="text-muted-foreground block text-xs mb-1">Refund policy</span><span data-testid="text-refund-policy">{race.refundPolicy || <span className="text-muted-foreground italic">Not stated by organizer</span>}</span></li>
-              <li className="border-t pt-2"><span className="text-muted-foreground block text-xs mb-1">Deferral policy</span><span data-testid="text-deferral-policy">{race.deferralPolicy || <span className="text-muted-foreground italic">Not stated by organizer</span>}</span></li>
+              {race.refundPolicy && <li className="border-t pt-2"><span className="text-muted-foreground block text-xs mb-1">Refund policy</span><span data-testid="text-refund-policy">{race.refundPolicy}</span></li>}
+              {race.deferralPolicy && <li className="border-t pt-2"><span className="text-muted-foreground block text-xs mb-1">Deferral policy</span><span data-testid="text-deferral-policy">{race.deferralPolicy}</span></li>}
             </ul>
           </div>
 

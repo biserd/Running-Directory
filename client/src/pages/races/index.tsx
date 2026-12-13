@@ -638,7 +638,7 @@ export default function RacesSearchPage() {
   const statePaging = stateData && !filtersToUrlQs({ ...filters, page: 1 });
   const raceGuide = getRaceGuide(stateSlug);
 
-  const heading = stateData ? `${stateData.name} race calendar` : "U.S. running race calendar";
+  const heading = stateData ? `${stateData.name} race calendar${statePaging && filters.page > 1 ? ` – Page ${filters.page}` : ""}` : "U.S. running race calendar";
   const breadcrumbs: { label: string; href?: string }[] = [{ label: "Races", href: "/races" }];
   if (stateData) breadcrumbs.push({ label: stateData.name });
 

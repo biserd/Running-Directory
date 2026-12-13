@@ -15,7 +15,8 @@ import type {
 } from "@shared/schema";
 import { eq, and, sql, desc, asc, ilike, inArray, gte, lte, or, isNotNull } from "drizzle-orm";
 import { createHash, randomBytes } from "crypto";
-import { hasRaceListingValue } from "@shared/race-program";
+import { hasRaceListingValue, publishedRaceDistance, type CalendarListing } from "@shared/race-program";
+import { editionName } from "@shared/race-content";
 import { projectOffering, seasonal } from "@shared/offering";
 import { raceWeekend } from "@shared/race-weekend";
 
@@ -302,6 +303,20 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getRaceSitemapEntries(limit: number) {
+    const upcoming = await this.calendarRows(limit);
+    return upcoming.map(({slug, date, lastSeenAt}) => ({slug, date, lastSeenAt}));
+  }
+
+  async monthListings(period: string): Promise<CalendarListing[]> {
+    if (!/^20\d\d-(?:0[1-9]|1[012])$/.test(period)) return [];
+    const upcoming = await this.calendarRows(10000, period);
+    return upcoming.map(row => ({
+      slug: row.slug, name: editionName(row), date: row.date, city: row.city, state: row.state,
+      distance: publishedRaceDistance(row)!,
+    }));
+  }
+
+  private async calendarRows(limit: number, period?: string) {
     const upcoming = await db.select({
       slug: races.slug, name: races.name, date: races.date, city: races.city, state: races.state,
       distance: races.distance, distanceLabel: races.distanceLabel, startTime: races.startTime,
@@ -309,9 +324,10 @@ export class DatabaseStorage implements IStorage {
       registrationDeadline: races.registrationDeadline, priceMin: races.priceMin,
       courseMapUrl: races.courseMapUrl, packetPickup: sql<string | null>`substr(${races.packetPickup}, 1, 60)`,
       description: sql<string | null>`substr(trim(${races.description}), 1, 120)`,
-    }).from(races).where(and(eq(races.isActive, true), sql`${races.date} >= date('now')`))
+    }).from(races).where(and(eq(races.isActive, true), sql`${races.date} >= date('now')`,
+      period ? gte(races.date, period+"-01") : undefined, period ? lte(races.date, period+"-31") : undefined))
       .orderBy(races.date, races.id).limit(limit);
-    return upcoming.filter(hasRaceListingValue).map(({ slug, lastSeenAt }) => ({ slug, lastSeenAt }));
+    return upcoming.filter(hasRaceListingValue);
   }
 
   async getRacesByState(stateAbbr: string): Promise<Race[]> {
@@ -998,18 +1014,28 @@ export class DatabaseStorage implements IStorage {
     ))` : sql<boolean>`0`;
     const sameState = eq(races.state, race.state);
     const sameCity = sql<boolean>`lower(${races.city}) = lower(${race.city})`;
-    const results = await db.select().from(races)
-      .where(and(
-        eq(races.isActive, true),
-        sql`${races.id} != ${race.id}`,
-        sql`${races.date} >= date('now')`,
-        sameState,
-      ))
+    const upcoming = and(eq(races.isActive, true), sql`${races.date} >= date('now')`, sameState);
+    const relevant = db.select().from(races)
+      .where(and(upcoming, sql`${races.id} != ${race.id}`))
       .orderBy(sql`CASE WHEN ${sameCity} AND ${sameDistance} THEN 0
         WHEN ${sameCity} THEN 1 WHEN ${sameDistance} THEN 2 ELSE 3 END`,
       sql`abs(julianday(${races.date}) - julianday(${race.date}))`, desc(races.qualityScore), asc(races.id))
       .limit(limit * 2);
-    return results.filter(hasRaceListingValue).slice(0, limit);
+    // Keep the strongest city and distance matches, plus both adjacent
+    // calendar entries. The date/id order matches the paginated state calendar,
+    // so even races outside big metros have reciprocal links on race pages.
+    const previous = db.select().from(races).where(and(upcoming,
+      sql`(${races.date}, ${races.id}) < (${race.date}, ${race.id})`))
+      .orderBy(desc(races.date), desc(races.id)).limit(3);
+    const next = db.select().from(races).where(and(upcoming,
+      sql`(${races.date}, ${races.id}) > (${race.date}, ${race.id})`))
+      .orderBy(asc(races.date), asc(races.id)).limit(3);
+    const [matches, before, after] = await db.batch([relevant, previous, next]);
+    const best = matches.filter(hasRaceListingValue);
+    const slots = limit >= 4 ? 2 : 0;
+    const included = [...best.slice(0, limit-slots), before.find(hasRaceListingValue), after.find(hasRaceListingValue), ...best]
+      .filter((row): row is Race => !!row);
+    return [...new Map(included.map(row => [row.id, row])).values()].slice(0, limit);
   }
 
   async getRacesThisWeekend(state?: string): Promise<Race[]> {
