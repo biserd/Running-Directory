@@ -60,7 +60,9 @@ async function guideRows(state?: string) {
   }).from(dated));
 
   return db.with(dated, ranked).select().from(ranked)
-    .where(or(lte(ranked.monthRank, 4), inArray(ranked.slug, featuredSlugs)))
+    // The sitemap only needs the shortlist. State pages also render a compact
+    // directory of every other qualifying race in each month.
+    .where(state ? undefined : or(lte(ranked.monthRank, 4), inArray(ranked.slug, featuredSlugs)))
     .orderBy(ranked.date, ranked.slug);
 }
 
@@ -71,6 +73,10 @@ function toGuideRace(race: GuideRow, guide: RaceGuide): GuideRace[] {
   const source = [race.registrationUrl, race.website].find(url => /^https?:\/\//i.test(url ?? ""));
   if (!source) return [];
   const pick = guide.picks.find(candidate => candidate.slug === race.slug);
+  if (race.monthRank > 4 && !pick) return [{
+    slug: race.slug, name: race.name, city: race.city, date: race.date, source,
+    distance: publishedRaceDistance(race)!, surface: race.surface, additional: true, entries: [],
+  }];
   const options = race.raceProgram?.options ?? [];
   const selected = pick ? pick.entries.flatMap(name => {
     const wanted = name.toLowerCase();

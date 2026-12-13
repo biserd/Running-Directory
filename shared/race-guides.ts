@@ -25,6 +25,7 @@ export interface RaceGuide {
 }
 
 export interface GuideRace {
+  additional?: boolean;
   slug: string;
   name: string;
   city: string;
@@ -107,7 +108,9 @@ export const FEATURED_RACE_GUIDES: readonly RaceGuide[] = [
   },
 ];
 
-export const RACE_GUIDES: readonly RaceGuide[] = US_STATES.map(({ code, name, slug }) =>
+export const RACE_GUIDES: readonly RaceGuide[] = [...US_STATES,
+  { code: "DC", name: "Washington, D.C.", slug: "district-of-columbia" }
+].map(({ code, name, slug }) =>
   FEATURED_RACE_GUIDES.find(guide => guide.state === code) ?? {
     state: code, name, slug,
     description: `Plan a ${RACE_GUIDE_YEAR} race in ${name}. Compare upcoming running events by city, date, distance and published entry fee, and explore the state race map.`,
@@ -150,7 +153,8 @@ export function raceGuideMapHref(state?: string) {
   return `/map?${state ? `state=${encodeURIComponent(state)}&` : ""}year=${RACE_GUIDE_YEAR}`;
 }
 
-export function canIndexRaceGuide(guide: RaceGuide, races: GuideRace[]) {
+export function canIndexRaceGuide(guide: RaceGuide, listings: GuideRace[]) {
+  const races = listings.filter(r => !r.additional);
   const cities = new Set(races.map(race => race.city.trim().toLowerCase()));
   const priced = races.filter(race => race.entries.some(entry => entry.fee != null));
   const picks = new Set(guide.picks.map(pick => pick.slug));

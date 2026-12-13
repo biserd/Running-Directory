@@ -67,7 +67,7 @@ export function RaceGuidesIndex() {
       <Breadcrumbs items={[{ label: `${RACE_GUIDE_YEAR} race guides` }]} />
       <header className="max-w-3xl">
         <h1 className="font-heading text-4xl font-extrabold tracking-tight sm:text-5xl">{RACE_GUIDE_YEAR} running race guides by state</h1>
-        <p className="mt-4 text-lg text-muted-foreground">Choose from all 50 U.S. states. Compare upcoming races, distance options and published fees, and use the maps to plan where to run.</p>
+        <p className="mt-4 text-lg text-muted-foreground">Choose from all 50 U.S. states and Washington, D.C. Compare upcoming races, distance options and published fees, and use the maps to plan where to run.</p>
       </header>
       <GuideLinks />
       <div className="flex flex-wrap gap-x-6 gap-y-3">
@@ -102,7 +102,7 @@ export function RaceGuidePage() {
   if (!guide) return <Layout><div className="container mx-auto px-4 py-12"><h1 className="text-3xl font-bold">Race guide not found</h1><Link href={RACE_GUIDES_HREF} className="mt-4 inline-block underline">Browse {RACE_GUIDE_YEAR} race guides</Link></div></Layout>;
 
   const races = data ?? [];
-  const furtherRaces = races.filter(race => !picks.some(pick => pick.slug === race.slug));
+  const furtherRaces = races.filter(race => !race.additional && !picks.some(pick => pick.slug === race.slug));
   const cityNames = [...new Set(races.map(race => race.city))];
   const months = [...new Set(races.map(race => race.date.slice(0, 7)))];
   const monthLabel = (month: string) => new Intl.DateTimeFormat("en-US", { month: "long", timeZone: "UTC" }).format(new Date(`${month}-01T12:00:00Z`));
@@ -118,7 +118,7 @@ export function RaceGuidePage() {
         <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{guide.intro}</p>
         {races.length > 0 && <p className="mt-4 text-sm font-medium">{races.length} race listings across {cityNames.length} {cityNames.length === 1 ? "city" : "cities"}.</p>}
         <nav aria-label="On this page" className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-primary">
-          <a href="#race-picks">Race picks</a>{prices.length > 0 && <a href="#entry-fees">Entry fees</a>}<a href="#race-map">Map</a><a href="#race-faq">FAQs</a>
+          <a href="#race-picks">Race picks</a>{races.some(r => r.additional) && <a href="#month-calendar">Full calendar</a>}{prices.length > 0 && <a href="#entry-fees">Entry fees</a>}<a href="#race-map">Map</a><a href="#race-faq">FAQs</a>
           {guide.slug === "florida" && <Link href="/state/florida/half-marathons">Florida half-marathon calendar</Link>}
           {guide.slug === "california" && <Link href="/los-angeles-ca/half-marathons">Los Angeles half-marathon calendar</Link>}
           {guide.slug === "new-york" && <>
@@ -172,6 +172,26 @@ export function RaceGuidePage() {
           <Link className="font-medium text-primary underline" href={stateRaceCalendarHref(guide.state)}>See the full {guide.name} race calendar</Link>
         </>}
       </section>
+
+      {races.some(r => r.additional) && <section id="month-calendar" className="scroll-mt-24 space-y-4">
+        <h2 className="font-heading text-2xl font-bold">{guide.name} race calendar by month</h2>
+        <p className="text-muted-foreground">Choose a month to compare dates, cities and distances. Open a race for start times and registration details.</p>
+        <div className="divide-y rounded-xl border px-4">
+          {months.map(month => {
+            const listings = races.filter(r => r.date.startsWith(month));
+            return <details key={month} className="group py-3">
+              <summary className="cursor-pointer font-semibold">{monthLabel(month)} {RACE_GUIDE_YEAR} · {listings.length} {listings.length === 1 ? "race" : "races"}</summary>
+              <ul className="mt-2 divide-y">
+                {listings.map(r => <li key={r.slug} className="grid gap-1 py-3 sm:grid-cols-[8rem_1fr]">
+                  <time dateTime={r.date} className="text-sm text-muted-foreground">{raceDateLabel(r.date)}</time>
+                  <div><Link href={`/races/${r.slug}`} className="font-medium text-primary hover:underline">{r.name}</Link>
+                    <p className="text-sm text-muted-foreground">{r.city} · {r.distance}</p></div>
+                </li>)}
+              </ul>
+            </details>;
+          })}
+        </div>
+      </section>}
 
       {prices.length > 0 && <section id="entry-fees" className="scroll-mt-24 space-y-4">
         <h2 className="font-heading text-2xl font-bold">Compare {RACE_GUIDE_YEAR} entry fees</h2>

@@ -26,7 +26,7 @@ const defaultMeta: PageMeta = {
 
 const prefetchRaceGuidesIndex: PrefetchFn = async () => {
   const title = `${RACE_GUIDE_YEAR} Running Race Guides by State | running.services`;
-  const description = "Explore 2027 running race guides for all 50 U.S. states. Compare dates, distances and published entry fees, browse maps and visit official registration pages.";
+  const description = "Explore 2027 running race guides for all 50 U.S. states and Washington, D.C. Compare dates, distances and published entry fees, browse maps and visit official registration pages.";
   return {
     title, description, ogType: "website", canonicalUrl: `https://running.services${RACE_GUIDES_HREF}`,
     jsonLd: {
@@ -61,7 +61,7 @@ const prefetchRaceGuide: PrefetchFn = async (qc, params) => {
       about: { "@type": "Place", name: guide.name },
     } : indexable ? {
       "@context": "https://schema.org", "@type": "CollectionPage", name: headline, description: guide.description, url: canonicalUrl,
-      mainEntity: { "@type": "ItemList", itemListElement: races.map((race, index) => ({
+      mainEntity: { "@type": "ItemList", itemListElement: races.filter(r => !r.additional).map((race, index) => ({
         "@type": "ListItem", position: index + 1, name: race.name, url: `https://running.services/races/${race.slug}`,
       })) },
     } : undefined,

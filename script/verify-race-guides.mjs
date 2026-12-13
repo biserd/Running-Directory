@@ -23,8 +23,8 @@ const [hub, rootSitemap, guideXml, pageXml] = await Promise.all(
 assert.ok(rootSitemap.includes(`<loc>${canonical}${guideSitemap}</loc>`));
 assert.match(hub, /id="root"/);
 const paths = [...new Set([...appMarkup(hub).matchAll(/href="(\/race-guides\/2027\/[a-z-]+)"/g)].map(match => match[1]))];
-assert.equal(paths.length, 50, "50 state guide links in the server-rendered hub");
-assert.ok(!paths.includes(`${hubPath}/district-of-columbia`));
+assert.equal(paths.length, 51, "50 states and D.C. linked in the server-rendered hub");
+assert.ok(paths.includes(`${hubPath}/district-of-columbia`));
 const eligible = new Set([...guideXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]).pathname));
 assert.ok(eligible.delete(hubPath));
 for (const path of eligible) assert.ok(paths.includes(path), `Unknown sitemap entry ${path}`);

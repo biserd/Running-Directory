@@ -141,6 +141,8 @@ server.listen(APP_PORT);
 const nodeHandler = httpServerHandler({ port: APP_PORT });
 const raceMcp = createRaceMcp((filters) => distributionStorage.getRacesAdvanced(filters));
 
+export { RaceCalendarImport } from "./ingestion/calendar-workflow";
+
 export default {
   fetch(request, workerEnv, ctx) {
     const url = new URL(request.url);
@@ -155,13 +157,11 @@ export default {
     workerEnv: Env,
     ctx: ExecutionContext,
   ): void {
-    if (controller.cron === "7,22,37,52 * * * *") {
-      ctx.waitUntil(
-        import("./ingestion/scheduled")
-          .then(({ runScheduledImport }) => runScheduledImport(workerEnv, controller.scheduledTime))
-          .then(result => console.log(JSON.stringify({ event: "runsignup_import", ...result })))
-          .catch(() => { throw new Error("RunSignup import failed, cursor retained"); }),
-      );
+    if (controller.cron === "15 10 * * *") {
+      const day = new Date(controller.scheduledTime).toISOString().slice(0, 10);
+      ctx.waitUntil(workerEnv.RACE_CALENDAR.create({
+        id: "changes-" + day, params: {mode: "daily"},
+      }).then(job => console.log(JSON.stringify({event: "runsignup_import", id: job.id}))));
       return;
     }
     if (controller.cron !== "0 * * * *") return;

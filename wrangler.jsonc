@@ -51,8 +51,11 @@
     "BASE_URL": "https://running.services",
     "PUBLIC_BASE_URL": "https://running.services"
   },
+  "workflows": [
+    { "name": "running-directory-calendar", "binding": "RACE_CALENDAR", "class_name": "RaceCalendarImport" }
+  ],
   "triggers": {
-    "crons": ["0 * * * *", "7,22,37,52 * * * *"]
+    "crons": ["0 * * * *", "15 10 * * *"]
   },
   "observability": {
     "enabled": true,

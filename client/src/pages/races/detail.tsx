@@ -34,6 +34,7 @@ import { format } from "date-fns";
 import { parseRaceDate } from "@/lib/dates";
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
 import type { Race, RaceAlert } from "@shared/schema";
+import { RACE_GUIDE_YEAR, RACE_GUIDES, raceGuideHref } from "@shared/race-guides";
 import { getStateSlug, getStateName } from "@/lib/states";
 import { useAuth } from "@/hooks/use-auth";
 import { setPendingAction } from "@/lib/pending-action";
@@ -559,6 +560,7 @@ export default function RaceDetail() {
 
   const price = fmtPrice(race.priceMin, race.priceMax);
   const calendarHref = stateRaceCalendarHref(race.state);
+  const yearGuide = race.date.startsWith(`${RACE_GUIDE_YEAR}-`) && RACE_GUIDES.find(guide => guide.state === race.state);
   const hasScores = [race.beginnerScore, race.prScore, race.valueScore, race.vibeScore, race.familyScore, race.urgencyScore].some(score => score != null);
   // Register / website CTAs go through the server-side 302 redirect endpoint
   // so the click is logged with raceId + destination + referer, even when the
@@ -755,6 +757,9 @@ export default function RaceDetail() {
             <h2 className="font-heading font-bold text-2xl mb-4 border-l-4 border-orange-500 pl-3 flex items-center gap-2"><Lightbulb className="h-5 w-5" />Similar races worth a look</h2>
             <SimilarRacesGrid slug={race.slug} currentId={race.id} />
             <ul className="text-sm mt-4 space-y-2">
+              {yearGuide && <li><Link href={raceGuideHref(yearGuide.slug)} className="text-primary hover:underline">
+                Compare {RACE_GUIDE_YEAR} races in {yearGuide.name} by month
+              </Link></li>}
               <li><Link href={calendarHref} className="text-primary hover:underline">All upcoming races in {getStateName(race.state)}</Link></li>
               {race.citySlug && (
                 <li><Link href={`/state/${getStateSlug(race.state)}/city/${race.citySlug}`} className="text-primary hover:underline">Running races in {race.city}, {race.state}</Link></li>

@@ -1,0 +1,66 @@
+import { WorkflowEntrypoint, type WorkflowEvent, type WorkflowStep } from "cloudflare:workers";
+import { fetch2027Page, initCalendar, priorPage, saveCalendarPage, YEAR_PAGE_SIZE } from "./annual";
+import { reserveFeed } from "./feed-lease";
+import { US_STATES } from "./runsignup";
+import { runScheduledImport } from "./scheduled";
+
+type Job = { mode:"daily" | "usa-2027" };
+const retry = {retries:{limit:5, delay:"15 seconds",backoff:"exponential"},timeout:"5 minutes"} as const;
+
+// Only the Cloudflare control plane can start a historical calendar import.
+// Keep the public Worker, hourly alerts and external data products separate.
+export class RaceCalendarImport extends WorkflowEntrypoint<Env, Job> {
+  async run(event:WorkflowEvent<Job>, step:WorkflowStep) {
+    const token=this.env.RUNSIGNUP_CALLER_TOKEN?.trim();
+    const secret=this.env.RUNSIGNUP_CALLER_SECRET?.trim();
+    if (!token || !secret) throw new Error("Missing registered calendar caller");
+    const totals={fetched:0,created:0,updated:0,skipped:0};
+    if(event.payload?.mode==="daily"){
+      // Drain all outstanding completed days on one trigger. Each successful
+      // call saves its own D1 cursor. Never issue a second provider request
+      // until the previous page has committed.
+      for(let i=0;i<9000;i++){
+        const result=await step.do("changes-"+i,retry,async()=>{
+          const r=await runScheduledImport(this.env,Date.now());
+          if(r.status==="already_checked") return null;
+          if(r.status!=="ok" || r.fetched==null) throw new Error("Incomplete daily page");
+          return {fetched:r.fetched,created:r.created!,updated:r.updated!,skipped:r.skipped!};
+        });
+        if(!result) return totals;
+        totals.fetched+=result.fetched;
+        totals.created+=result.created;
+        totals.updated+=result.updated;
+        totals.skipped+=result.skipped;
+      }
+      throw new Error("Daily workflow step limit reached with saved cursor");
+    }
+    if(event.payload?.mode!=="usa-2027") throw new Error("Unsupported calendar request");
+    const db=this.env.DB;
+    const run=event.instanceId;
+    await step.do("prepare",retry,async()=>{
+      await initCalendar(db);
+      if(!await db.prepare("SELECT id FROM sources WHERE name='runsignup'").first()) throw new Error("Missing source");
+      return true;
+    });
+    for(const state of US_STATES){
+      for(let page=1;page<=50;page++){
+        const result=await step.do(state+"-"+page,retry,async()=>{
+          const done=await priorPage(db,run,state,page);
+          if(done) return done;
+          const release=await reserveFeed();
+          try{
+            const {fetched,records}=await fetch2027Page({token,secret},state,page,new Date());
+            return await saveCalendarPage(db,run,state,page,fetched,records,Date.now());
+          } finally { await release(); }
+        });
+        totals.fetched+=result.fetched;
+        totals.created+=result.created;
+        totals.updated+=result.updated;
+        totals.skipped+=result.fetched-result.created-result.updated;
+        if(result.fetched<YEAR_PAGE_SIZE) break;
+        if(page===50) throw new Error("State exceeded the provider page limit");
+      }
+    }
+    return totals;
+  }
+}
