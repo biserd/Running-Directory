@@ -74,7 +74,15 @@ test("only approved HTTPS caller shape and no outbound redirects",async()=>{
     assert.ok(String(input).includes("rsu_api_reg=test"));
     assert.ok(!String(input).includes("fixture"));
     assert.equal(new Headers(init?.headers).get("X-RSU-API-REG-SECRET"),"fixture");
-    assert.equal(init?.redirect,"error");
+    assert.equal(init?.redirect,"manual");
     return new Response("{}");
   });
+  let requests=0;
+  await assert.rejects(providerRequest(url,caller,async(input,init)=>{
+    requests++;
+    assert.equal(new URL(String(input)).origin,url.origin);
+    assert.equal(init?.redirect,"manual");
+    return Response.redirect("https://other.example/",307);
+  }),/Provider refused request: 307/);
+  assert.equal(requests,1);
 });

@@ -5,8 +5,10 @@ export async function providerRequest(url:URL, caller?:Caller, request=fetch) {
   const target=new URL(url);
   target.searchParams.set("rsu_api_reg",caller.token);
   for (let attempt=0;attempt<3;attempt++) {
+    // Workers only supports manual or follow. Reject 3xx below without
+    // forwarding either caller credential to a redirect destination.
     const response=await request(target,{
-      headers:{"X-RSU-API-REG-SECRET":caller.secret},redirect:"error",signal:AbortSignal.timeout(15000)
+      headers:{"X-RSU-API-REG-SECRET":caller.secret},redirect:"manual",signal:AbortSignal.timeout(15000)
     }).catch(()=>{throw new Error("Provider transport failed")});
     if (response.ok) return response;
     if (response.status!==429 && response.status<500) throw new Error("Provider refused request: "+response.status);

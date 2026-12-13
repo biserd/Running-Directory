@@ -77,7 +77,7 @@ test("scheduled RunSignup sync uses a bounded public page, preserves claims and 
     assert.equal(url.searchParams.get("modified_on_or_before"),"2026-12-12");
     assert.equal(url.toString().includes(credentials.RUNSIGNUP_CALLER_SECRET),false);
     assert.equal(new Headers(init.headers).get("X-RSU-API-REG-SECRET"),credentials.RUNSIGNUP_CALLER_SECRET);
-    assert.equal(init.redirect,"error");
+    assert.equal(init.redirect,"manual");
     return Response.json(response);
   });
   assert.equal((await runScheduledImport({},tick)).status,"awaiting_credentials");
