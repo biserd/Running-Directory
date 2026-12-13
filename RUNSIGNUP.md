@@ -21,7 +21,10 @@ participant credentials.
    6:15 a.m. EDT). It drains outstanding completed Eastern days in sequence.
    Missing credentials stop the workflow before any provider requests.
    The separate hourly alert trigger is unchanged.
-4. Confirm a successful page in the D1 console. The cursor points to the
+4. Confirm provider connectivity with the read-only Workflow input
+   `{"mode":"check"}` when needed. It fetches the first daily page and
+   returns only the date and count, without changing the database.
+5. Confirm a successful page in the D1 console. The cursor points to the
    next page, and counts are cumulative. Verify a changed public race against
    its organizer and confirm claimed listings are unchanged.
 

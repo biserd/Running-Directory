@@ -1,5 +1,5 @@
 interface Env {
-  RACE_CALENDAR: Workflow<{mode:"daily"|"usa-2027"}>;
+  RACE_CALENDAR: Workflow<{mode:"daily"|"usa-2027"|"check"}>;
   SESSION_SECRET: string;
   ADMIN_API_KEY?: string;
   RUNSIGNUP_CALLER_TOKEN?: string;
@@ -11,7 +11,7 @@ interface Env {
 
 declare namespace Cloudflare {
   interface Env {
-  RACE_CALENDAR: Workflow<{mode:"daily"|"usa-2027"}>;
+  RACE_CALENDAR: Workflow<{mode:"daily"|"usa-2027"|"check"}>;
     SESSION_SECRET: string;
     ADMIN_API_KEY?: string;
     RUNSIGNUP_CALLER_TOKEN?: string;

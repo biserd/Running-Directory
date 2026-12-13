@@ -1,10 +1,10 @@
 import { WorkflowEntrypoint, type WorkflowEvent, type WorkflowStep } from "cloudflare:workers";
 import { fetch2027Page, initCalendar, priorPage, saveCalendarPage, YEAR_PAGE_SIZE } from "./annual";
 import { reserveFeed } from "./feed-lease";
-import { US_STATES } from "./runsignup";
+import { fetchChangedRaces, US_STATES } from "./runsignup";
 import { runScheduledImport } from "./scheduled";
 
-type Job = { mode:"daily" | "usa-2027" };
+type Job = { mode:"daily" | "usa-2027" | "check" };
 const retry = {retries:{limit:5, delay:"15 seconds",backoff:"exponential"},timeout:"5 minutes"} as const;
 
 // Only the Cloudflare control plane can start a historical calendar import.
@@ -14,6 +14,16 @@ export class RaceCalendarImport extends WorkflowEntrypoint<Env, Job> {
     const token=this.env.RUNSIGNUP_CALLER_TOKEN?.trim();
     const secret=this.env.RUNSIGNUP_CALLER_SECRET?.trim();
     if (!token || !secret) throw new Error("Missing registered calendar caller");
+    if(event.payload?.mode==="check"){
+      // Exercise the same registered GET as a daily run even when caught up.
+      // Do not move the D1 checkpoint, persist listings or return provider data.
+      return step.do("provider-check",{...retry,retries:{limit:1,delay:"20 seconds"}},async()=>{
+        const today=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York"}).format(event.timestamp);
+        const modified=new Date(Date.parse(today)-86400000).toISOString().slice(0,10);
+        const {fetched}=await fetchChangedRaces({token,secret},modified,1,event.timestamp);
+        return {modified,fetched};
+      });
+    }
     const totals={fetched:0,created:0,updated:0,skipped:0};
     if(event.payload?.mode==="daily"){
       // Drain all outstanding completed days on one trigger. Each successful

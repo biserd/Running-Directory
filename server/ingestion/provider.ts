@@ -8,8 +8,14 @@ export async function providerRequest(url:URL, caller?:Caller, request=fetch) {
     // Workers only supports manual or follow. Reject 3xx below without
     // forwarding either caller credential to a redirect destination.
     const response=await request(target,{
-      headers:{"X-RSU-API-REG-SECRET":caller.secret},redirect:"manual",signal:AbortSignal.timeout(15000)
-    }).catch(()=>{throw new Error("Provider transport failed")});
+      headers:{"X-RSU-API-REG-SECRET":caller.secret},redirect:"manual",signal:AbortSignal.timeout(40000)
+    }).catch((error:unknown)=>{
+      // Never log a request URL or provider response containing caller information.
+      if (error instanceof Error && ["TimeoutError","AbortError"].includes(error.name)) {
+        throw new Error("RunSignup request timed out");
+      }
+      throw new Error("Provider transport failed");
+    });
     if (response.ok) return response;
     if (response.status!==429 && response.status<500) throw new Error("Provider refused request: "+response.status);
     const delay=Number(response.headers.get("retry-after") ?? 2**attempt);
