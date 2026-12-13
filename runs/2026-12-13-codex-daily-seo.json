@@ -1,0 +1,378 @@
+{
+  "date": "2026-12-13",
+  "triggered_at": "2026-12-13T12:14:41.841Z",
+  "runner": "Codex local scheduled run",
+  "skills": [
+    "seo-autopilot",
+    "blog-refresher",
+    "seo-title-optimization"
+  ],
+  "skill_commit": "11c4f9407d1142301ae1dee2a5370e506c80745a",
+  "previous_main": "11e5ea40023b90b33db1f79df9e47110431e2c4c",
+  "checked_main": "3864ba9085fde1db85ffbd8b0bea5987d61f8fbc",
+  "commit_url": "https://github.com/biserd/Running-Directory/commit/3864ba9085fde1db85ffbd8b0bea5987d61f8fbc",
+  "active_worker_version": "cc15ba8d-b1b2-4107-aac6-3b18489fd331",
+  "previous_worker_version": "f68566a2-e764-4b9f-a555-2c4cfe440d7d",
+  "active_worker_traffic_percent": 100,
+  "deployment_status": "Published and verified. Fast-forwarded GitHub main to the exact tested commit and promoted its preview to 100% of running-directory traffic with Wrangler. No rollback required.",
+  "cloudflare": {
+    "worker": "running-directory",
+    "version": 35,
+    "deployment_id": "041fcb61-071e-4af1-8cda-d132104e7b56",
+    "tag": "seo-3864ba9",
+    "binding_names_and_types_unchanged": true,
+    "feed_enabled": false
+  },
+  "stages": {
+    "seo-autopilot": "Published the verified weekend listing repair and structured data. The national calendar had no 5Ks and one half marathon because past starts filled the query limit. The live page now shows 24 5Ks, 14 half marathons and 12 other races across 48 distinct pages. Corrected a verified Honolulu registration 404 in one unclaimed catalog record. No new comparison qualified.",
+    "blog-refresher": "Search Console Web search, Nov 14 to Dec 11. The highest page had 11 impressions and the top reported queries had two. No page and query could meet 25 impressions at positions 8–20. No post due for follow-up or eligible for SERP review.",
+    "seo-title-optimization": "43 impressions across all devices and pages, with 11 on the leading URL. No page and device could meet 100 impressions. No pending title or H1 measurement. Kept the live title and H1."
+  },
+  "changed_urls": [
+    "https://running.services/this-weekend",
+    "https://running.services/races/honolulu-marathon",
+    "https://running.services/best/flat-fast-marathons"
+  ],
+  "coverage": "Representative canonical pages. The shared distance query also powers filtered calendars and date-bounded race search. The Honolulu record supplies entry links on race cards. Page paths, titles and H1s were preserved.",
+  "audit_before": {
+    "sitemaps": 8,
+    "sitemap_urls": 9460,
+    "pages_checked": 166,
+    "internal_targets_checked": 90,
+    "issues": []
+  },
+  "audit": {
+    "sitemaps": 8,
+    "sitemap_urls": 9460,
+    "pages_checked": 166,
+    "internal_targets_checked": 90,
+    "issues": []
+  },
+  "checks": {
+    "build": "Node 24.24.0. npm run check, 11 growth/MCP tests, weekend/DST tests and npm run build passed. Vite warned about the main client chunk size.",
+    "local": "216 in-memory SQLite fixture records. Passed saturation, Sunday starts and fees, expired options, state filtering, empty states and distinct SSR list checks.",
+    "live": "Preview and production passed national, FL and NY SSR checks, structured data matched the visible detail links, correct canonical, original title and H1, legacy 301, decision sitemap and 11 core pages. Repository live proof and 16 priority checks passed. Regional fixture matched all 12 listings and guide links. Rivertown half matched April 17, 2027 at 7:55 AM and $60.",
+    "inventory": {
+      "previous": "runs/2026-12-12-core-release.json",
+      "sitemap_urls": [
+        9945,
+        9460
+      ],
+      "active_upcoming": [
+        8602,
+        8161
+      ],
+      "race_sitemap": [
+        8534,
+        8095
+      ],
+      "explanation": "441 active records dated Saturday aged out. Eligible race URLs fell by 439. Fourteen cities dropped below five races. Remaining sitemap entries fell by a net 32. All 20 mapped destinations remained included.",
+      "calendar_detail_links_unchanged": {
+        "/los-angeles-ca/half-marathons": 60,
+        "/state/new-york/half-marathons": 60,
+        "/philadelphia-pa/half-marathons": 6,
+        "/boston-ma/half-marathons": 13,
+        "/new-york-ny/5k-races": 60
+      },
+      "low_coverage": {
+        "/new-york-ny/half-marathons": 2,
+        "/best/flat-fast-marathons": 2
+      },
+      "low_coverage_note": "Both omitted from the sitemap under the five-result rule. The city page was noindex. The curated page linked two Sunday events.",
+      "city_threshold_counts": [
+        274,
+        260
+      ]
+    }
+  },
+  "weekend": {
+    "url": "https://running.services/this-weekend",
+    "date": "2026-12-13",
+    "before": {
+      "fiveK": 0,
+      "half": 1,
+      "other": 24,
+      "unique_detail_links": 25,
+      "structured_data_blocks": 0
+    },
+    "after": {
+      "fiveK": 24,
+      "half": 14,
+      "other": 12,
+      "unique_detail_links": 48,
+      "structured_data_blocks": 2,
+      "http_200_and_self_canonical": 48,
+      "listed_in_collection": 48,
+      "detail_pages_noindex_after_festival_start": 5
+    },
+    "proof": "The Charleston Winter Series now appears. The calendar links from the homepage, /races, /for-organizers and the Florida guide. The national inventory limit is 24 per group. Multi-distance races may appear twice. No new race imports.",
+    "filtered": {
+      "FL": [
+        12,
+        2,
+        1
+      ],
+      "NY": [
+        5,
+        0,
+        1
+      ]
+    },
+    "twice_scheduled": "Verified Sunday starts for Keel Farms at 9:00 AM and Palm Beaches half at 6:30 AM in the FL filter and exact-date search.",
+    "detail_followup": [
+      "islamorada-half-marathon-10k-rumrunner-run-5k-10k-and-beach-n-beer-mile",
+      "keesler-federal-mississippi-gulf-coast-marathon-biloxi-ms",
+      "pr-races-holiday-run-fest-half-marathon-4-miler-challe-annandale-va",
+      "rocket-city-marathon-huntsville-al",
+      "u-s-polo-assn-palm-beaches-marathon-west-palm-beach-fl"
+    ],
+    "organizer_samples": [
+      "https://runsignup.com/Race/WV/Charleston/CharlestonWinterSeries",
+      "https://runsignup.com/Race/AL/Huntsville/RocketCity",
+      "https://www.honolulumarathon.org/get-ready/how-to-enter/"
+    ]
+  },
+  "catalog_correction": {
+    "slug": "honolulu-marathon",
+    "date": "2026-12-13",
+    "before": {
+      "url": "https://www.honolulumarathon.org/registration",
+      "http": 404,
+      "registration_open": null
+    },
+    "after": {
+      "url": "https://www.honolulumarathon.org/get-ready/how-to-enter/",
+      "http": 200,
+      "registration_open": false
+    },
+    "evidence": "Official 2026 entry page says online entries closed December 3 and the final in-person deadline was December 12 at 5 PM. Checked via public source and HTTP. No sale or signup test.",
+    "guard": "One unclaimed, active 2026 listing without a pending claim or organizer. Tested idempotency, exclusions and rollback on local SQLite. D1 changed one row. No imports, rights changes or changes to prior editions.",
+    "live_confirmation": "All three canonical pages showed the corrected entry link on seven consecutive probes through 07:35 ET after cached HTML refreshed. The public record reported registration closed."
+  },
+  "search_console": {
+    "source": "Signed-in Chrome, sc-domain:running.services, Web search",
+    "period": {
+      "start": "2026-11-14",
+      "end": "2026-12-11"
+    },
+    "clicks": 0,
+    "impressions": 43,
+    "ctr": 0,
+    "average_position": 76.4,
+    "highest_page_impressions": 11,
+    "highest_impression_page": "https://running.services/los-angeles-ca/half-marathons",
+    "highest_reported_query_impressions": 2,
+    "selected_impressions": {
+      "/": 5,
+      "/developers": 4,
+      "/races": 4,
+      "/new-york-ny/5k-races": 2,
+      "/blog": 2
+    },
+    "previous_saved_run": {
+      "date": "2026-12-12",
+      "start": "2026-11-13",
+      "end": "2026-12-10",
+      "clicks": 0,
+      "impressions": 38,
+      "ctr": 0,
+      "average_position": 76.1
+    }
+  },
+  "ga4": {
+    "source": "Signed-in Chrome, Running.Services property 523756658, Traffic acquisition and Events",
+    "period": {
+      "start": "2026-11-15",
+      "end": "2026-12-12"
+    },
+    "organic_search_sessions": 30,
+    "organic_search_engaged_sessions": 22,
+    "organic_search_engagement_rate": 0.7333,
+    "previous_saved_run": {
+      "date": "2026-12-12",
+      "start": "2026-11-14",
+      "end": "2026-12-11",
+      "organic_search_sessions": 28,
+      "organic_search_engaged_sessions": 20
+    },
+    "events": {
+      "generate_lead": {
+        "status": "No exact matching row",
+        "count": null
+      },
+      "race_claim_verified": {
+        "status": "No exact matching row",
+        "count": null
+      },
+      "excluded_qa_rows": [
+        "qa_generate_lead",
+        "qa_race_claim_verified"
+      ],
+      "race_registration_click": {
+        "count": 2,
+        "scope": "All channels"
+      },
+      "directory_plan": null,
+      "directory_prediction": null,
+      "directory_form": null,
+      "note": "Each lead filter matched only its QA event. No directory rows visible. No QA events generated. Production conversion behavior remains unverified. Clicks are not sales."
+    }
+  },
+  "after_metrics": "Overlapping baseline windows predate this fix. No post-change traffic, ranking or revenue impact attributed yet.",
+  "dataforseo": {
+    "weekly_batch_id": "2026-12-07",
+    "status": "Reused the completed batch with unchecked requests. No routine Sunday AI or paid SERP work.",
+    "record": "runs/2026-12-07-dataforseo-weekly.json",
+    "labs_checked": 5,
+    "mobile_queries_checked": 14,
+    "mobile_unchecked": 4,
+    "ai_samples_checked": 8,
+    "ai_unchecked": 1,
+    "research": "The three weekend queries did not show the site in the prior mobile sample. Perplexity cited /developers. No other checked sample included a mention. Organizer Google AI Overview unchecked.",
+    "new_paid_requests": 0,
+    "new_confirmed_spend_usd": 0,
+    "rolling_ceiling_usd": 4.75,
+    "rolling_committed_usd": 0.286608,
+    "rolling_pending_reservations_usd": 0.006,
+    "rolling_available_usd": 4.463392
+  },
+  "keyword_map": {
+    "last_reviewed": "2026-11-30",
+    "monthly_review_due": false,
+    "updated": false,
+    "queries": 23,
+    "distinct_queries": 23,
+    "distinct_targets": 20,
+    "all_targets_in_sitemaps": true,
+    "overlap": "Three weekend queries deliberately share the national calendar. Both submit and claim queries use the organizer page. No conflicting duplicate targets found.",
+    "new_comparison_page": false
+  },
+  "state_guides": {
+    "weekly_review_completed": "2026-12-07",
+    "live_guide_sitemap_states": 50,
+    "detail_link_counts": {
+      "new-york": 47,
+      "florida": 48,
+      "new-jersey": 43,
+      "new-mexico": 33,
+      "north-carolina": 43,
+      "north-dakota": 5
+    },
+    "note": "All six returned 200, self-canonical and indexable. New York and Florida still show maps, FAQs and update subscriptions. Repeat full guide audit Monday."
+  },
+  "indexing": {
+    "requested_today": [],
+    "next_check": "2026-12-14",
+    "status": "Sunday release. Check live index status before requesting a recrawl in the Monday batch. No repeated requests for the December 12 queue."
+  },
+  "blockers": [
+    "GA4 matched only excluded QA leads and claims. No 28-day Search Console page qualified for an editorial change.",
+    "Third-party feed stays inactive. No credential changes."
+  ],
+  "automation": {
+    "status": "ACTIVE",
+    "daily_local_time": "07:15 America/New_York",
+    "next_weekly_batch_id": "2026-12-14"
+  },
+  "next_actions": [
+    {
+      "check": "2026-12-14",
+      "status": "due Monday",
+      "urls": [
+        "/this-weekend",
+        "/state/new-york/5k-races",
+        "/state/california/half-marathons",
+        "/state/texas/half-marathons"
+      ],
+      "baseline": "Weekend calendar rose from 25 to 48 distinct detail links and from zero to 24 5K cards. GSC accepted priority crawl requests for the three state calendars on Dec 12. Last index report was 21 on Dec 6.",
+      "work": "Inspect Google-selected canonicals and crawl status. Consider the repaired weekend page for indexing if needed. Respect pending requests and quota. Run the new weekly competitor, rank, AI, sitemap and guide checks."
+    },
+    {
+      "check": "2026-12-14",
+      "status": "investigate existing rule",
+      "urls": [
+        "/races/rocket-city-marathon-huntsville-al",
+        "/races/u-s-polo-assn-palm-beaches-marathon-west-palm-beach-fl",
+        "/sitemap-races.xml"
+      ],
+      "baseline": "Five of 48 weekend detail URLs were self-canonical 200 with noindex despite a Sunday option. All began Saturday. The preexisting detail and sitemap date checks use the festival start. The deployed change did not modify either rule.",
+      "work": "Evaluate last verified in-person starts and event time zones for multi-day editions across detail and sitemap together. Retain archive and listing-value safeguards. Do not index expired examples."
+    },
+    {
+      "check": "2026-12-14",
+      "status": "watch coverage",
+      "urls": [
+        "/best/flat-fast-marathons",
+        "/race-guides/2027/north-dakota",
+        "/new-york-ny/half-marathons"
+      ],
+      "baseline": "Two PR-scored marathons dated Sunday, both shown as Rolling. Five North Dakota guide links. Two NYC half marathons.",
+      "work": "Check the curated page after both races leave the window. Verify course claims and prioritize additional sourced listings over changing minimum thresholds."
+    },
+    {
+      "check": "2026-12-20",
+      "status": "waiting on complete periods",
+      "urls": [
+        "/this-weekend",
+        "/races",
+        "/developers",
+        "/for-organizers"
+      ],
+      "baseline": "Dec 12 core release history. Pre-weekend 28-day figures are 43 impressions, 0 clicks and 30 organic sessions. GA4 recorded two race registration clicks across all channels and no exact lead or claim event rows.",
+      "work": "Check first seven complete days of Dec 12 release when available. For the Dec 13 weekend change use Dec 14–20 once finalized. Compare organic landing visits and clicks, device visibility, registration, lead, claim and referral events against comparable periods. Retest a busy Sunday with the live distance queries."
+    },
+    {
+      "check": "2026-12-30",
+      "status": "scheduled",
+      "urls": [
+        "/this-weekend",
+        "/for-organizers",
+        "/developers"
+      ],
+      "baseline": "Nov 30 volume review. 23 mapped queries and 20 target URLs after Dec 12 updates.",
+      "work": "Review the map, overlapping intent and US volume in one budgeted batch if allowed."
+    },
+    {
+      "check": "2027-01-10",
+      "status": "waiting on complete periods",
+      "urls": [
+        "/this-weekend",
+        "/races",
+        "/developers",
+        "/for-organizers"
+      ],
+      "baseline": "No title measurement locks or tracked post edits. Use Dec 12 and Dec 13 records.",
+      "work": "Compare complete 28-day windows for the two releases, including events. For Dec 13 wait until Dec 14–Jan 10 is final. Use only observed sales as revenue."
+    }
+  ],
+  "prioritization": {
+    "scale": "Demand, utility, evidence and ease of delivery rated 1–3 each. Higher is stronger.",
+    "weekend_calendar": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "broken_honolulu_entry": [
+      1,
+      3,
+      3,
+      3
+    ],
+    "multi_day_detail_index_rules": [
+      1,
+      2,
+      2,
+      1
+    ],
+    "new_comparison": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "basis": "Map estimates for the weekend terms were 880, 480 and 210 searches. No measured CTR opportunity. The live calendar and same-day search disagreed. Honolulu had a reproducible 404 and verified replacement. Inventory-wide eligibility changes require more review."
+  },
+  "technical_follow_up": "The current five-minute SSR cache can briefly retain old organizer links. Checked both the canonical HTML and the JSON catalog. The historical Honolulu seed belongs to the 2025 edition and was left unchanged.",
+  "recorded_at": "2026-12-13T07:35:30.0691262-05:00"
+}
