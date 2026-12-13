@@ -74,7 +74,13 @@ export async function processRaceImport(records: RawRaceRecord[]): Promise<{
       const existing = existingSource?.canonicalRaceId
         ? await storage.getRaceForFeedUpdate(existingSource.canonicalRaceId) : undefined;
       let slug = existing?.slug ?? makeUniqueSlug(record.name, record.city, record.state);
-      if (!existing && (seenSlugs.has(slug) || await storage.getRaceBySlug(slug))) {
+      const conflict = !existing && await storage.getRaceBySlug(slug);
+      if (conflict && (conflict.isClaimed || conflict.organizerId != null ||
+          conflict.registrationUrl === record.registrationUrl || conflict.date === record.date)) {
+        stats.skipped++;
+        continue;
+      }
+      if (!existing && (seenSlugs.has(slug) || conflict)) {
         slug = `${slug.slice(0, 65)}-rsu-${record.externalId}`;
       }
       seenSlugs.add(slug);
@@ -121,7 +127,7 @@ export async function processRaceImport(records: RawRaceRecord[]): Promise<{
 
       // Record per-field provenance for the merge resolver. Sourced fields only;
       // computed values like qualityScore are excluded.
-      storage.recordRaceProvenance(result.id, record.sourceName || "runsignup", {
+      const provenance = {
         name: record.name,
         date: record.date,
         city: record.city,
@@ -136,7 +142,7 @@ export async function processRaceImport(records: RawRaceRecord[]): Promise<{
         registrationUrl: record.registrationUrl,
         startTime: record.startTime,
         timeLimit: record.timeLimit,
-      }).catch((err) => console.error("[provenance] ingest write failed:", err));
+      };
 
       const sourceRecord: InsertSourceRecord = {
         sourceId,
@@ -149,6 +155,7 @@ export async function processRaceImport(records: RawRaceRecord[]): Promise<{
         canonicalRaceId: result.id,
       };
       await storage.upsertSourceRecord(sourceRecord);
+      await storage.recordRaceProvenance(result.id, record.sourceName || "runsignup", provenance);
 
       if (result.created) {
         stats.created++;
@@ -156,8 +163,8 @@ export async function processRaceImport(records: RawRaceRecord[]): Promise<{
         stats.updated++;
       }
 
-    } catch (err) {
-      stats.errors.push(`Error processing ${record.name}: ${err}`);
+    } catch {
+      stats.errors.push("Failed to persist race " + record.externalId);
     }
   }
 

@@ -13,6 +13,7 @@ export const US_STATES = [
 ];
 
 interface RunSignupEvent {
+  race_event_days_id?: number;
   name: string;
   event_type: string;
   volunteer?: string;
@@ -27,7 +28,7 @@ interface RunSignupEvent {
 }
 
 interface RunSignupRace {
-  race_id: number;
+  race_id: number | string;
   name: string;
   next_date?: string | null;
   description?: string | null;
@@ -37,6 +38,7 @@ interface RunSignupRace {
   is_private_race?: string;
   is_registration_open?: string;
   timezone?: string;
+  race_event_days?: { race_event_days_id: number; start_date?: string }[];
   address?: { street?: string; city?: string; state?: string; zipcode?: string; country_code?: string };
   events?: RunSignupEvent[];
 }
@@ -50,10 +52,14 @@ function raceDate(value?: string | null): string | undefined {
   return Number.isFinite(timestamp) && new Date(timestamp).toISOString().startsWith(date) ? date : undefined;
 }
 
-function dateTime(value?: string): string | undefined {
-  const date = raceDate(value);
-  const time = value?.match(/\s(\d{1,2}):(\d{2})(?::\d{2})?$/);
-  if (date && time && +time[1]<24 && +time[2]<60) return `${date} ${time[1].padStart(2, "0")}:${time[2]}`;
+function dateTime(value?: string, eventDay?: string): string | undefined {
+  const time = value?.trim().match(/^(?:(\d{1,2}\/\d{1,2}\/\d{4})\s+)?(\d{1,2}):([0-5]\d)(?::[0-5]\d)?(?:\s*(AM|PM))?$/i);
+  if (!time) return;
+  const date = raceDate(time[1] ?? eventDay);
+  const hour = Number(time[2]);
+  if (!date || (time[4] ? hour < 1 || hour > 12 : hour > 23)) return;
+  const h = time[4] ? hour % 12 + (time[4].toUpperCase() === "PM" ? 12 : 0) : hour;
+  return date + " " + String(h).padStart(2, "0") + ":" + time[3];
 }
 
 function localTime(value: string) {
@@ -81,6 +87,7 @@ function cleanDescription(html?: string | null) {
 }
 
 export function transformRace(race: RunSignupRace, now = new Date()): RawRaceRecord | null {
+  if (!/^[1-9]\d*$/.test(String(race?.race_id)) || !Number.isSafeInteger(Number(race.race_id))) return null;
   const city = race.address?.city?.trim();
   const state = race.address?.state?.toUpperCase();
   const name = race.name?.trim();
@@ -95,8 +102,11 @@ export function transformRace(race: RunSignupRace, now = new Date()): RawRaceRec
   const date = raceDate(race.next_date);
   if (!date) return null;
   const events = (race.events ?? []).flatMap(event => {
-    const surface = surfaceFor(event, name);
-    const start = dateTime(event.start_time);
+    if (!event?.name?.trim()) return [];
+    const surface = surfaceFor(event.event_type === "Running" ? { ...event, event_type: "running_only" } : event, name);
+    const eventDay = event.race_event_days_id == null ? undefined :
+      race.race_event_days?.find(day => day.race_event_days_id === event.race_event_days_id)?.start_date;
+    const start = dateTime(event.start_time, eventDay);
     if (!surface || !start || start.slice(0, 10) < date) return [];
     return [{ event, surface, start, ...distanceFor(event) }];
   }).sort((a, b) => a.start.localeCompare(b.start));
@@ -164,6 +174,40 @@ interface FetchOptions {
   onExcluded?: (externalId: string) => void;
 }
 
+// A stable, completed Eastern day of edits keeps pagination independent of
+// the rolling "today" default. Keep each batch below the D1 invocation limit.
+export const IMPORT_PAGE_SIZE = 5;
+export async function fetchChangedRaces(
+  caller: Caller, modified: string, page: number, now: Date, request = fetch,
+) {
+  const offset = (days: number) =>
+    new Date(Date.parse(modified) + days * 86400000).toISOString().slice(0, 10);
+  const start = offset(1);
+  const end = offset(548);
+  const url = new URL(BASE_URL);
+  url.search = new URLSearchParams({
+    format: "json", country: "US", events: "T", include_event_days: "T", sort: "date ASC",
+    start_date: start, end_date: end, search_start_date_only: "T",
+    modified_since: modified, modified_on_or_before: modified,
+    page: String(page), results_per_page: String(IMPORT_PAGE_SIZE),
+  }).toString();
+  const response = await providerRequest(url, caller, request);
+  const listing = await response.json() as { races?: { race: RunSignupRace }[]; error?: unknown };
+  if (listing?.error || !Array.isArray(listing?.races) || listing.races.length > IMPORT_PAGE_SIZE) {
+    throw new Error("Invalid RunSignup page");
+  }
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(now);
+  const records = new Map<string, RawRaceRecord>();
+  for (const item of listing.races) {
+    if (!item?.race?.race_id) throw new Error("Missing external race ID");
+    const record = transformRace(item.race, now);
+    if (record && record.date >= start && record.date >= today && record.date <= end) {
+      records.set(record.externalId, record);
+    }
+  }
+  return { fetched: listing.races.length, records: [...records.values()] };
+}
+
 export async function fetchRacesByState(state: string, options: FetchOptions = {}): Promise<RawRaceRecord[]> {
   if (!options.caller) throw new Error("Registered RunSignup caller required");
   if (!US_STATES.includes(state)) throw new Error(`Unknown U.S. state: ${state}`);
@@ -175,7 +219,7 @@ export async function fetchRacesByState(state: string, options: FetchOptions = {
   for (let page = 1; page <= maxPages; page++) {
     const query = new URLSearchParams({
       format: "json", country: "US", state, page: String(page), results_per_page: String(pageSize),
-      events: "T", start_date: start, end_date: end, search_start_date_only: "T",
+      events: "T", include_event_days: "T", start_date: start, end_date: end, search_start_date_only: "T",
     });
     if (options.modifiedSince) query.set("modified_since", options.modifiedSince);
     const url=new URL(BASE_URL);

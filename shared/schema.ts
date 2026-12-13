@@ -338,6 +338,7 @@ export const sourceRecords = pgTable("source_records", {
   canonicalRouteId: integer("canonical_route_id").references(() => routes.id),
 }, (table) => [
   index("source_records_source_idx").on(table.sourceId),
+  index("source_records_external_idx").on(table.sourceId, table.externalId),
   index("source_records_hash_idx").on(table.hashKey),
   index("source_records_race_idx").on(table.canonicalRaceId),
   index("source_records_route_idx").on(table.canonicalRouteId),

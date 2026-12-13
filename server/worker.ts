@@ -151,10 +151,20 @@ export default {
   },
 
   scheduled(
-    _controller: ScheduledController,
-    _workerEnv: Env,
+    controller: ScheduledController,
+    workerEnv: Env,
     ctx: ExecutionContext,
   ): void {
+    if (controller.cron === "7,22,37,52 * * * *") {
+      ctx.waitUntil(
+        import("./ingestion/scheduled")
+          .then(({ runScheduledImport }) => runScheduledImport(workerEnv, controller.scheduledTime))
+          .then(result => console.log(JSON.stringify({ event: "runsignup_import", ...result })))
+          .catch(() => { throw new Error("RunSignup import failed, cursor retained"); }),
+      );
+      return;
+    }
+    if (controller.cron !== "0 * * * *") return;
     ctx.waitUntil(
       import("./alerts/scheduler")
         .then(({ runAlertDispatch }) => runAlertDispatch())

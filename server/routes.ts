@@ -1,8 +1,7 @@
 import type { Express, Request, Response, NextFunction } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { db } from "./db";
-import { sql } from "drizzle-orm";
+import { reserveFeed } from "./ingestion/feed-lease";
 import { loadWeekendCalendar } from "./race-weekend";
 import { WEEKEND_CALENDAR_API, weekendState } from "@shared/race-weekend";
 import { refreshRaceData } from "./ingestion/pipeline";
@@ -728,23 +727,6 @@ export async function registerRoutes(
     const sourcesList = await storage.getSources();
     res.json({ raceCount, routeCount, sources: sourcesList });
   });
-
-  // The server obtains credentials only from Worker secrets after registration.
-  // A D1 lease limits all admin-triggered calls, including across Worker isolates.
-  async function reserveFeed() {
-    const owner = crypto.randomUUID();
-    await db.run(sql`CREATE TABLE IF NOT EXISTS provider_lease (
-      provider TEXT PRIMARY KEY, owner TEXT NOT NULL, expires INTEGER NOT NULL
-    )`);
-    const lease = await db.get(sql`INSERT INTO provider_lease(provider,owner,expires)
-      VALUES ('runsignup',${owner},unixepoch()+90)
-      ON CONFLICT(provider) DO UPDATE SET owner=excluded.owner, expires=excluded.expires
-      WHERE provider_lease.expires < unixepoch() RETURNING owner`);
-    if (!lease) throw new Error("Provider busy");
-    return async () => {
-      await db.run(sql`DELETE FROM provider_lease WHERE provider='runsignup' AND owner=${owner}`);
-    };
-  }
 
   app.post(["/api/admin/ingest/races", "/api/admin/ingest/races/state/:state"], adminAuth, async (req, res) => {
     const token = process.env.RUNSIGNUP_CALLER_TOKEN;

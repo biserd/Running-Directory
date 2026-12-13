@@ -445,21 +445,34 @@ export class DatabaseStorage implements IStorage {
   async updateRaceFromFeed(existing: Race, data: InsertRace): Promise<{ id: number; created: boolean } | undefined> {
     const today = new Date().toISOString().slice(0, 10);
     if (existing.isClaimed || data.state !== existing.state || data.date < existing.date || (!existing.isActive && existing.date >= today)) return;
+    const eligible = and(
+      eq(races.id, existing.id), eq(races.date, existing.date), eq(races.isClaimed, false),
+      sql`${races.organizerId} IS NULL`,
+      sql`NOT EXISTS (SELECT 1 FROM race_claims WHERE race_id = ${races.id} AND status IN ('pending','verified','approved'))`,
+      sql`NOT EXISTS (SELECT 1 FROM source_records sr JOIN sources s ON sr.source_id = s.id
+        WHERE sr.canonical_race_id = ${races.id} AND s.name != 'runsignup')`,
+    );
     const update = db.update(races).set({
       ...data,
       elevation: data.elevation === "Unknown" ? existing.elevation : data.elevation,
       description: data.description ?? existing.description,
       qualityScore: Math.max(existing.qualityScore, data.qualityScore ?? 0),
       lastSeenAt: new Date(),
-    }).where(and(eq(races.id, existing.id), eq(races.date, existing.date), eq(races.isClaimed, false)))
+    }).where(eligible)
       .returning({ id: races.id });
     if (data.date !== existing.date) {
-      const [updated] = await db.batch([update, db.insert(raceOccurrences).values({
-        raceId: existing.id, startDate: existing.date, startTime: existing.startTime,
-        year: Number(existing.date.slice(0, 4)), month: Number(existing.date.slice(5, 7)),
-        priceMin: existing.priceMin, priceMax: existing.priceMax,
-        status: existing.date < today ? "completed" : "rescheduled",
-      }).onConflictDoNothing()]);
+      // Archive and advance together, using the same claim and source guards.
+      const priorEdition = db.select({
+        id: sql`NULL`, raceId: races.id, startDate: races.date, startTime: races.startTime,
+        year: sql`CAST(substr(${races.date},1,4) AS INTEGER)`,
+        month: sql`CAST(substr(${races.date},6,2) AS INTEGER)`,
+        priceMin: races.priceMin, priceMax: races.priceMax,
+        status: sql`${existing.date < today ? "completed" : "rescheduled"}`,
+        courseElevationGainM: races.elevationGainM, courseProfileUrl: races.elevationProfileUrl,
+        lastModifiedAt: sql`unixepoch()*1000`, sourceBestId: sql`NULL`,
+      }).from(races).where(eligible);
+      const archive = db.insert(raceOccurrences).select(priorEdition.getSQL()).onConflictDoNothing();
+      const [, updated] = await db.batch([archive, update]);
       return updated[0] && { id: existing.id, created: false };
     }
     const [updated] = await update;

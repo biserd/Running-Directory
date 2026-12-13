@@ -52,7 +52,7 @@
     "PUBLIC_BASE_URL": "https://running.services"
   },
   "triggers": {
-    "crons": ["0 * * * *"]
+    "crons": ["0 * * * *", "7,22,37,52 * * * *"]
   },
   "observability": {
     "enabled": true,
