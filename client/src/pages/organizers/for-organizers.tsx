@@ -43,7 +43,7 @@ export default function ForOrganizersPage() {
               Claim or submit a running race
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto" data-testid="text-organizers-hero-sub">
-              Find and verify your race to update registration links, entry fees and course details. Your organizer dashboard shows views, saves and registration clicks.
+              Search by race name or city to claim an existing listing for free. If your event is missing, <a className="text-primary underline" href="#submit-race">submit the official race page</a> for review.
             </p>
           </div>
 
@@ -59,7 +59,7 @@ export default function ForOrganizersPage() {
                   value={q}
                   onChange={(e) => setQ(e.target.value)}
                   placeholder="Search by race name or city…"
-                  className="pl-9"
+                  className="scroll-mt-32 pl-9"
                   data-testid="input-claim-search"
                 />
               </div>
@@ -99,8 +99,8 @@ export default function ForOrganizersPage() {
           <div className="grid md:grid-cols-3 gap-4">
             {[
               { icon: <Pencil className="h-5 w-5" />, title: "Edit your race details", body: "Registration URL, pricing, deadlines, refund policy, packet pickup, parking notes, and course info — fix anything that's stale." },
-              { icon: <BarChart3 className="h-5 w-5" />, title: "See real demand", body: "30-day timeline of page views, saves, and outbound clicks to your registration link. Know what runners actually do." },
-              { icon: <ShieldCheck className="h-5 w-5" />, title: "A verified badge", body: "Claimed races get a verification badge runners can trust. No more wrong dates or dead links." },
+              { icon: <BarChart3 className="h-5 w-5" />, title: "Read your 30-day report", body: "Review page views, saves and outbound clicks by destination. Automated requests can inflate click counts. Confirm completed entries with your registration provider." },
+              { icon: <ShieldCheck className="h-5 w-5" />, title: "Check the next edition", body: "After you update the listing, open the public race page and follow the registration link. Check that the year and distances match your event." },
             ].map((it) => (
               <Card key={it.title}>
                 <CardContent className="p-6">
@@ -152,15 +152,15 @@ export default function ForOrganizersPage() {
 
       <section className="py-16 bg-background">
         <div className="container mx-auto px-4 max-w-3xl text-center">
-          <h2 className="text-2xl md:text-3xl font-heading font-bold mb-4">Three steps to get started</h2>
+          <h2 className="text-2xl md:text-3xl font-heading font-bold mb-4">How to claim your race listing</h2>
           <ol className="space-y-3 text-left max-w-md mx-auto mb-8">
-            <li className="flex gap-3"><span className="font-bold text-primary">1.</span> Find your race in the search above and tap "Claim this race."</li>
-            <li className="flex gap-3"><span className="font-bold text-primary">2.</span> We email you a verification link. Click it.</li>
-            <li className="flex gap-3"><span className="font-bold text-primary">3.</span> You land on the dashboard. Edit, update, and watch your stats.</li>
+            <li className="flex gap-3"><span className="font-bold text-primary">1.</span> <span>Search for your race and choose the matching city and edition. Select a result marked “Open claim form.”</span></li>
+            <li className="flex gap-3"><span className="font-bold text-primary">2.</span> <span>Enter your organizer email and select “Submit claim.” If you receive a verification link, open it to finish your claim.</span></li>
+            <li className="flex gap-3"><span className="font-bold text-primary">3.</span> <span>Open your dashboard to check the registration link, entry fees and race details. If the listing is already claimed, sign in or contact us for help.</span></li>
           </ol>
           <div className="flex flex-wrap gap-3 justify-center">
             <Button asChild data-testid="button-browse-to-claim">
-              <Link href="/races"><Building2 className="mr-2 h-4 w-4" /> Browse races to claim</Link>
+              <a href="#claim-search-input"><Building2 className="mr-2 h-4 w-4" /> Find your race to claim</a>
             </Button>
             <Button asChild variant="outline" data-testid="button-organizer-contact">
               <Link href="/contact"><Mail className="mr-2 h-4 w-4" /> Talk to a human</Link>

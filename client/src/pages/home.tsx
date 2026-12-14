@@ -237,23 +237,24 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto bg-background border rounded-2xl p-8 md:p-12 grid md:grid-cols-2 gap-8 items-center">
             <div>
-              <h2 className="text-3xl font-heading font-bold mb-3" data-testid="text-organizers-callout-heading">Run a race?</h2>
+              <h2 className="text-3xl font-heading font-bold mb-3" data-testid="text-organizers-callout-heading">Organizing a race?</h2>
               <p className="text-muted-foreground mb-4">
-                Claim your race listing, keep details accurate, and reach runners who are searching by distance, vibe, and goal — not just date.
+                Claim your listing for free so runners can find the right distance, entry fee and registration link.
               </p>
               <ul className="text-sm text-muted-foreground space-y-1 mb-6">
-                <li>· Free claim — verify and you own the listing</li>
-                <li>· Update pricing, dates, and registration links anytime</li>
-                <li>· See real interest data on your race page</li>
+                <li>· Search for your event by name or city</li>
+                <li>· Verify your claim to manage the listing</li>
+                <li>· Review page views, saves and outbound clicks</li>
               </ul>
               <Button asChild data-testid="button-organizer-cta">
-                <Link href="/organizers"><Building2 className="mr-2 h-4 w-4" /> Claim your race</Link>
+                <Link href="/for-organizers"><Building2 className="mr-2 h-4 w-4" /> Claim your race</Link>
               </Button>
+              <p className="mt-3 text-sm">Missing from the calendar? <a className="text-primary underline" href="/for-organizers#submit-race">Submit a race for review</a>.</p>
             </div>
             <div className="hidden md:block bg-primary/5 border border-primary/10 rounded-xl p-6 text-sm text-muted-foreground">
-              <p className="font-medium text-foreground mb-2">Why claim?</p>
-              <p className="mb-2">Runners decide based on data. If your race page is missing prices, deadlines, terrain, and stroller policy, you're losing registrations.</p>
-              <p>Claiming takes about 60 seconds and your listing is live the same day.</p>
+              <p className="font-medium text-foreground mb-2">What should I check first?</p>
+              <p className="mb-2">Open the registration link and confirm it leads to the current edition. Check the date and entry fee for each distance.</p>
+              <p>For a multi-day race, make sure runners can tell which day to arrive and where to pick up their bibs.</p>
             </div>
           </div>
         </div>
