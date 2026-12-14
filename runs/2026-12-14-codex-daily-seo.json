@@ -1,0 +1,640 @@
+{
+  "date": "2026-12-14",
+  "triggered_at": "2026-12-14T12:13:40.597Z",
+  "recorded_at": "2026-12-14T07:42:30.573889-05:00",
+  "runner": "Codex scheduled daily and Monday run",
+  "skills": [
+    "seo-autopilot",
+    "blog-refresher",
+    "seo-title-optimization"
+  ],
+  "skill_commit": "11c4f9407d1142301ae1dee2a5370e506c80745a",
+  "previous_main": "366ca30038a82e85937bfae79aca857fbb7e5739",
+  "checked_main": "87f2359c0d4a8d150accef402d4382856ecd674a",
+  "commit_url": "https://github.com/biserd/Running-Directory/commit/87f2359c0d4a8d150accef402d4382856ecd674a",
+  "active_worker_version": "096d7962-4f95-4395-89b6-3978ad08c5af",
+  "active_worker_traffic_percent": 100,
+  "previous_worker_version": "fdfcc51e-f079-4fa5-8de3-3acc318e09ca",
+  "deployment_status": "Published via fast-forward push to main and explicit Wrangler promotion of the tested preview. 100 percent active on running-directory. 13 binding names and types unchanged. Previous homepage appeared briefly during rollout. Fresh canonical checks passed, no rollback.",
+  "stages": {
+    "seo-autopilot": "Correct the homepage organizer redirect, unsupported same-day timing, inaccurate claim instructions and unqualified traffic claims. Separate submission for review from claims, keep the existing forms and send directors directly to the claim search. No comparison met the distinct intent test.",
+    "blog-refresher": "Search Console Web Nov 15 to Dec 12. The leading page had 14 impressions and the leading shown queries had two. No page and query reached 25 impressions at positions 8–20. No post due.",
+    "seo-title-optimization": "52 impressions across the site, below 100 per page and device. No pending measurements. No change to titles or H1s."
+  },
+  "changed_urls": [
+    "https://running.services/",
+    "https://running.services/for-organizers"
+  ],
+  "before": [
+    {
+      "path": "/",
+      "title": "U.S. Running Race Calendar | Compare Dates & Entry Fees",
+      "h1": "Find and compare U.S. running races",
+      "canonical": "https://running.services/",
+      "claimTarget": "/organizers",
+      "copy": "Run a race?",
+      "submitLink": false,
+      "promise": true
+    },
+    {
+      "path": "/for-organizers",
+      "title": "Claim or Submit a Running Race | running.services",
+      "h1": "Claim or submit a running race",
+      "canonical": "https://running.services/for-organizers",
+      "claim": true,
+      "submit": true,
+      "hasDemand": true,
+      "cta": null,
+      "qualifies": false,
+      "explains": false
+    }
+  ],
+  "after": [
+    {
+      "path": "/",
+      "title": "U.S. Running Race Calendar | Compare Dates & Entry Fees",
+      "h1": "Find and compare U.S. running races",
+      "canonical": "https://running.services/",
+      "claimTarget": "/for-organizers",
+      "copy": "Organizing a race?",
+      "submitLink": true,
+      "promise": false
+    },
+    {
+      "path": "/for-organizers",
+      "title": "Claim or Submit a Running Race | running.services",
+      "h1": "Claim or submit a running race",
+      "canonical": "https://running.services/for-organizers",
+      "claim": true,
+      "submit": true,
+      "hasDemand": false,
+      "cta": "your race listing",
+      "qualifies": true,
+      "explains": true
+    }
+  ],
+  "audit_before": {
+    "sitemaps": 8,
+    "sitemap_urls": 12152,
+    "pages_checked": 166,
+    "internal_targets_checked": 90,
+    "issues": [
+      {
+        "url": "https://running.services/races/hose-sole-5k-and-fun-walk-allentown-pa",
+        "kind": "Broken internal link or redirect chain",
+        "status": 0,
+        "chain": [],
+        "linked_from": [
+          "https://running.services/races/west-end-st-patrick-s-5k-2026-allentown-pa"
+        ]
+      },
+      {
+        "url": "https://running.services/races/hospice-of-west-alabama-5k-run-walk-tuscaloosa-al",
+        "kind": "Broken internal link or redirect chain",
+        "status": 0,
+        "chain": [],
+        "linked_from": [
+          "https://running.services/races/visit-tuscaloosa-half-marathon-5k-tuscaloosa-al"
+        ]
+      },
+      {
+        "url": "https://running.services/races/hot-august-night-trail-race-inverness-fl",
+        "kind": "Broken internal link or redirect chain",
+        "status": 0,
+        "chain": [],
+        "linked_from": [
+          "https://running.services/race-guides/2027/florida"
+        ]
+      },
+      {
+        "url": "https://running.services/races/houston-turkey-dash-houston-tx",
+        "kind": "Broken internal link or redirect chain",
+        "status": 0,
+        "chain": [],
+        "linked_from": [
+          "https://running.services/races/whatarun-5k-10k-houston-tx"
+        ]
+      }
+    ]
+  },
+  "initial_link_retest": {
+    "/races/hose-sole-5k-and-fun-walk-allentown-pa": 200,
+    "/races/hospice-of-west-alabama-5k-run-walk-tuscaloosa-al": 200,
+    "/races/hot-august-night-trail-race-inverness-fl": 200,
+    "/races/houston-turkey-dash-houston-tx": 200
+  },
+  "audit": {
+    "sitemaps": 8,
+    "sitemap_urls": 12152,
+    "pages_checked": 166,
+    "internal_targets_checked": 90,
+    "issues": []
+  },
+  "collector": "Eight sitemap documents including root. Corrected local read truncation with a 12 MB in-memory limit. Standard rotating sample. Four initial connection errors returned direct canonical 200 on distinct retests. Browser and connected provider evidence replace unchecked legacy collector fields.",
+  "sitemaps": {
+    "/sitemap-pages.xml": 13,
+    "/sitemap-races.xml": 10542,
+    "/sitemap-states.xml": 102,
+    "/sitemap-cities.xml": 406,
+    "/sitemap-decision.xml": 3,
+    "/sitemap-seo.xml": 1034,
+    "/sitemap-race-guides.xml": 52
+  },
+  "inventory": {
+    "previous_release_race_sitemap": 10623,
+    "current_race_sitemap": 10542,
+    "previous_daily_sitemap_urls": 9460,
+    "latest_sitemap_urls": 12152,
+    "previous_daily_guide_links": {
+      "new-york": 47,
+      "florida": 48
+    },
+    "previous_calendar_links": {
+      "philadelphia": 6,
+      "boston": 13,
+      "nyc_5k": 60,
+      "new_york_half": 60,
+      "los_angeles": 60
+    },
+    "current_calendar_links": {
+      "/this-weekend": 49,
+      "/los-angeles-ca/half-marathons": 60,
+      "/state/new-york/half-marathons": 60,
+      "/philadelphia-pa/half-marathons": 7,
+      "/boston-ma/half-marathons": 13,
+      "/new-york-ny/5k-races": 60,
+      "/": 12,
+      "/races": 25,
+      "/race-guides/2027/new-york": 326,
+      "/race-guides/2027/florida": 1073,
+      "/race-guides/2027/north-dakota": 11,
+      "/race-guides/2027/district-of-columbia": 7,
+      "/new-york-ny/half-marathons": 3,
+      "/dallas-tx/half-marathons": 60,
+      "/orlando-fl/half-marathons": 12,
+      "/state/florida/half-marathons": 60,
+      "/state/new-york/5k-races": 60,
+      "/state/california/half-marathons": 60,
+      "/state/texas/half-marathons": 60
+    },
+    "note": "Dec 13 evening release supersedes the morning snapshot. Rolling inventory ages out. No direct cause for every change inferred."
+  },
+  "guides": {
+    "guide_check": "node script/verify-race-guides.mjs https://running.services",
+    "indexable_states": 50,
+    "district_of_columbia": true,
+    "excluded": [],
+    "inline_maps": 50,
+    "filtered_map_links": 51,
+    "sitemap_robots_match": true,
+    "all_ssr_verified": true,
+    "guide_entries_including_hub": 52,
+    "smallest_by_link_count": {
+      "wyoming": 6,
+      "district-of-columbia": 7,
+      "north-dakota": 11,
+      "south-dakota": 15,
+      "hawaii": 25,
+      "rhode-island": 25
+    },
+    "sparse_context": "No state below the repository indexability rule. Six links in Wyoming. Seven in D.C. Thin-market monitoring only.",
+    "featured": {
+      "new-york": 326,
+      "florida": 1073
+    },
+    "source_checks": [
+      {
+        "slug": "pensacola-beach-run-half-marathon-gulf-breeze-fl",
+        "date": "2027-01-09",
+        "source": "https://runsignup.com/Race/FL/GulfBreeze/PENSACOLABEACHHALF",
+        "guide_match": true,
+        "status": 200,
+        "date_on_page": true,
+        "signup": true
+      },
+      {
+        "slug": "town-of-celebration-marathon-half-marathon-celebration-fl",
+        "date": "2027-01-31",
+        "source": "https://runsignup.com/Race/FL/Celebration/TownofCelebrationMarathonHalfMarathon",
+        "guide_match": true,
+        "status": 200,
+        "date_on_page": true,
+        "signup": true
+      },
+      {
+        "slug": "marco-island-half-marathon-and-5k-marco-island-fl",
+        "date": "2027-03-07",
+        "source": "https://runsignup.com/Race/FL/MarcoIsland/MarcoHalfMarathon",
+        "guide_match": true,
+        "status": 200,
+        "date_on_page": true,
+        "signup": true
+      },
+      {
+        "slug": "country-music-half-marathon-5k-10k-clewiston-fl",
+        "date": "2027-03-13",
+        "source": "https://runsignup.com/Race/FL/Clewiston/ClewistonSugarFestival5K",
+        "guide_match": true,
+        "status": 200,
+        "date_on_page": true,
+        "signup": true
+      },
+      {
+        "slug": "the-ted-corbitt-50k-brooklyn-ny",
+        "date": "2027-01-31",
+        "source": "https://runsignup.com/Race/NY/Brooklyn/TheTedCorbitt50K",
+        "guide_match": true,
+        "status": 200,
+        "date_on_page": true,
+        "signup": true
+      },
+      {
+        "slug": "rochester-regional-health-flower-city-challenge-rochester-ny",
+        "date": "2027-04-25",
+        "source": "https://runsignup.com/Race/NY/Rochester/FlowerCityChallenge",
+        "guide_match": true,
+        "status": 200,
+        "date_on_page": true,
+        "signup": true
+      },
+      {
+        "slug": "lake-placid-marathon-and-half-and-10k-lake-placid-ny",
+        "date": "2027-06-13",
+        "source": "https://runsignup.com/Race/NY/LakePlacid/LakePlacidMarathonandHalf",
+        "guide_match": true,
+        "status": 200,
+        "date_on_page": true,
+        "signup": true
+      },
+      {
+        "slug": "loop-the-lake-the-great-new-york-state-marathon-weekend-syracuse-ny",
+        "date": "2027-10-16",
+        "source": "https://runsignup.com/Race/NY/Syracuse/TheGreatNewYorkStateMarathon",
+        "guide_match": true,
+        "status": 200,
+        "date_on_page": true,
+        "signup": true
+      }
+    ],
+    "notes": "All eight featured organizer links returned 200 and matched the live dates. Pensacola no late registration, Marco Island permit still pending, Syracuse split Oct 16/17 and Clewiston festival and $25/$27.50/$60 base entries confirmed. Ted Corbitt basic $13.72 including $1.72 fee matches the $12 base. No new public-source correction supported. No import or DB write from SEO.",
+    "clewiston_info": "https://runsignup.com/Race/Info/FL/Clewiston/ClewistonSugarFestival5K"
+  },
+  "scheduled_import": {
+    "checked_read_only": true,
+    "source": "running-directory-db runsignup_sync aggregate cursor",
+    "last_utc": "2026-12-14T11:37:03Z",
+    "modified": "2026-12-14",
+    "page": 1,
+    "fetched": 691,
+    "created": 38,
+    "updated": 429,
+    "skipped": 224,
+    "notes": "Recorded counters from existing production schedule only. No additional import, credentials, paid workflow or distribution change."
+  },
+  "search_console": {
+    "source": "Signed-in Chrome, sc-domain:running.services, Web search",
+    "period": {
+      "start": "2026-11-15",
+      "end": "2026-12-12"
+    },
+    "clicks": 0,
+    "impressions": 52,
+    "ctr": 0,
+    "average_position": 78.5,
+    "highest_page_impressions": 14,
+    "highest_reported_query_impressions": 2,
+    "page_impressions": {
+      "/los-angeles-ca/half-marathons": 14,
+      "/dallas-tx/half-marathons": 6,
+      "/": 5,
+      "/state/florida/half-marathons": 5,
+      "/developers": 4,
+      "/races": 4,
+      "/state/texas/city/austin": 4,
+      "/state/colorado/half-marathons": 3,
+      "/new-york-ny/5k-races": 3,
+      "/state/new-york/half-marathons": 3
+    },
+    "seven_days": {
+      "start": "2026-12-06",
+      "end": "2026-12-12",
+      "clicks": 0,
+      "impressions": 46,
+      "ctr": 0,
+      "average_position": 83.8
+    },
+    "prior_rolling_28": {
+      "through": "2026-12-11",
+      "impressions": 43,
+      "clicks": 0
+    },
+    "eligibility": "Largest page across devices is below both the 25-impression page and query threshold and 100-impression page and device threshold. No edit-dependent SERP call."
+  },
+  "ga4": {
+    "property": "523756658",
+    "source": "Signed-in Chrome, Running.Services, Traffic acquisition and Events. All channels for event counts.",
+    "period": {
+      "start": "2026-11-16",
+      "end": "2026-12-13"
+    },
+    "sessions": 11527,
+    "organic_search_sessions": 29,
+    "organic_search_engaged_sessions": 21,
+    "organic_search_engagement_rate": 0.7241,
+    "direct_sessions": 11479,
+    "direct_engaged": 21,
+    "key_events": 0,
+    "ga4_revenue_usd": 0,
+    "observed_downstream_sales": null,
+    "events": {
+      "generate_lead": null,
+      "race_claim_verified": null,
+      "directory_plan": null,
+      "directory_prediction": null,
+      "directory_form": null,
+      "race_registration_click": 2
+    },
+    "notes": "All nine rows reviewed. Exact-name lead and claim searches matched only one QA event each. Excluded both. Null means no exact event row. No completion or sale inferred. Registration clicks are events, not orders. Latest GA4 dates may still be processed.",
+    "prior_rolling_28": {
+      "through": "2026-12-12",
+      "organic_sessions": 30,
+      "registration_events": 2
+    },
+    "seven_days": {
+      "start": "2026-12-07",
+      "end": "2026-12-13",
+      "sessions": 199,
+      "organic_search_sessions": 9,
+      "organic_search_engaged_sessions": 7,
+      "events": {
+        "generate_lead": null,
+        "race_claim_verified": null,
+        "directory_plan": null,
+        "directory_prediction": null,
+        "directory_form": null,
+        "race_registration_click": null
+      },
+      "event_rows": 5,
+      "ga4_revenue_usd": 0
+    }
+  },
+  "indexing": {
+    "source": "Search Console Page indexing, Sitemaps and URL Inspection, Dec 14",
+    "latest_report_date": "2026-12-10",
+    "indexed": 24,
+    "previous_report": {
+      "date": "2026-12-06",
+      "indexed": 21
+    },
+    "not_indexed_approx": 11500,
+    "reasons": {
+      "404": 1454,
+      "5xx": 137,
+      "soft_404": 21,
+      "noindex": 3,
+      "redirect": 1,
+      "discovered_not_indexed": 9732,
+      "crawled_not_indexed": 143,
+      "blocked_robots": 0
+    },
+    "old_errors_recheck": [
+      {
+        "path": "/state/wisconsin/city/markesan",
+        "status": 200,
+        "final": "https://running.services/state/wisconsin/city/markesan",
+        "noindex": true
+      },
+      {
+        "path": "/state/north-carolina/city/coats",
+        "status": 200,
+        "final": "https://running.services/state/north-carolina/city/coats",
+        "noindex": true
+      },
+      {
+        "path": "/races/state/california/city/riverside",
+        "status": 200,
+        "final": "https://running.services/state/california/city/riverside",
+        "noindex": true
+      },
+      {
+        "path": "/races/conquer-the-trail-race-dobbs-ferry-ny",
+        "status": 200,
+        "final": "https://running.services/races/conquer-the-trail-race-dobbs-ferry-ny",
+        "noindex": true
+      },
+      {
+        "path": "/races/freedom-5k-greensburg-pa",
+        "status": 200,
+        "final": "https://running.services/races/freedom-5k-greensburg-pa",
+        "noindex": false
+      },
+      {
+        "path": "/state/florida/city/orange-city",
+        "status": 200,
+        "final": "https://running.services/state/florida/city/orange-city",
+        "noindex": true
+      },
+      {
+        "path": "/races/state/pennsylvania/city/warrington",
+        "status": 200,
+        "final": "https://running.services/state/pennsylvania/city/warrington",
+        "noindex": true
+      },
+      {
+        "path": "/state/california/city/arcata",
+        "status": 200,
+        "final": "https://running.services/state/california/city/arcata",
+        "noindex": true
+      }
+    ],
+    "old_errors_context": "First examples dated July (404) and August (5xx). Eight representative final URLs now resolve to HTTP 200. No blanket redirect or validation request.",
+    "all_submitted_sitemaps": "All five show Success. Guides 52 entries read Dec 14, SEO 1,033 Dec 13, index 10,041 Dec 12, races 8,566 Dec 7, pages 13 Dec 5. Google snapshot predates much of the new inventory.",
+    "inspected_on_google": [
+      "/this-weekend",
+      "/state/new-york/5k-races",
+      "/state/california/half-marathons",
+      "/state/texas/half-marathons",
+      "/race-guides/2027/new-york",
+      "/race-guides/2027/florida",
+      "/new-york-ny/5k-races",
+      "/boston-ma/half-marathons",
+      "/philadelphia-pa/half-marathons",
+      "/",
+      "/for-organizers"
+    ],
+    "selected_canonical_matches": [
+      "/this-weekend",
+      "/state/new-york/5k-races",
+      "/state/california/half-marathons",
+      "/state/texas/half-marathons",
+      "/race-guides/2027/new-york",
+      "/race-guides/2027/florida",
+      "/new-york-ny/5k-races",
+      "/",
+      "/for-organizers"
+    ],
+    "queue_from_dec12": "All three indexed with Google selecting the submitted canonical. No repeat requests.",
+    "priority_queue_confirmed": [
+      "/race-guides/2027/district-of-columbia"
+    ],
+    "status": "D.C. was unknown to Google. Live request accepted into priority crawl queue Dec 14. Indexing not confirmed. Coverage snapshot and individual inspections are separate.",
+    "post_release_inspection": "Homepage and organizer page on Google with matching canonicals, last crawled Nov 30 and Dec 2 respectively. Does not establish Google has refreshed the text. No duplicate indexing request for indexed pages.",
+    "guide_confirmation": "New York and Florida indexed, matching canonical. Florida last crawled Dec 13, New York Dec 2."
+  },
+  "checks": {
+    "build": "Node 24.24.0. Proposal validator, git diff --check, npm run check, 22 tests, npm run build (client bundle size warning), preview and live SSR, and script/seo_release.py verify passed.",
+    "core": "16 canonical pages checked before, preview and live, preserving titles and H1. Additional 15 representative detail pages returned canonical 200. Public registration links checked directly without generating intentional outbound redirects.",
+    "browser": "Desktop Chrome verified submission anchor, claim anchor and lookup for Flower City Challenge, opening the correct claim form. No submission, login or diagnostic event performed. Phone viewport override did not take effect. No mobile interaction result claimed.",
+    "journey": "One homepage action for the submission form instead of a claim detour. One claim action and one search result selection after typing a race name. First-time organizers still verify ownership. Submission has four required fields. Timing and completed conversion unmeasured."
+  },
+  "dataforseo": {
+    "weekly_batch_id": "2026-12-14",
+    "record": "runs/2026-12-14-dataforseo-weekly.json",
+    "spend": {
+      "confirmed_usd": 0.27875,
+      "reserved_for_unconfirmed_usd": 0.006,
+      "project_committed_usd": 0.571358,
+      "project_remaining_usd": 4.178642,
+      "rolling_30_day_cap_usd": 4.75,
+      "pending_including_prior_batch": 2
+    },
+    "mobile_checked": 13,
+    "ai_checked": 7,
+    "labs_checked": 5
+  },
+  "keyword_map": "23 unique queries. 20 destinations. Weekend and organizer clusters deliberately share targets. No competing URL observed in complete mobile samples. Monthly review Dec 30.",
+  "measurements": "No changes to pending_title or blog. Prior releases do not yet have complete seven or 28 day windows. GA4 and Search Console have different end dates.",
+  "prioritization": {
+    "scale": "Demand, utility, evidence and ease from one to three",
+    "organizer_path_and_accuracy": [
+      2,
+      3,
+      3,
+      3
+    ],
+    "la_title": [
+      3,
+      2,
+      1,
+      3
+    ],
+    "expired_multiday_detail_rules": [
+      1,
+      2,
+      1,
+      1
+    ],
+    "new_comparison": [
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "blockers": [
+    "Partial mobile and Google overview coverage. Reservations retained on unknown charges.",
+    "Incomplete competitor sitemap comparison.",
+    "No qualifying article or title. No exact GA4 lead or claim events.",
+    "Default collector truncates large XML. Full reread passed."
+  ],
+  "next_actions": [
+    {
+      "check": "2026-12-15",
+      "status": "check full XML",
+      "urls": [
+        "/sitemap-races.xml",
+        "/sitemap.xml"
+      ],
+      "baseline": "The 2,172,094-byte race XML exceeded the built-in 2,000,000-byte read. Full parse and independent counts passed.",
+      "work": "When using script/seo_evidence.py set seo_audit.MAX_BODY to 12,000,000 in memory before calling seo_evidence.collect(). Do not infer a live defect from a truncated local response. Operational code unchanged. Compare live counts with most recent Google reads."
+    },
+    {
+      "check": "2026-12-15",
+      "status": "watch",
+      "urls": [
+        "/for-organizers",
+        "/",
+        "/developers"
+      ],
+      "baseline": "Five homepage and four API Web impressions. No measured leads. Two registration events. Both changed URLs already indexed.",
+      "work": "Monitor claim versus missing listing paths and verified claims. Keep raw outbound requests separate from signs of human intent. No bot filtering change shipped. Review the remaining legacy hero List your race link in the shared component outside this page-only patch."
+    },
+    {
+      "check": "2026-12-20",
+      "status": "waiting for complete windows",
+      "urls": [
+        "/",
+        "/for-organizers",
+        "/developers",
+        "/races",
+        "/this-weekend"
+      ],
+      "baseline": "Use Dec 12 and Dec 13 release records plus today’s dated snapshots.",
+      "work": "Compare acquisition, search clicks and all six tracked events after complete seven-day windows for each release. Recheck the weekend on Sunday for same-day multi-distance events and annual rollover. Expired Rocket City and Palm Beaches now correctly excluded, so no retrospective indexability change."
+    },
+    {
+      "check": "2026-12-21",
+      "status": "priority crawl requested",
+      "urls": [
+        "/race-guides/2027/district-of-columbia",
+        "/race-guides/2027/wyoming",
+        "/race-guides/2027/north-dakota"
+      ],
+      "baseline": "Unknown D.C. URL accepted Dec 14. 7, 6 and 11 links respectively.",
+      "work": "Check Google-selected canonical and index status without duplicating priority requests. Verify genuine additions before catalog changes."
+    },
+    {
+      "check": "2026-12-21",
+      "status": "next weekly batch",
+      "urls": [
+        "/los-angeles-ca/half-marathons",
+        "/dallas-tx/half-marathons",
+        "/orlando-fl/half-marathons",
+        "/state/new-york/half-marathons",
+        "/new-york-ny/half-marathons",
+        "/best/flat-fast-marathons"
+      ],
+      "baseline": "LA 14 impressions, Dallas six. Orlando 12 links. NYC half three listings and flat-fast zero, both noindex. The rolling ledger includes two unconfirmed requests across two weeks.",
+      "work": "Recheck mobile, competitor and AI evidence. Prioritize existing pages. Do not broaden geography solely to meet thresholds or reissue failed paid tasks."
+    },
+    {
+      "check": "2026-12-23",
+      "status": "waiting for finalized data",
+      "urls": [
+        "/",
+        "/for-organizers",
+        "/developers",
+        "/races",
+        "/this-weekend"
+      ],
+      "baseline": "Dec 14 release. 29 organic sessions, 2 all-channel registration clicks. No exact lead, claim or directory event rows.",
+      "work": "Compare Dec 15–21 with Dec 8–14 once complete. Revisit if processing lags. No sales inference from link visits."
+    },
+    {
+      "check": "2026-12-30",
+      "status": "scheduled",
+      "urls": [
+        "/",
+        "/for-organizers",
+        "/developers",
+        "/races",
+        "/this-weekend"
+      ],
+      "baseline": "Nov 30 keyword volume review, 23 queries and 20 targets.",
+      "work": "Review the map with one budgeted US Ads batch if available. Distinguish a date filter from evergreen distance queries."
+    },
+    {
+      "check": "2027-01-13",
+      "status": "not due",
+      "urls": [
+        "/",
+        "/for-organizers",
+        "/developers",
+        "/races",
+        "/this-weekend"
+      ],
+      "baseline": "No pending title or blog changes. Reference Dec 12, 13 and 14 logs.",
+      "work": "Check first 28 complete days separately after each release when data finalizes, including Dec 15–Jan 11 for this change."
+    }
+  ]
+}
