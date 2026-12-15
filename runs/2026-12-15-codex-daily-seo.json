@@ -1,0 +1,813 @@
+{
+  "date": "2026-12-15",
+  "triggered_at": "2026-12-15T12:19:34.856Z",
+  "recorded_at": "2026-12-15T07:38:26.168035-05:00",
+  "runner": "Codex scheduled daily SEO",
+  "skills": [
+    "seo-autopilot",
+    "blog-refresher",
+    "seo-title-optimization"
+  ],
+  "skill_commit": "11c4f9407d1142301ae1dee2a5370e506c80745a",
+  "previous_main": "87f2359c0d4a8d150accef402d4382856ecd674a",
+  "checked_main": "87f2359c0d4a8d150accef402d4382856ecd674a",
+  "commit_url": "https://github.com/biserd/Running-Directory/commit/87f2359c0d4a8d150accef402d4382856ecd674a",
+  "active_worker_version": "096d7962-4f95-4395-89b6-3978ad08c5af",
+  "active_worker_traffic_percent": 100,
+  "deployment_status": "Published catalog data via the existing guarded Cloudflare D1 correction path. No source patch or Worker deployment required. running-directory continued on the tested main version. Initial stale responses resolved after cache expiry. No rollback needed.",
+  "stages": {
+    "seo-autopilot": "Corrected 12 organizer-confirmed 2027 half marathon options previously labeled as full marathons in the production catalog. Retained three genuine full events. Removed the sold-out Celebration full from available offers. Calendar and guide links rechecked. No distinct comparison opportunity substantiated. Monday mobile and AI research retained.",
+    "blog-refresher": "Google Web, Nov 16 through Dec 13. Leading page 14 impressions and largest visible query 2. No page/query pair can meet the 25-impression minimum at positions 8–20. No top-three lookup, post edit or open blog measurement.",
+    "seo-title-optimization": "Only 55 Web impressions sitewide over 28 days, below 100 for any page/device. No device cohort can qualify. No pending titles, SERP purchase, title or H1 change."
+  },
+  "changed_urls": [
+    "https://running.services/races/palm-desert-1-2-marathon-5k-palm-desert-ca",
+    "https://running.services/races/46th-annual-doc-lopez-run-for-health-elizabethtown-ny",
+    "https://running.services/races/happy-half-ellicottville-ny",
+    "https://running.services/races/lake-city-running-festival-plattsburgh-ny",
+    "https://running.services/races/lake-placid-marathon-and-half-and-10k-lake-placid-ny",
+    "https://running.services/races/chesco-race-fest-3-13-1m-26-2m-50k-wayne-pa",
+    "https://running.services/races/clark-gardens-bloom-and-zoom-weatherford-tx",
+    "https://running.services/races/griffith-park-run-los-angeles-ca",
+    "https://running.services/races/cannon-ball-run-fernandina-beach-fl",
+    "https://running.services/races/pensacola-beach-run-half-marathon-gulf-breeze-fl",
+    "https://running.services/races/running-for-childrens-rights-to-both-parents-13-of-50--key-west-fl",
+    "https://running.services/races/town-of-celebration-marathon-half-marathon-celebration-fl",
+    "https://running.services/race-guides/2027/florida",
+    "https://running.services/race-guides/2027/new-york",
+    "https://running.services/race-guides/2027/california",
+    "https://running.services/race-guides/2027/pennsylvania",
+    "https://running.services/race-guides/2027/texas",
+    "https://running.services/state/new-york/half-marathons",
+    "https://running.services/state/florida/half-marathons",
+    "https://running.services/state/california/half-marathons",
+    "https://running.services/los-angeles-ca/half-marathons",
+    "https://running.services/state/pennsylvania/half-marathons",
+    "https://running.services/philadelphia-pa/half-marathons",
+    "https://running.services/los-angeles-ca/half-marathons/february"
+  ],
+  "before": [
+    {
+      "path": "/races/palm-desert-1-2-marathon-5k-palm-desert-ca",
+      "table": "1/2 Marathon Marathon 7:00 AM $90 Feb 14, 2027",
+      "distance_label": "Marathon, 10K, 5K, 1K"
+    },
+    {
+      "path": "/races/46th-annual-doc-lopez-run-for-health-elizabethtown-ny",
+      "table": "1/2 Marathon Marathon 9:00 AM $40 Apr 25, 2027",
+      "distance_label": "Marathon, 5K"
+    },
+    {
+      "path": "/races/happy-half-ellicottville-ny",
+      "table": "1/2 Marathon Marathon 9:00 AM $70 May 15, 2027",
+      "distance_label": "Marathon, 5K, 1 Mile"
+    },
+    {
+      "path": "/races/lake-city-running-festival-plattsburgh-ny",
+      "table": "1/2 Marathon Marathon 8:30 AM $65 May 1, 2027",
+      "distance_label": "Marathon, 10K, 5K"
+    },
+    {
+      "path": "/races/lake-placid-marathon-and-half-and-10k-lake-placid-ny",
+      "table": "1/2 Marathon: Sunday, June 13, 2027 Marathon 8:00 AM $92 Jun 13, 2027",
+      "distance_label": "Marathon, 10K"
+    },
+    {
+      "path": "/races/chesco-race-fest-3-13-1m-26-2m-50k-wayne-pa",
+      "table": "1/2 Marathon Marathon 9:00 AM $70 Mar 6, 2027",
+      "distance_label": "Marathon, 50K"
+    },
+    {
+      "path": "/races/clark-gardens-bloom-and-zoom-weatherford-tx",
+      "table": "1/2 Marathon Marathon 7:00 AM $65 Apr 10, 2027",
+      "distance_label": "Marathon, 5K, 1 Mile"
+    },
+    {
+      "path": "/races/griffith-park-run-los-angeles-ca",
+      "table": "1/2 Marathon Marathon 7:30 AM $95 Feb 7, 2027",
+      "distance_label": "Marathon, 5K"
+    },
+    {
+      "path": "/races/cannon-ball-run-fernandina-beach-fl",
+      "table": "\"1/2 Marathon\" Marathon 7:30 AM $110 Jan 15, 2027",
+      "distance_label": "Marathon, 5K"
+    },
+    {
+      "path": "/races/pensacola-beach-run-half-marathon-gulf-breeze-fl",
+      "table": "1/2 Marathon Marathon 7:30 AM $75 Jan 8, 2027",
+      "distance_label": "Marathon, 10K, 5K"
+    },
+    {
+      "path": "/races/running-for-childrens-rights-to-both-parents-13-of-50--key-west-fl",
+      "table": "1/2 Marathon (In-Person) Marathon 7:00 AM $500 Jan 14, 2027",
+      "distance_label": "Marathon"
+    },
+    {
+      "path": "/races/town-of-celebration-marathon-half-marathon-celebration-fl",
+      "table": "1/2 Marathon Marathon 7:00 AM $105 Jan 30, 2027",
+      "distance_label": "Marathon"
+    }
+  ],
+  "after": [
+    {
+      "path": "/races/palm-desert-1-2-marathon-5k-palm-desert-ca",
+      "table": "1/2 Marathon Half Marathon 7:00 AM $90 Feb 14, 2027",
+      "distance_label": "Half Marathon, 10K, 5K, 1K",
+      "source": "https://runsignup.com/Race/CA/PalmDesert/PalmDesertHalf",
+      "date": "2027-02-14",
+      "source_http": 200,
+      "canonical": "https://running.services/races/palm-desert-1-2-marathon-5k-palm-desert-ca"
+    },
+    {
+      "path": "/races/46th-annual-doc-lopez-run-for-health-elizabethtown-ny",
+      "table": "1/2 Marathon Half Marathon 9:00 AM $40 Apr 25, 2027",
+      "distance_label": "Half Marathon, 5K",
+      "source": "https://runsignup.com/Race/NY/Elizabethtown/DocLopezRun",
+      "date": "2027-04-25",
+      "source_http": 200,
+      "canonical": "https://running.services/races/46th-annual-doc-lopez-run-for-health-elizabethtown-ny"
+    },
+    {
+      "path": "/races/happy-half-ellicottville-ny",
+      "table": "1/2 Marathon Half Marathon 9:00 AM $70 May 15, 2027",
+      "distance_label": "Half Marathon, 5K, 1 Mile",
+      "source": "https://runsignup.com/Race/NY/Ellicottville/HappyHalf",
+      "date": "2027-05-15",
+      "source_http": 200,
+      "canonical": "https://running.services/races/happy-half-ellicottville-ny"
+    },
+    {
+      "path": "/races/lake-city-running-festival-plattsburgh-ny",
+      "table": "1/2 Marathon Half Marathon 8:30 AM $65 May 1, 2027",
+      "distance_label": "Half Marathon, 10K, 5K",
+      "source": "https://runsignup.com/Race/NY/Plattsburgh/LakeCityRunningFestival",
+      "date": "2027-05-01",
+      "source_http": 200,
+      "canonical": "https://running.services/races/lake-city-running-festival-plattsburgh-ny"
+    },
+    {
+      "path": "/races/lake-placid-marathon-and-half-and-10k-lake-placid-ny",
+      "table": "1/2 Marathon: Sunday, June 13, 2027 Half Marathon 8:00 AM $92 Jun 13, 2027",
+      "distance_label": "Marathon, Half Marathon, 10K",
+      "source": "https://runsignup.com/Race/NY/LakePlacid/LakePlacidMarathonandHalf",
+      "date": "2027-06-13",
+      "source_http": 200,
+      "canonical": "https://running.services/races/lake-placid-marathon-and-half-and-10k-lake-placid-ny"
+    },
+    {
+      "path": "/races/chesco-race-fest-3-13-1m-26-2m-50k-wayne-pa",
+      "table": "1/2 Marathon Half Marathon 9:00 AM $70 Mar 6, 2027",
+      "distance_label": "Half Marathon, Marathon, 50K",
+      "source": "https://runsignup.com/Race/PA/Wayne/ChesCoRaceFest",
+      "date": "2027-03-06",
+      "source_http": 200,
+      "canonical": "https://running.services/races/chesco-race-fest-3-13-1m-26-2m-50k-wayne-pa"
+    },
+    {
+      "path": "/races/clark-gardens-bloom-and-zoom-weatherford-tx",
+      "table": "1/2 Marathon Half Marathon 7:00 AM $65 Apr 10, 2027",
+      "distance_label": "Half Marathon, 5K, 1 Mile",
+      "source": "https://runsignup.com/Race/TX/Weatherford/ClarkGardensBloomAndZoom",
+      "date": "2027-04-10",
+      "source_http": 200,
+      "canonical": "https://running.services/races/clark-gardens-bloom-and-zoom-weatherford-tx"
+    },
+    {
+      "path": "/races/griffith-park-run-los-angeles-ca",
+      "table": "1/2 Marathon Half Marathon 7:30 AM $95 Feb 7, 2027",
+      "distance_label": "Half Marathon, 5K",
+      "source": "https://runsignup.com/Race/CA/LosAngeles/GriffithParkRun",
+      "date": "2027-02-07",
+      "source_http": 200,
+      "canonical": "https://running.services/races/griffith-park-run-los-angeles-ca"
+    },
+    {
+      "path": "/races/cannon-ball-run-fernandina-beach-fl",
+      "table": "\"1/2 Marathon\" Half Marathon 7:30 AM $110 Jan 15, 2027",
+      "distance_label": "Half Marathon, 5K",
+      "source": "https://runsignup.com/Race/FL/FernandinaBeach/AmeliaIslandCannonBallRun",
+      "date": "2027-01-16",
+      "source_http": 200,
+      "canonical": "https://running.services/races/cannon-ball-run-fernandina-beach-fl"
+    },
+    {
+      "path": "/races/pensacola-beach-run-half-marathon-gulf-breeze-fl",
+      "table": "1/2 Marathon Half Marathon 7:30 AM $75 Jan 8, 2027",
+      "distance_label": "Half Marathon, 10K, 5K",
+      "source": "https://runsignup.com/Race/FL/GulfBreeze/PENSACOLABEACHHALF",
+      "date": "2027-01-09",
+      "source_http": 200,
+      "canonical": "https://running.services/races/pensacola-beach-run-half-marathon-gulf-breeze-fl"
+    },
+    {
+      "path": "/races/running-for-childrens-rights-to-both-parents-13-of-50--key-west-fl",
+      "table": "1/2 Marathon (In-Person) Half Marathon 7:00 AM $500 Jan 14, 2027",
+      "distance_label": "Half Marathon",
+      "source": "https://runsignup.com/Race/FL/KeyWest/50state50halfmarathonsFlorida",
+      "date": "2027-01-17",
+      "source_http": 200,
+      "canonical": "https://running.services/races/running-for-childrens-rights-to-both-parents-13-of-50--key-west-fl"
+    },
+    {
+      "path": "/races/town-of-celebration-marathon-half-marathon-celebration-fl",
+      "table": "1/2 Marathon Half Marathon 7:00 AM $105 Jan 30, 2027",
+      "distance_label": "Marathon, Half Marathon",
+      "source": "https://runsignup.com/Race/FL/Celebration/TownofCelebrationMarathonHalfMarathon",
+      "date": "2027-01-31",
+      "source_http": 200,
+      "canonical": "https://running.services/races/town-of-celebration-marathon-half-marathon-celebration-fl"
+    }
+  ],
+  "catalog_correction": {
+    "scope": "12 active and unclaimed 2027 races. The public organizer date, start time and explicit half option were checked. Changed only the affected distance fields and Celebration full availability. No import, price, URL, owner, visibility policy, prior edition or last-verified timestamp change.",
+    "states": {
+      "CA": 2,
+      "NY": 4,
+      "PA": 1,
+      "TX": 1,
+      "FL": 4
+    },
+    "guard": "One all-or-none D1 statement, exact match on all previous distance fields, program, identity, URLs, edition and timestamps. No organizer, claims or additional source records. Tested 15 exclusion cases, idempotency and exact rollback on a local SQLite copy. 12 rows changed and all 14 read back exactly as expected.",
+    "full_distances_preserved": [
+      "Lake Placid",
+      "ChesCo Race Fest",
+      "Town of Celebration"
+    ],
+    "celebration": {
+      "before_offers": [
+        "Marathon",
+        "1/2 Marathon"
+      ],
+      "after_offers": [
+        "1/2 Marathon"
+      ],
+      "reason": "Organizer reports the full sold out. The half remains separately listed."
+    },
+    "review": {
+      "before": {
+        "listings": 105,
+        "options": 118
+      },
+      "after": {
+        "listings": 93,
+        "options": 106
+      },
+      "note": "Remaining rows are unverified candidates. Great South Bay and Fort Lauderdale were left unchanged because event date or option evidence did not pass the same checks."
+    }
+  },
+  "audit_before": {
+    "sitemaps": 8,
+    "sitemap_urls": 12289,
+    "pages_checked": 166,
+    "internal_targets_checked": 90,
+    "issues": []
+  },
+  "audit": {
+    "sitemaps": 8,
+    "sitemap_urls": 12290,
+    "pages_checked": 166,
+    "internal_targets_checked": 90,
+    "issues": []
+  },
+  "collector": "script/seo_evidence.py before and after. Full XML read with in-process audit body limit of 12000000 bytes. Chrome supplied Search Console and GA4 reports. No legacy SERP or AI keys used.",
+  "sitemaps": {
+    "robots_index": "https://running.services/sitemap.xml",
+    "before": {
+      "/sitemap-pages.xml": 13,
+      "/sitemap-races.xml": 10676,
+      "/sitemap-states.xml": 102,
+      "/sitemap-cities.xml": 408,
+      "/sitemap-decision.xml": 3,
+      "/sitemap-seo.xml": 1035,
+      "/sitemap-race-guides.xml": 52
+    },
+    "after": {
+      "/sitemap-pages.xml": 13,
+      "/sitemap-races.xml": 10676,
+      "/sitemap-states.xml": 102,
+      "/sitemap-cities.xml": 408,
+      "/sitemap-decision.xml": 3,
+      "/sitemap-seo.xml": 1036,
+      "/sitemap-race-guides.xml": 52
+    },
+    "all_corrected_details_listed": true
+  },
+  "inventory": {
+    "previous_release_race_sitemap": 10542,
+    "current_race_sitemap": 10676,
+    "previous_daily_sitemap_urls": 12152,
+    "latest_sitemap_urls": 12290,
+    "previous_calendar_links": {
+      "/this-weekend": 49,
+      "/los-angeles-ca/half-marathons": 60,
+      "/state/new-york/half-marathons": 60,
+      "/philadelphia-pa/half-marathons": 7,
+      "/boston-ma/half-marathons": 13,
+      "/new-york-ny/5k-races": 60,
+      "/": 12,
+      "/races": 25,
+      "/race-guides/2027/new-york": 326,
+      "/race-guides/2027/florida": 1073,
+      "/race-guides/2027/north-dakota": 11,
+      "/race-guides/2027/district-of-columbia": 7,
+      "/new-york-ny/half-marathons": 3,
+      "/dallas-tx/half-marathons": 60,
+      "/orlando-fl/half-marathons": 12,
+      "/state/florida/half-marathons": 60,
+      "/state/new-york/5k-races": 60,
+      "/state/california/half-marathons": 60,
+      "/state/texas/half-marathons": 60
+    },
+    "current_calendar_links": {
+      "/this-weekend": 49,
+      "/los-angeles-ca/half-marathons": 60,
+      "/state/new-york/half-marathons": 60,
+      "/philadelphia-pa/half-marathons": 8,
+      "/boston-ma/half-marathons": 13,
+      "/new-york-ny/5k-races": 60,
+      "/": 12,
+      "/race-guides/2027/new-york": 330,
+      "/race-guides/2027/florida": 1085,
+      "/state/florida/half-marathons": 60,
+      "/orlando-fl/half-marathons": 12,
+      "/state/colorado/half-marathons": 60,
+      "/best/beginner-half-marathons": 30,
+      "/dallas-tx/half-marathons": 60,
+      "/race-guides/2027/texas": 898,
+      "/race-guides/2027/mississippi": 39,
+      "/race-guides/2027/tennessee": 217,
+      "/race-guides/2027/utah": 73,
+      "/race-guides/2027/vermont": 34,
+      "/race-guides/2027/virginia": 329,
+      "/race-guides/2027/washington": 233,
+      "/race-guides/2027/west-virginia": 41,
+      "/race-guides/2027/wyoming": 6,
+      "/race-guides/2027/district-of-columbia": 7,
+      "/new-york-ny/half-marathons": 3,
+      "/state/california/half-marathons": 60,
+      "/race-guides/2027/california": 637,
+      "/state/pennsylvania/half-marathons": 60,
+      "/state/texas/half-marathons": 60,
+      "/los-angeles-ca/half-marathons/february": 11
+    },
+    "calendar_links_added": {
+      "/state/new-york/half-marathons": [
+        "/races/46th-annual-doc-lopez-run-for-health-elizabethtown-ny",
+        "/races/lake-city-running-festival-plattsburgh-ny"
+      ],
+      "/state/florida/half-marathons": [
+        "/races/cannon-ball-run-fernandina-beach-fl",
+        "/races/pensacola-beach-run-half-marathon-gulf-breeze-fl"
+      ],
+      "/state/california/half-marathons": [
+        "/races/griffith-park-run-los-angeles-ca"
+      ],
+      "/los-angeles-ca/half-marathons": [
+        "/races/griffith-park-run-los-angeles-ca"
+      ],
+      "/state/pennsylvania/half-marathons": [
+        "/races/chesco-race-fest-3-13-1m-26-2m-50k-wayne-pa"
+      ],
+      "/philadelphia-pa/half-marathons": [
+        "/races/chesco-race-fest-3-13-1m-26-2m-50k-wayne-pa"
+      ]
+    },
+    "calendar_eligibility": {
+      "path": "/los-angeles-ca/half-marathons/february",
+      "responded": true,
+      "title": "Half Marathons in Los Angeles, CA in February | running.services",
+      "h1": "Half Marathons in Los Angeles, CA in February",
+      "canonical": "https://running.services/los-angeles-ca/half-marathons/february",
+      "noindex": false,
+      "sitemap": true,
+      "structured": [
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "races": 11,
+      "omitted_from_race_map": [],
+      "first": [
+        "/races/run-your-heart-out-5k-10k-10-miler-half-marathon-long-beach-ca"
+      ]
+    },
+    "note": "One additional SEO sitemap entry after correcting distances. Griffith Park raises February Los Angeles city matches from four to five. Eleven regional race links, a self-canonical indexable 200, breadcrumbs, CollectionPage and a link from the parent calendar. Guide counts refer to linked listings. The utility link /races/nearby is intentionally noindex and excluded from race counts."
+  },
+  "guides": {
+    "sitemap_entries": 52,
+    "regional_links_from_hub": 51,
+    "rotation": {
+      "/race-guides/2027/new-york": 330,
+      "/race-guides/2027/florida": 1085,
+      "/race-guides/2027/texas": 898,
+      "/race-guides/2027/mississippi": 39,
+      "/race-guides/2027/tennessee": 217,
+      "/race-guides/2027/utah": 73,
+      "/race-guides/2027/vermont": 34,
+      "/race-guides/2027/virginia": 329,
+      "/race-guides/2027/washington": 233,
+      "/race-guides/2027/west-virginia": 41,
+      "/race-guides/2027/wyoming": 6,
+      "/race-guides/2027/district-of-columbia": 7
+    },
+    "verified": [
+      "/race-guides/2027/florida",
+      "/race-guides/2027/new-york",
+      "/race-guides/2027/california",
+      "/race-guides/2027/pennsylvania",
+      "/race-guides/2027/texas"
+    ],
+    "note": "All twelve corrected events are linked from the five state guides with updated distances. Monday guide sweep completed Dec 14. No additional sweep due."
+  },
+  "scheduled_import": {
+    "checked_read_only": true,
+    "source": "running-directory-db runsignup_sync aggregate cursor",
+    "last_utc": "2026-12-15T11:13:21Z",
+    "modified": "2026-12-14",
+    "page": 201,
+    "fetched": 1691,
+    "created": 102,
+    "updated": 1149,
+    "skipped": 440,
+    "notes": "Cumulative counters. No import triggered and no changes to connection or data rights."
+  },
+  "search_console": {
+    "source": "Signed-in Chrome, sc-domain:running.services, Web search",
+    "period": {
+      "start": "2026-11-16",
+      "end": "2026-12-13"
+    },
+    "clicks": 0,
+    "impressions": 55,
+    "ctr": 0,
+    "average_position": 79.5,
+    "highest_page_impressions": 14,
+    "highest_reported_query_impressions": 2,
+    "page_impressions": {
+      "/los-angeles-ca/half-marathons": 14,
+      "/dallas-tx/half-marathons": 6,
+      "/": 5,
+      "/state/florida/half-marathons": 5,
+      "/state/texas/city/austin": 5,
+      "/developers": 4,
+      "/races": 4,
+      "/new-york-ny/5k-races": 4,
+      "/state/new-york/half-marathons": 4,
+      "/state/colorado/half-marathons": 3
+    },
+    "page_rows": 18,
+    "visible_query_rows": 34,
+    "seven_days": {
+      "start": "2026-12-07",
+      "end": "2026-12-13",
+      "clicks": 0,
+      "impressions": 43,
+      "ctr": 0,
+      "average_position": 85.3
+    },
+    "prior_rolling_28": {
+      "period": {
+        "start": "2026-11-15",
+        "end": "2026-12-12"
+      },
+      "clicks": 0,
+      "impressions": 52,
+      "ctr": 0,
+      "average_position": 78.5
+    },
+    "note": "The LA and Los Angeles half marathon 2027 queries had two reported impressions each. These are query totals. No attribution to a specific URL or device."
+  },
+  "ga4": {
+    "property": "523756658",
+    "source": "Signed-in Chrome, Running.Services, Traffic acquisition and Events. All channels for event counts.",
+    "period": {
+      "start": "2026-11-17",
+      "end": "2026-12-14"
+    },
+    "sessions": 14019,
+    "engaged_sessions": 46,
+    "organic_search_sessions": 29,
+    "organic_search_engaged_sessions": 21,
+    "organic_search_engagement_rate": 0.7241,
+    "organic_average_engagement_seconds": 68,
+    "direct_sessions": 13940,
+    "direct_engaged": 23,
+    "key_events": 0,
+    "ga4_revenue_usd": 0,
+    "observed_downstream_sales": null,
+    "events": {
+      "race_registration_click": 2,
+      "generate_lead": null,
+      "race_claim_verified": null,
+      "directory_plan": null,
+      "directory_prediction": null,
+      "directory_form": null
+    },
+    "event_rows": 10,
+    "seven_days": {
+      "start": "2026-12-08",
+      "end": "2026-12-14",
+      "sessions": 2831,
+      "engaged_sessions": 15,
+      "organic_search_sessions": 8,
+      "organic_search_engaged_sessions": 6,
+      "direct_sessions": 2822,
+      "direct_engaged": 8,
+      "events": {
+        "race_registration_click": null,
+        "generate_lead": null,
+        "race_claim_verified": null,
+        "directory_plan": null,
+        "directory_prediction": null,
+        "directory_form": null
+      },
+      "event_rows": 7,
+      "ga4_revenue_usd": 0
+    },
+    "prior_rolling_28": {
+      "period": {
+        "start": "2026-11-16",
+        "end": "2026-12-13"
+      },
+      "sessions": 11527,
+      "organic_search_sessions": 29,
+      "organic_search_engaged_sessions": 21,
+      "direct_sessions": 11479,
+      "events": {
+        "generate_lead": null,
+        "race_claim_verified": null,
+        "directory_plan": null,
+        "directory_prediction": null,
+        "directory_form": null,
+        "race_registration_click": 2
+      }
+    },
+    "interpretation": "Both 28-day filters returned one row, the QA diagnostic only. No exact production match. No diagnostics repeated. Null means no matching row, not a conversion test. Low direct engagement is consistent with automated traffic, attribution unconfirmed. No downstream sale inferred."
+  },
+  "indexing": {
+    "as_of": "2026-12-10",
+    "indexed": 24,
+    "not_indexed_display": "11.5K",
+    "reasons": {
+      "404": 1454,
+      "5xx": 137,
+      "soft404": 21,
+      "noindex": 3,
+      "redirect": 1,
+      "discovered": 9732,
+      "crawled": 143,
+      "robots": 0
+    },
+    "samples": {
+      "5xx": {
+        "final_200": 10,
+        "via_301": 2,
+        "noindex": 8
+      },
+      "404": {
+        "final_200": 10,
+        "via_301": 2,
+        "noindex": 4
+      },
+      "soft404": {
+        "final_200": 10,
+        "via_301": 0,
+        "noindex": 7
+      }
+    },
+    "sitemaps_success_last_read_discovered": {
+      "/sitemap.xml": [
+        "2026-12-12",
+        10042
+      ],
+      "/sitemap-seo.xml": [
+        "2026-12-15",
+        1034
+      ],
+      "/sitemap-races.xml": [
+        "2026-12-07",
+        8566
+      ],
+      "/sitemap-pages.xml": [
+        "2026-12-15",
+        13
+      ],
+      "/sitemap-race-guides.xml": [
+        "2026-12-14",
+        52
+      ]
+    },
+    "notes": "The 30 sampled historical error URLs last crawled May through October all resolved to 200 now, including four single 301 hops. Search Console status has not been revalidated. Sitemap discovery does not establish indexing. Monday batch already complete, no repeat submissions."
+  },
+  "checks": {
+    "build": "Node 24.24.0. npm run check, 22 tests and npm run build passed on main. No application or operational edits.",
+    "production": "34 audit targets and 25 representative detail pages before publication. Eleven sample organizer links and 14 candidate source links returned 200. No signup, outbound redirect or lead diagnostics triggered. Post-release audit clear. All twelve details and 21 priority calendar, acquisition and guide pages rechecked. Titles, H1s, canonical and indexability unchanged. Three successive rounds showed all twelve corrected including the Celebration offer check.",
+    "calendar": "LA and Philadelphia now link Griffith Park Run and ChesCo Race Fest respectively. Weekend calendar Dec 18–20 shows 49 entries. Sparse NYC half and flat-fast pages intentionally noindex.",
+    "acquisition": "Homepage submission anchor and organizer claim search present. Legacy /organizers resolves to /for-organizers via 301. Developer CTA, distribution scope, public MCP and OpenAPI links present."
+  },
+  "dataforseo": {
+    "weekly_batch_id": "2026-12-14",
+    "record": "runs/2026-12-14-dataforseo-weekly.json",
+    "calls_today": 0,
+    "spend_today_usd": 0,
+    "project_committed_usd": 0.571358,
+    "project_remaining_usd": 4.178642,
+    "rolling_30_day_cap_usd": 4.75,
+    "pending_requests": 2,
+    "note": "No duplicate paid or AI requests. Monday recorded five Labs tasks, 13 mobile results with no domain in the sampled top 20 and five unchecked mobile samples. Seven AI samples checked, two unchecked. Perplexity API cited /developers. No eligible editorial lookup or monthly review today."
+  },
+  "keyword_map": "23 queries, 20 destinations. All mapped URLs in sitemap. Intentional organizer and weekend clusters. February is the time-specific child of the LA calendar. No conflicting destination verified. Next review Dec 30.",
+  "measurements": "No pending title or blog locks. 28-day rolling Web clicks unchanged at zero and impressions up three. Organic sessions unchanged at 29. Windows overlap and precede this publication. No complete post-release windows yet.",
+  "prioritization": {
+    "scale": "Demand, runner or organizer value, evidence, ease from one to three",
+    "verified_half_distance_and_offers": [
+      3,
+      3,
+      3,
+      2
+    ],
+    "training_program_classification": [
+      1,
+      2,
+      2,
+      1
+    ],
+    "title_edit": [
+      2,
+      2,
+      1,
+      3
+    ],
+    "comparison": [
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "blockers": [
+    "The shared distance parser can recreate the error on a future source refresh. The SEO release scope excludes ingestion logic. More organizer checks are required for 93 additional matches.",
+    "Search volume below editorial thresholds. No exact lead or verified claim rows in the filtered GA4 reports."
+  ],
+  "next_actions": [
+    {
+      "check": "2026-12-16",
+      "status": "verify persistence after scheduled sync",
+      "urls": [
+        "/races/palm-desert-1-2-marathon-5k-palm-desert-ca",
+        "/races/46th-annual-doc-lopez-run-for-health-elizabethtown-ny",
+        "/races/happy-half-ellicottville-ny",
+        "/races/lake-city-running-festival-plattsburgh-ny",
+        "/races/lake-placid-marathon-and-half-and-10k-lake-placid-ny",
+        "/races/chesco-race-fest-3-13-1m-26-2m-50k-wayne-pa",
+        "/races/clark-gardens-bloom-and-zoom-weatherford-tx",
+        "/races/griffith-park-run-los-angeles-ca",
+        "/races/cannon-ball-run-fernandina-beach-fl",
+        "/races/pensacola-beach-run-half-marathon-gulf-breeze-fl",
+        "/races/running-for-childrens-rights-to-both-parents-13-of-50--key-west-fl",
+        "/races/town-of-celebration-marathon-half-marathon-celebration-fl"
+      ],
+      "baseline": "Twelve organizer-verified corrected listings. The sold-out Celebration full marathon has no structured offer.",
+      "work": "Recheck distances and offers against this log after the scheduled sync. If a correction recurs, flag the importer. Respect claims, prior editions and current availability."
+    },
+    {
+      "check": "2026-12-16",
+      "status": "needs separate importer work and source review",
+      "urls": [
+        "/races/great-south-bay-run-bay-shore-ny",
+        "/races/the-20th-annual-liquid-youth-fort-lauderdale-running-festival",
+        "/race-guides/2027/florida",
+        "/race-guides/2027/new-york"
+      ],
+      "baseline": "93 listings with 106 remaining candidate option labels nationwide, including seven options in NY, FL, TX and MS combined. This is a screening count.",
+      "work": "Review organizer dates and individual options before correcting further records. The shared/offering.ts normalizeDistance fallback matches marathon in 1/2 Marathon. Durable parser and regression tests require a separate operational change. Preserve actual separate full entries, dates and price windows."
+    },
+    {
+      "check": "2026-12-16",
+      "status": "monitor",
+      "urls": [
+        "/",
+        "/for-organizers",
+        "/developers",
+        "/races/double-bridge-run-training-program-presented-by-fleet--pensacola-fl"
+      ],
+      "baseline": "29 organic sessions, two registration clicks, no exact production lead or claim rows. Legacy hero link still resolves via valid 301. Pensacola training begins Dec 15 and runs into February.",
+      "work": "Monitor the submission and claim paths separately. Check whether the training program ages out of the public race calendar. Avoid extrapolating race dates or revenue."
+    },
+    {
+      "check": "2026-12-20",
+      "status": "waiting for complete windows",
+      "urls": [
+        "/",
+        "/for-organizers",
+        "/developers",
+        "/races",
+        "/this-weekend"
+      ],
+      "baseline": "Use Dec 12 and Dec 13 release records plus today’s dated snapshots.",
+      "work": "Compare acquisition, search clicks and all six tracked events after complete seven-day windows for each release. Recheck the weekend on Sunday for same-day multi-distance events and annual rollover. Expired Rocket City and Palm Beaches now correctly excluded, so no retrospective indexability change."
+    },
+    {
+      "check": "2026-12-21",
+      "status": "priority crawl requested",
+      "urls": [
+        "/race-guides/2027/district-of-columbia",
+        "/race-guides/2027/wyoming",
+        "/race-guides/2027/north-dakota"
+      ],
+      "baseline": "Unknown D.C. URL accepted Dec 14. 7, 6 and 11 links respectively.",
+      "work": "Check Google-selected canonical and index status without duplicating priority requests. Verify genuine additions before catalog changes."
+    },
+    {
+      "check": "2026-12-21",
+      "status": "weekly inspection queued",
+      "urls": [
+        "/los-angeles-ca/half-marathons",
+        "/los-angeles-ca/half-marathons/february",
+        "/philadelphia-pa/half-marathons",
+        "/state/new-york/half-marathons",
+        "/state/florida/half-marathons"
+      ],
+      "baseline": "Los Angeles parent 14 impressions. February now has five city events and eleven regional details. Philadelphia went from seven to eight.",
+      "work": "Check the February calendar and updated parent calendars in Search Console. Request indexing only when eligible and needed, respecting previous requests and quotas."
+    },
+    {
+      "check": "2026-12-21",
+      "status": "next weekly batch",
+      "urls": [
+        "/los-angeles-ca/half-marathons",
+        "/dallas-tx/half-marathons",
+        "/orlando-fl/half-marathons",
+        "/state/new-york/half-marathons",
+        "/new-york-ny/half-marathons",
+        "/best/flat-fast-marathons"
+      ],
+      "baseline": "LA 14 impressions, Dallas six. Orlando 12 links. NYC half three listings and flat-fast zero, both noindex. The rolling ledger includes two unconfirmed requests across two weeks.",
+      "work": "Recheck mobile, competitor and AI evidence. Prioritize existing pages. Do not broaden geography solely to meet thresholds or reissue failed paid tasks."
+    },
+    {
+      "check": "2026-12-23",
+      "status": "waiting for finalized data",
+      "urls": [
+        "/",
+        "/for-organizers",
+        "/developers",
+        "/races",
+        "/this-weekend"
+      ],
+      "baseline": "Dec 14 release. 29 organic sessions, 2 all-channel registration clicks. No exact lead, claim or directory event rows.",
+      "work": "Compare Dec 15–21 with Dec 8–14 once complete. Revisit if processing lags. No sales inference from link visits."
+    },
+    {
+      "check": "2026-12-24",
+      "status": "waiting for finalized search and analytics",
+      "urls": [
+        "/los-angeles-ca/half-marathons",
+        "/los-angeles-ca/half-marathons/february",
+        "/philadelphia-pa/half-marathons",
+        "/state/new-york/half-marathons",
+        "/state/florida/half-marathons"
+      ],
+      "baseline": "Dec 15 catalog release. Pre-release seven days, GSC 43 impressions and zero clicks, GA4 eight organic sessions with no registration click row.",
+      "work": "Compare Dec 16–22 with Dec 9–15 when both sources are complete. Track the six event names, organic sessions and registration click-through."
+    },
+    {
+      "check": "2026-12-30",
+      "status": "scheduled",
+      "urls": [
+        "/",
+        "/for-organizers",
+        "/developers",
+        "/races",
+        "/this-weekend"
+      ],
+      "baseline": "Nov 30 keyword volume review, 23 queries and 20 targets.",
+      "work": "Review the map with one budgeted US Ads batch if available. Distinguish a date filter from evergreen distance queries."
+    },
+    {
+      "check": "2027-01-13",
+      "status": "not due",
+      "urls": [
+        "/",
+        "/for-organizers",
+        "/developers",
+        "/races",
+        "/this-weekend"
+      ],
+      "baseline": "No pending title or blog changes. Reference Dec 12, 13 and 14 logs.",
+      "work": "Check first 28 complete days separately after each release when data finalizes, including Dec 15–Jan 11 for this change."
+    },
+    {
+      "check": "2027-01-14",
+      "status": "not due",
+      "urls": [
+        "/los-angeles-ca/half-marathons",
+        "/los-angeles-ca/half-marathons/february",
+        "/philadelphia-pa/half-marathons",
+        "/state/new-york/half-marathons",
+        "/state/florida/half-marathons"
+      ],
+      "baseline": "Dec 15 distance correction. 55 Web impressions and zero clicks. 29 organic sessions, two registration clicks, no verified sales.",
+      "work": "Evaluate Dec 16–Jan 12 using finalized 28-day data against the prior 28 days."
+    }
+  ]
+}
