@@ -37,13 +37,50 @@ FROM runsignup_sync WHERE id = 1
 ## Scope
 
 The importer starts with the last complete Eastern day of provider changes,
-then advances a day at a time. Each daily step processes up to five US listings
-in the upcoming 18-month window, with one request in flight. The saved page
-counts five-record batches. After batch 50, the importer requests larger
-provider pages and selects only the matching five positions to stay within
-RunSignup's 50-page limit. The admin and
-scheduled paths share a D1 lease. Failed pages keep their place. A partial
-refresh never removes listings. Earlier records require a separate backfill.
+then advances one day at a time. A cursor dated today at page 1 means all
+completed days are covered. Each daily step requests up to 100 US listings,
+with one request in flight. The 548-day horizon is split into inclusive
+windows of at most 92 days. A full tenth page causes the window to split
+and replay with per-day deduplication. If even a single date fills ten pages,
+the importer checks individual states and DC. It stops with the checkpoint
+intact if one state on one date fills ten pages too.
+
+The saved page counts committed batches within that modification day.
+The provider window and page are saved in the previous batch receipt.
+The first run after an upgrade from the five-row importer rechecks a partial
+day from its start and reserves IDs already written by that partial sync
+as page zero. New writes, receipts and the next cursor commit atomically.
+The admin and scheduled paths share a D1 lease. A partial refresh never
+removes listings. Earlier records require a separate backfill.
+
+For a manual catch-up, check for active jobs first and use a fresh instance
+ID with the deployed version. A caught-up run should return zero writes.
+
+```sh
+wrangler workflows instances list running-directory-calendar --status running
+wrangler workflows trigger running-directory-calendar '{"mode":"daily"}' --id recovery-YYYY-MM-DD
+wrangler workflows instances describe running-directory-calendar recovery-YYYY-MM-DD
+```
+
+For one workflow, compare its output to the committed daily page totals.
+Skipped rows include ineligible listings and already-processed IDs.
+An update is a refresh of an existing listing. One race can be refreshed
+on multiple days. Use the item ledger for distinct counts.
+
+```sql
+SELECT modified, sum(fetched) AS fetched, sum(created) AS created,
+       sum(updated) AS updated, sum(fetched-created-updated) AS skipped
+FROM rsu_daily_pages WHERE workflow = ? GROUP BY modified;
+
+WITH affected AS (
+  SELECT i.race_id, max(i.created) AS added
+  FROM rsu_daily_items i JOIN rsu_daily_pages p
+    ON p.modified=i.run AND p.page=i.page
+  WHERE p.workflow = ? GROUP BY i.race_id
+)
+SELECT count(*) AS total, count(*) FILTER (WHERE added=1) AS new_races,
+       count(*) FILTER (WHERE added=0) AS existing_races FROM affected;
+```
 
 Imported races support the public directory. Keep these records out of
 external API, MCP, export and paid report data. The hourly alert job has

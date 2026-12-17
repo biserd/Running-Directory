@@ -176,50 +176,81 @@ interface FetchOptions {
   onExcluded?: (externalId: string) => void;
 }
 
-// A stable, completed Eastern day of edits keeps pagination independent of
-// the rolling "today" default. Keep each batch below the D1 invocation limit.
-export const IMPORT_PAGE_SIZE = 5;
-const MAX_PROVIDER_PAGE = 50;
-const MAX_PROVIDER_RESULTS = 1000;
+// Keep a stable 548-day horizon for each completed Eastern modification day.
+// A results offset of 1,000 can fail even when page is below 50. Stay inside
+// the same 10 x 100 envelope used by the successful annual calendar import.
+export const IMPORT_PAGE_SIZE = 100;
+const LAST_PAGE = 10;
+const WINDOW_DAYS = 92;
+export type ChangeWindow = { from: string; to: string; page: number; state?: string };
+
+export function shiftDay(day: string, days: number) {
+  return new Date(Date.parse(day) + days * 86400000).toISOString().slice(0, 10);
+}
+
+export function changeWindow(modified: string, from = shiftDay(modified, 1)): ChangeWindow {
+  const last = shiftDay(modified, 548);
+  const end = shiftDay(from, WINDOW_DAYS - 1);
+  return { from, to: end < last ? end : last, page: 1 };
+}
+
+function nextWindow(modified: string, window: ChangeWindow, fetched: number): ChangeWindow | null {
+  const { from, to, page, state } = window;
+  if (fetched === IMPORT_PAGE_SIZE) {
+    if (page < LAST_PAGE) return { ...window, page: page + 1 };
+    // A full last page is never evidence of exhaustion. Re-read smaller
+    // ranges, using the per-day ID ledger to skip previously committed rows.
+    if (from < to) {
+      const half = Math.floor((Date.parse(to) - Date.parse(from)) / (2 * 86400000));
+      return { from, to: shiftDay(from, half), page: 1 };
+    }
+    if (!state) return { from, to, page: 1, state: US_STATES[0] };
+    throw new Error("RunSignup single state and day reached the result limit");
+  }
+  if (state) {
+    const next = US_STATES[US_STATES.indexOf(state) + 1];
+    if (next) return { from, to, page: 1, state: next };
+  }
+  return to === shiftDay(modified, 548) ? null : changeWindow(modified, shiftDay(to, 1));
+}
+
 export async function fetchChangedRaces(
-  caller: Caller, modified: string, page: number, now: Date, request = fetch,
+  caller: Caller, modified: string, window: ChangeWindow, now: Date, request = fetch,
 ) {
-  // The saved page always represents five positions. RunSignup rejects page
-  // numbers above 50, so request the smallest multiple of five that reaches
-  // the same offset and process only the current slice of the response.
-  if (!Number.isSafeInteger(page) || page < 1) throw new Error("Invalid import page");
-  const batchesPerPage = Math.ceil(page / MAX_PROVIDER_PAGE);
-  const pageSize = batchesPerPage * IMPORT_PAGE_SIZE;
-  if (pageSize > MAX_PROVIDER_RESULTS) throw new Error("RunSignup daily result limit reached");
-  const providerPage = Math.ceil(page / batchesPerPage);
-  const sliceStart = ((page - 1) % batchesPerPage) * IMPORT_PAGE_SIZE;
-  const offset = (days: number) =>
-    new Date(Date.parse(modified) + days * 86400000).toISOString().slice(0, 10);
-  const start = offset(1);
-  const end = offset(548);
+  const { from, to, page, state } = window;
+  if (!Number.isSafeInteger(page) || page < 1 || page > LAST_PAGE ||
+      ![from,to].every(day => /^\d{4}-\d\d-\d\d$/.test(day) && shiftDay(day,0) === day) ||
+      from <= modified || from > to || to > shiftDay(modified,548) ||
+      (state !== undefined && (from !== to || !US_STATES.includes(state)))) {
+    throw new Error("Invalid RunSignup change window");
+  }
   const url = new URL(BASE_URL);
   url.search = new URLSearchParams({
     format: "json", country: "US", events: "T", include_event_days: "T", sort: "date ASC",
-    start_date: start, end_date: end, search_start_date_only: "T",
+    start_date: from, end_date: to, search_start_date_only: "T",
     modified_since: modified, modified_on_or_before: modified,
-    page: String(providerPage), results_per_page: String(pageSize),
+    page: String(page), results_per_page: String(IMPORT_PAGE_SIZE),
   }).toString();
+  if (state) url.searchParams.set("state",state);
   const response = await providerRequest(url, caller, request);
-  const listing = await response.json() as { races?: { race: RunSignupRace }[]; error?: unknown };
-  if (listing?.error || !Array.isArray(listing?.races) || listing.races.length > pageSize) {
-    throw new Error("Invalid RunSignup page");
-  }
-  const batch = listing.races.slice(sliceStart, sliceStart + IMPORT_PAGE_SIZE);
+  const listing = await response.json().catch(() => {
+    throw new Error("RunSignup returned invalid JSON");
+  }) as { races?: { race: RunSignupRace }[]; error?: unknown };
+  if (listing?.error) throw new Error("RunSignup rejected change query");
+  if (!Array.isArray(listing?.races)) throw new Error("RunSignup omitted change results");
+  if (listing.races.length > IMPORT_PAGE_SIZE) throw new Error("Oversized RunSignup response");
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(now);
   const records = new Map<string, RawRaceRecord>();
-  for (const item of batch) {
+  for (const item of listing.races) {
     if (!item?.race?.race_id) throw new Error("Missing external race ID");
     const record = transformRace(item.race, now);
-    if (record && record.date >= start && record.date >= today && record.date <= end) {
+    if (record && record.date >= from && record.date >= today && record.date <= to &&
+        (!state || record.state === state)) {
       records.set(record.externalId, record);
     }
   }
-  return { fetched: batch.length, records: [...records.values()] };
+  const fetched = listing.races.length;
+  return { fetched, records: [...records.values()], next: nextWindow(modified, window, fetched) };
 }
 
 export async function fetchRacesByState(state: string, options: FetchOptions = {}): Promise<RawRaceRecord[]> {

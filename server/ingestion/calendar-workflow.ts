@@ -1,8 +1,8 @@
 import { WorkflowEntrypoint, type WorkflowEvent, type WorkflowStep } from "cloudflare:workers";
 import { calendarWindow, fetch2027Page, initCalendar, priorPage, saveCalendarPage, YEAR_PAGE_SIZE } from "./annual";
 import { reserveFeed } from "./feed-lease";
-import { fetchChangedRaces, US_STATES } from "./runsignup";
-import { runScheduledImport } from "./scheduled";
+import { changeWindow, fetchChangedRaces, US_STATES } from "./runsignup";
+import { initDaily, runScheduledImport } from "./scheduled";
 
 type Job = { mode:"daily" | "usa-2027" | "check" };
 const retry = {retries:{limit:5, delay:"15 seconds",backoff:"exponential"},timeout:"5 minutes"} as const;
@@ -20,7 +20,7 @@ export class RaceCalendarImport extends WorkflowEntrypoint<Env, Job> {
       return step.do("provider-check",{...retry,retries:{limit:1,delay:"20 seconds"}},async()=>{
         const today=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York"}).format(event.timestamp);
         const modified=new Date(Date.parse(today)-86400000).toISOString().slice(0,10);
-        const {fetched}=await fetchChangedRaces({token,secret},modified,1,event.timestamp);
+        const {fetched}=await fetchChangedRaces({token,secret},modified,changeWindow(modified),event.timestamp);
         return {modified,fetched};
       });
     }
@@ -29,12 +29,16 @@ export class RaceCalendarImport extends WorkflowEntrypoint<Env, Job> {
       // Drain all outstanding completed days on one trigger. Each successful
       // call saves its own D1 cursor. Never issue a second provider request
       // until the previous page has committed.
+      await step.do("prepare-daily",retry,async()=>{
+        await initDaily(this.env.DB);
+        return true;
+      });
       for(let i=0;i<9000;i++){
         const result=await step.do("changes-"+i,retry,async()=>{
-          const r=await runScheduledImport(this.env,Date.now());
+          const r=await runScheduledImport(this.env,Date.now(),event.instanceId,i);
           if(r.status==="already_checked") return null;
-          if(r.status!=="ok" || r.fetched==null) throw new Error("Incomplete daily page");
-          return {fetched:r.fetched,created:r.created!,updated:r.updated!,skipped:r.skipped!};
+          if(r.status!=="ok") throw new Error("Incomplete daily page");
+          return {fetched:r.fetched,created:r.created,updated:r.updated,skipped:r.skipped};
         });
         if(!result) return totals;
         totals.fetched+=result.fetched;

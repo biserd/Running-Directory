@@ -10,7 +10,7 @@ export function normalizeDistance(name:string, raw?: number|string|null, rawUnit
   const value = Number(token?.[1] ?? field?.[1]);
   const unit = (token?.[2] ?? field?.[2] ?? rawUnit ?? "").toLowerCase();
   if (!token) {
-    if (/\bhalf[ -]?marathon\b|\b13\.1\b/i.test(name)) return {distance:"Half Marathon",label:"Half Marathon",meters:21098};
+    if (/(?:\bhalf|(?<![\d./])1\s*\/\s*2|½)[ -]?marathon\b|\b13\.1\b/i.test(name)) return {distance:"Half Marathon",label:"Half Marathon",meters:21098};
     if (/\bmarathon\b/i.test(name)) return {distance:"Marathon",label:"Marathon",meters:42195};
   }
   const factor = /^(mi|miles?)$/.test(unit) ? 1609.344 : /^(k|km|kilometers?)$/.test(unit) ? 1000 : /^(m|meters?)$/.test(unit) ? 1 : 0;

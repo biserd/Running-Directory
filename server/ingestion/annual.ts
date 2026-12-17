@@ -92,6 +92,23 @@ export async function saveCalendarPage(db:D1Database, run:string, state:string, 
   if (records.length>fetched || records.some(r=>r.state!==state || !r.date.startsWith("2027-") || r.sourceName!=="runsignup")) {
     throw new Error("Unscoped calendar page");
   }
+  const statements = calendarWrites(db, "rsu_year_items", run, records, stamp);
+  statements.push(
+    db.prepare(`INSERT INTO rsu_year_items(run,external_id,race_id,state,page,created)
+      SELECT ?,t.external_id,r.id,?,?,t.target IS NULL FROM rsu_year_stage t JOIN races r ON r.slug=t.slug`).bind(run,state,page),
+    db.prepare(`INSERT INTO rsu_year_pages(run,state,page,fetched,eligible,created,updated,finished)
+      SELECT ?,?,?,?,?,count(*) FILTER (WHERE target IS NULL),count(target),? FROM rsu_year_stage`)
+      .bind(run,state,page,fetched,records.length,stamp),
+    db.prepare("DELETE FROM rsu_year_stage"),
+  );
+  await db.batch(statements);
+  return (await priorPage(db,run,state,page))!;
+}
+
+// The caller must append its item ledger, counters and stage cleanup to
+// these statements and execute the whole list in a single D1 batch.
+export function calendarWrites(db: D1Database, items: "rsu_year_items" | "rsu_daily_items",
+  run: string, records: RawRaceRecord[], stamp: number) {
   const rows=records.map(prepare);
   const statements = [db.prepare("DELETE FROM rsu_year_stage")];
   // A pre-existing mapping always wins. Do not create a second listing for
@@ -107,7 +124,7 @@ export async function saveCalendarPage(db:D1Database, run:string, state:string, 
       LEFT JOIN source_records sr ON sr.source_id=s.id AND sr.external_id=j.value->>'externalId'
       LEFT JOIN races r ON r.id=sr.canonical_race_id
       LEFT JOIN races collision ON collision.slug=j.value->>'slug'
-      WHERE NOT EXISTS (SELECT 1 FROM rsu_year_items x WHERE x.run=? AND x.external_id=j.value->>'externalId')
+      WHERE NOT EXISTS (SELECT 1 FROM ${items} x WHERE x.run=? AND x.external_id=j.value->>'externalId')
         AND ((sr.id IS NULL AND (collision.id IS NULL OR
           (collision.date<>j.value->>'date' AND collision.is_claimed=0 AND collision.organizer_id IS NULL))
           AND NOT EXISTS (SELECT 1 FROM races a WHERE a.registration_url=j.value->>'registrationUrl')
@@ -167,13 +184,6 @@ export async function saveCalendarPage(db:D1Database, run:string, state:string, 
         json_each(t.doc,'$.fields') f WHERE true
       ON CONFLICT(race_id,field_name,source_key) DO UPDATE SET value=excluded.value,confidence=100,
         observed_at=excluded.observed_at`).bind(stamp),
-    db.prepare(`INSERT INTO rsu_year_items(run,external_id,race_id,state,page,created)
-      SELECT ?,t.external_id,r.id,?,?,t.target IS NULL FROM rsu_year_stage t JOIN races r ON r.slug=t.slug`).bind(run,state,page),
-    db.prepare(`INSERT INTO rsu_year_pages(run,state,page,fetched,eligible,created,updated,finished)
-      SELECT ?,?,?,?,?,count(*) FILTER (WHERE target IS NULL),count(target),? FROM rsu_year_stage`)
-      .bind(run,state,page,fetched,records.length,stamp),
-    db.prepare("DELETE FROM rsu_year_stage"),
   );
-  await db.batch(statements);
-  return (await priorPage(db,run,state,page))!;
+  return statements;
 }
