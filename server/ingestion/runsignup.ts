@@ -178,11 +178,12 @@ interface FetchOptions {
 
 // Keep a stable 548-day horizon for each completed Eastern modification day.
 // A results offset of 1,000 can fail even when page is below 50. Stay inside
-// the same 10 x 100 envelope used by the successful annual calendar import.
-export const IMPORT_PAGE_SIZE = 100;
-const LAST_PAGE = 10;
+// both the page and result limits. The modified-date search can time out
+// on the larger 100-row requests used for the state-specific backfill.
+const IMPORT_PAGE_SIZE = 20;
+const LAST_PAGE = 50;
 const WINDOW_DAYS = 92;
-export type ChangeWindow = { from: string; to: string; page: number; state?: string };
+export type ChangeWindow = { from: string; to: string; page: number; state?: string; size?: 5 | 20 };
 
 export function shiftDay(day: string, days: number) {
   return new Date(Date.parse(day) + days * 86400000).toISOString().slice(0, 10);
@@ -194,9 +195,18 @@ export function changeWindow(modified: string, from = shiftDay(modified, 1)): Ch
   return { from, to: end < last ? end : last, page: 1 };
 }
 
+// The provider page number depends on the batch size. Preserve the same
+// offset on a retry, or replay the window if the smaller page is out of
+// range. The per-day ledger will suppress the already committed prefix.
+export function retryWindow(window: ChangeWindow): ChangeWindow {
+  const offset = (window.page - 1) * (window.size ?? IMPORT_PAGE_SIZE);
+  const page = offset / 5 + 1;
+  return { ...window, size: 5, page: page <= LAST_PAGE ? page : 1 };
+}
+
 function nextWindow(modified: string, window: ChangeWindow, fetched: number): ChangeWindow | null {
   const { from, to, page, state } = window;
-  if (fetched === IMPORT_PAGE_SIZE) {
+  if (fetched === (window.size ?? IMPORT_PAGE_SIZE)) {
     if (page < LAST_PAGE) return { ...window, page: page + 1 };
     // A full last page is never evidence of exhaustion. Re-read smaller
     // ranges, using the per-day ID ledger to skip previously committed rows.
@@ -218,7 +228,9 @@ export async function fetchChangedRaces(
   caller: Caller, modified: string, window: ChangeWindow, now: Date, request = fetch,
 ) {
   const { from, to, page, state } = window;
-  if (!Number.isSafeInteger(page) || page < 1 || page > LAST_PAGE ||
+  const size = window.size ?? IMPORT_PAGE_SIZE;
+  if ((size !== IMPORT_PAGE_SIZE && size !== 5) ||
+      !Number.isSafeInteger(page) || page < 1 || page > LAST_PAGE ||
       ![from,to].every(day => /^\d{4}-\d\d-\d\d$/.test(day) && shiftDay(day,0) === day) ||
       from <= modified || from > to || to > shiftDay(modified,548) ||
       (state !== undefined && (from !== to || !US_STATES.includes(state)))) {
@@ -229,7 +241,7 @@ export async function fetchChangedRaces(
     format: "json", country: "US", events: "T", include_event_days: "T", sort: "date ASC",
     start_date: from, end_date: to, search_start_date_only: "T",
     modified_since: modified, modified_on_or_before: modified,
-    page: String(page), results_per_page: String(IMPORT_PAGE_SIZE),
+    page: String(page), results_per_page: String(size),
   }).toString();
   if (state) url.searchParams.set("state",state);
   const response = await providerRequest(url, caller, request);
@@ -238,7 +250,7 @@ export async function fetchChangedRaces(
   }) as { races?: { race: RunSignupRace }[]; error?: unknown };
   if (listing?.error) throw new Error("RunSignup rejected change query");
   if (!Array.isArray(listing?.races)) throw new Error("RunSignup omitted change results");
-  if (listing.races.length > IMPORT_PAGE_SIZE) throw new Error("Oversized RunSignup response");
+  if (listing.races.length > size) throw new Error("Oversized RunSignup response");
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(now);
   const records = new Map<string, RawRaceRecord>();
   for (const item of listing.races) {

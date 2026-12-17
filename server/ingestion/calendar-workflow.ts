@@ -34,8 +34,8 @@ export class RaceCalendarImport extends WorkflowEntrypoint<Env, Job> {
         return true;
       });
       for(let i=0;i<9000;i++){
-        const result=await step.do("changes-"+i,retry,async()=>{
-          const r=await runScheduledImport(this.env,Date.now(),event.instanceId,i);
+        const result=await step.do("changes-"+i,retry,async({attempt})=>{
+          const r=await runScheduledImport(this.env,Date.now(),event.instanceId,i,attempt);
           if(r.status==="already_checked") return null;
           if(r.status!=="ok") throw new Error("Incomplete daily page");
           return {fetched:r.fetched,created:r.created,updated:r.updated,skipped:r.skipped};

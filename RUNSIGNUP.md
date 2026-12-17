@@ -38,12 +38,14 @@ FROM runsignup_sync WHERE id = 1
 
 The importer starts with the last complete Eastern day of provider changes,
 then advances one day at a time. A cursor dated today at page 1 means all
-completed days are covered. Each daily step requests up to 100 US listings,
+completed days are covered. Each daily step requests up to 20 US listings,
 with one request in flight. The 548-day horizon is split into inclusive
-windows of at most 92 days. A full tenth page causes the window to split
-and replay with per-day deduplication. If even a single date fills ten pages,
+windows of at most 92 days. A full 50th page causes the window to split
+and replay with per-day deduplication. If even a single date fills 50 pages,
 the importer checks individual states and DC. It stops with the checkpoint
-intact if one state on one date fills ten pages too.
+intact if one state on one date fills 50 pages too.
+A step retry uses five rows at the equivalent offset, or restarts the range
+when the smaller page would exceed 50. Previously committed IDs are skipped.
 
 The saved page counts committed batches within that modification day.
 The provider window and page are saved in the previous batch receipt.

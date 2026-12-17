@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { registerHooks } from "node:module";
 import { DatabaseSync } from "node:sqlite";
 import { readdirSync, readFileSync } from "node:fs";
-import { changeWindow, fetchChangedRaces, shiftDay, transformRace } from "./runsignup";
+import { changeWindow, fetchChangedRaces, retryWindow, shiftDay, transformRace } from "./runsignup";
 
 test("clock-only starts require the matching event day and Eastern registration window", () => {
   const sample = {
@@ -48,14 +48,20 @@ test("bounded windows cover all 548 dates, including empty tails and a saturated
     window=(await get(window,{races:[]})).next;
   }
   assert.deepEqual(dates,Array.from({length:548},(_,i)=>shiftDay(day,i+1)));
-  const limit={from:"2027-01-19",to:"2027-01-19",page:10};
-  const full={races:Array.from({length:100},(_,i)=>race(i+1))};
+  const limit={from:"2027-01-19",to:"2027-01-19",page:50};
+  const full={races:Array.from({length:20},(_,i)=>race(i+1))};
+  const smaller=retryWindow({...limit,page:3});
+  assert.equal(smaller.page,9);
+  assert.equal(smaller.size,5);
+  assert.equal((await get(smaller,{races:full.races.slice(0,5)})).next?.page,10);
+  assert.equal(retryWindow(smaller).page,9);
+  assert.equal(retryWindow(limit).page,1);
   const split=await get(limit,full);
   assert.equal(split.next?.state,"AL");
   assert.equal((await get(split.next!,{races:[]})).next?.state,"AK");
   assert.equal((await get({...limit,state:"DC"},{races:[]})).next?.from,"2027-01-20");
   await assert.rejects(get({...limit,state:"NY"},full),/state and day/);
-  await assert.rejects(get({...limit,page:11},full),/Invalid RunSignup change window/);
+  await assert.rejects(get({...limit,page:51},full),/Invalid RunSignup change window/);
   await assert.rejects(get(limit,{}),/omitted/);
   await assert.rejects(get(limit,{races:[...full.races,race(101)]}),/Oversized/);
 });
@@ -117,7 +123,7 @@ test("daily recovery replays a legacy offset, splits >1000 results, commits atom
     assert.equal(url.origin+url.pathname,"https://api.runsignup.com/rest/races");
     assert.equal(q.get("rsu_api_reg"),credentials.RUNSIGNUP_CALLER_TOKEN);
     assert.equal(q.get("country"),"US");
-    assert.equal(q.get("results_per_page"),"100");
+    assert.equal(q.get("results_per_page"),"20");
     const day=q.get("modified_since");
     assert.equal(q.get("modified_on_or_before"),day);
     assert.equal(url.toString().includes(credentials.RUNSIGNUP_CALLER_SECRET),false);
@@ -125,13 +131,13 @@ test("daily recovery replays a legacy offset, splits >1000 results, commits atom
     assert.equal(init.redirect,"manual");
     if(invalid)return Response.json({error:"no access"});
     const page=Number(q.get("page"));
-    assert.ok(page<=10 && page>=1);
+    assert.ok(page<=50 && page>=1);
     const list=day==="2026-12-14"?many:day==="2026-12-15"?[1,2,3,4].map(i=>race(i,"01/20/2027")):[];
     const match=list.filter(x=>{
       const date=new Date(x.race.next_date+" UTC").toISOString().slice(0,10);
       return date>=q.get("start_date")! && date<=q.get("end_date")!;
     });
-    return Response.json({races:match.slice((page-1)*100,page*100)});
+    return Response.json({races:match.slice((page-1)*20,page*20)});
   });
   assert.equal((await runScheduledImport({DB:db},tick,"test",0)).status,"awaiting_credentials");
   assert.equal(calls,0);
@@ -145,7 +151,7 @@ test("daily recovery replays a legacy offset, splits >1000 results, commits atom
   assert.equal(value("SELECT count(*) n FROM provider_lease"),0);
   failCommit=false;
   const first=await run(0);
-  assert.equal(first.created,99);
+  assert.equal(first.created,19);
   assert.equal(value("SELECT name n FROM races WHERE id=1"),"Saved");
   assert.deepEqual(await run(0),first);
   assert.equal(calls,3);
@@ -155,7 +161,7 @@ test("daily recovery replays a legacy offset, splits >1000 results, commits atom
     INSERT INTO source_records(source_id,canonical_race_id) VALUES(2,3);`);
   await initDaily(db);
   let step=0;
-  while((await run(step++,"resume")).status!=="already_checked")assert.ok(step<60);
+  while((await run(step++,"resume")).status!=="already_checked")assert.ok(step<150);
   assert.equal(value("SELECT modified n FROM runsignup_sync"),"2026-12-17");
   assert.equal(value("SELECT page n FROM runsignup_sync"),1);
   assert.equal(value("SELECT created n FROM runsignup_sync"),1013);

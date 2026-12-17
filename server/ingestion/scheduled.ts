@@ -1,6 +1,6 @@
 import { reserveFeed } from "./feed-lease";
 import { calendarWrites, initCalendar } from "./annual";
-import { changeWindow, fetchChangedRaces, shiftDay, type ChangeWindow } from "./runsignup";
+import { changeWindow, fetchChangedRaces, retryWindow, shiftDay, type ChangeWindow } from "./runsignup";
 
 type Credentials = Pick<Env, "DB" | "RUNSIGNUP_CALLER_TOKEN" | "RUNSIGNUP_CALLER_SECRET">;
 type Cursor = { modified: string; page: number; next_window: string | null };
@@ -38,7 +38,7 @@ function committed(db: D1Database, workflow: string, step: number) {
 
 // A modification day, not a Workflow instance, owns the deduplication key.
 // The same race may legitimately change again on the following day.
-export async function runScheduledImport(env: Credentials, scheduledTime: number, workflow: string, step: number) {
+export async function runScheduledImport(env: Credentials, scheduledTime: number, workflow: string, step: number, attempt = 1) {
   const token = env.RUNSIGNUP_CALLER_TOKEN?.trim();
   const secret = env.RUNSIGNUP_CALLER_SECRET?.trim();
   if (!token || !secret) return { status: "awaiting_credentials" } as const;
@@ -58,7 +58,8 @@ export async function runScheduledImport(env: Credentials, scheduledTime: number
     const page = cursor?.page ?? 1;
     if (modified > yesterday) return { status: "already_checked" } as const;
 
-    const window: ChangeWindow = cursor?.next_window ? JSON.parse(cursor.next_window) : changeWindow(modified);
+    const saved: ChangeWindow = cursor?.next_window ? JSON.parse(cursor.next_window) : changeWindow(modified);
+    const window = attempt > 1 ? retryWindow(saved) : saved;
     const { fetched, records, next } = await fetchChangedRaces({token,secret},modified,window,now);
     const stamp = Date.now();
     const statements: D1PreparedStatement[] = [];
