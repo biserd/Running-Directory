@@ -1,0 +1,974 @@
+{
+  "skill_commit": "11c4f9407d1142301ae1dee2a5370e506c80745a",
+  "skills": [
+    "seo-autopilot",
+    "blog-refresher",
+    "seo-title-optimization"
+  ],
+  "runner": "Codex scheduled daily SEO",
+  "dataforseo": {
+    "weekly_batch_id": "2026-12-14",
+    "record": "runs/2026-12-14-dataforseo-weekly.json",
+    "calls_today": 0,
+    "spend_today_usd": 0,
+    "project_committed_usd": 0.571358,
+    "project_remaining_usd": 4.178642,
+    "rolling_30_day_cap_usd": 4.75,
+    "pending_requests": 2,
+    "note": "No duplicate paid or AI requests. Monday recorded five Labs tasks, 13 mobile results with no domain in the sampled top 20 and five unchecked mobile samples. Seven AI samples checked, two unchecked. Perplexity API cited /developers. No eligible editorial lookup or monthly review today."
+  },
+  "keyword_map": "23 queries and 20 URLs. All mapped URLs present. The weekend and organizer groups intentionally share destinations. No confirmed new conflicting intent. Monthly review Dec 30.",
+  "collector": "script/seo_evidence.py with the 12000000-byte in-memory read limit and no legacy AI calls. Used signed-in Chrome for both Google products. No new keys or provider spend. Concurrent workers limited to two for the verified before and after samples. The legacy auth notices apply to the script only.",
+  "date": "2026-12-18",
+  "triggered_at": "2026-12-18T12:14:46.986Z",
+  "recorded_at": "2026-12-18T12:35:17.576349+00:00",
+  "checked_main": "628b6d0931ba508f204ce3aa5b1bb43857d60bd5",
+  "previous_main": "87f2359c0d4a8d150accef402d4382856ecd674a",
+  "commit_url": "https://github.com/biserd/Running-Directory/commit/628b6d0931ba508f204ce3aa5b1bb43857d60bd5",
+  "active_worker_version": "5fc02c14-f8e8-41c7-a993-c50c96820077",
+  "active_worker_traffic_percent": 100,
+  "deployment_status": "Production catalog update committed at 2026-12-18T12:30:00Z. Three guarded Cloudflare D1 record changes. No code changes or Worker deployment. Verified the exact readback and live schedules after the five-minute SSR cache. No regression or rollback.",
+  "stages": {
+    "seo-autopilot": "Fixed three Nevada half marathon classifications, preserving two separate full options. Refreshed Red Rock Canyon base fees in the same write. Rechecked calendar and guide placement, canonical and registration links, pace estimates and sitemap rules. Monday research retained. No new comparison or change of keyword intent supported.",
+    "blog-refresher": "Highest 28-day page impressions 14 and visible query impressions two. No page-query pair can meet 25 impressions and positions 8–20. No tracked article, eligible top-three research or post edit.",
+    "seo-title-optimization": "The site had 65 Google Web impressions across devices. No page/device can reach 100 or support an eligible CTR rewrite. No pending titles, baseline reset, title or H1 edits."
+  },
+  "search_console": {
+    "source": "Signed-in Chrome, sc-domain:running.services Web. Checked chart dates and Pages and Queries tables. All pages below the eligibility floor.",
+    "period": {
+      "start": "2026-11-19",
+      "end": "2026-12-16"
+    },
+    "clicks": 0,
+    "impressions": 65,
+    "ctr": 0,
+    "average_position": 80.4,
+    "highest_page_impressions": 14,
+    "highest_reported_query_impressions": 2,
+    "page_rows": 20,
+    "visible_query_rows": 42,
+    "page_impressions": {
+      "/los-angeles-ca/half-marathons": 14,
+      "/dallas-tx/half-marathons": 9,
+      "/state/texas/city/austin": 6,
+      "/": 5,
+      "/state/florida/half-marathons": 5,
+      "/developers": 4,
+      "/races": 4,
+      "/state/colorado/half-marathons": 5,
+      "/new-york-ny/5k-races": 5,
+      "/state/new-york/half-marathons": 4
+    },
+    "seven_days": {
+      "start": "2026-12-10",
+      "end": "2026-12-16",
+      "clicks": 0,
+      "impressions": 34,
+      "ctr": 0,
+      "average_position": 85.6
+    },
+    "prior_rolling_28": {
+      "period": {
+        "start": "2026-11-18",
+        "end": "2026-12-15"
+      },
+      "clicks": 0,
+      "impressions": 64,
+      "ctr": 0,
+      "average_position": 80.3
+    },
+    "prior_rolling_7": {
+      "start": "2026-12-09",
+      "end": "2026-12-15",
+      "clicks": 0,
+      "impressions": 38,
+      "ctr": 0,
+      "average_position": 84.7
+    }
+  },
+  "ga4": {
+    "property": "523756658",
+    "source": "Signed-in Chrome, Running.Services Traffic acquisition by Session primary channel group and monthly session source / medium. All-channel Events, complete table and separate name filters.",
+    "period": {
+      "start": "2026-11-20",
+      "end": "2026-12-17"
+    },
+    "sessions": 16709,
+    "engaged_sessions": 79,
+    "direct_sessions": 16600,
+    "direct_engaged": 28,
+    "organic_search_sessions": 71,
+    "organic_search_engaged_sessions": 49,
+    "organic_search_engagement_rate": 0.6901,
+    "organic_average_engagement_seconds": 192,
+    "key_events": 0,
+    "ga4_revenue_usd": 0,
+    "observed_downstream_sales": null,
+    "events": {
+      "race_registration_click": 4,
+      "generate_lead": null,
+      "race_claim_verified": null,
+      "directory_plan": null,
+      "directory_prediction": null,
+      "directory_form": null,
+      "form_start": 1
+    },
+    "event_rows": 11,
+    "organic_media": {
+      "bing / organic": 59,
+      "duckduckgo / organic": 6,
+      "yahoo / organic": 4
+    },
+    "seven_days": {
+      "start": "2026-12-11",
+      "end": "2026-12-17",
+      "sessions": 6549,
+      "engaged_sessions": 44,
+      "direct_sessions": 6492,
+      "direct_engaged": 12,
+      "organic_search_sessions": 46,
+      "organic_search_engaged_sessions": 31,
+      "organic_search_engagement_rate": 0.6739,
+      "organic_average_engagement_seconds": 274,
+      "events": {
+        "race_registration_click": 2,
+        "generate_lead": null,
+        "race_claim_verified": null,
+        "directory_plan": null,
+        "directory_prediction": null,
+        "directory_form": null,
+        "form_start": 1
+      },
+      "event_rows": 9,
+      "ga4_revenue_usd": 0
+    },
+    "prior_rolling_28": {
+      "period": {
+        "start": "2026-11-19",
+        "end": "2026-12-16"
+      },
+      "sessions": 14071,
+      "organic_search_sessions": 54,
+      "organic_search_engaged_sessions": 34,
+      "direct_sessions": 13970,
+      "events": {
+        "generate_lead": null,
+        "race_claim_verified": null,
+        "directory_plan": null,
+        "directory_prediction": null,
+        "directory_form": null,
+        "race_registration_click": 4,
+        "form_start": 1
+      }
+    },
+    "prior_rolling_7": {
+      "start": "2026-12-10",
+      "end": "2026-12-16",
+      "sessions": 3875,
+      "organic_search_sessions": 29,
+      "organic_search_engaged_sessions": 16,
+      "events": {
+        "generate_lead": null,
+        "race_claim_verified": null,
+        "directory_plan": null,
+        "directory_prediction": null,
+        "directory_form": null,
+        "race_registration_click": 2,
+        "form_start": 1
+      }
+    },
+    "interpretation": "Null means no matching production row. Only qa_generate_lead and qa_race_claim_verified returned in the two monthly filters. Excluded both. No tests submitted or downstream sales observed. Direct engaged at 0.17% and the Dec 14 Singapore Chrome surge looks automated, but GA4 does not establish the origin or intent of individual sessions.",
+    "reconciliation": "GA4 total minus listed channel sessions was 27 over 28 days and seven over seven days. The three visible organic media summed to 69 against the Organic Search group at 71. No missing volume imputed."
+  },
+  "measurements": "Rolling 28 days vs previous report: Search Console +1 impression, unchanged zero clicks. GA4 +17 Organic Search sessions and unchanged four registration clicks. Seven days: Google -4 impressions, unchanged zero clicks. GA4 +17 organic sessions and unchanged two registration clicks. Overlapping windows predate this release and do not measure its effect.",
+  "indexing": {
+    "note": "Friday. No extra weekly sampling or duplicate submission. Google inspection due Dec 21. Sitemap inclusion is not confirmation of indexing."
+  },
+  "prioritization": {
+    "scale": "Demand, runner or organizer value, evidence, ease. Each scored 1 to 3",
+    "verified Nevada calendar and fee errors": [
+      2,
+      3,
+      3,
+      3
+    ],
+    "scheduled import health": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "Camden event identity": [
+      1,
+      2,
+      1,
+      2
+    ],
+    "article or CTR opportunity": [
+      1,
+      2,
+      1,
+      3
+    ],
+    "comparison": [
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "scheduled_import": {
+    "checked_read_only": true,
+    "source": "Existing production Cloudflare Workflow and D1 daily receipts and distinct item ledger",
+    "workflow": "changes-2026-12-18",
+    "status": "completed",
+    "modified_day": "2026-12-17",
+    "batches": 216,
+    "fetched": 2188,
+    "created": 74,
+    "updated": 678,
+    "skipped": 1436,
+    "distinct_races": 752,
+    "cursor": {
+      "modified": "2026-12-18",
+      "page": 1,
+      "last_success_utc": "2026-12-18T11:24:26Z"
+    },
+    "new_by_year": {
+      "2026": 4,
+      "2027": 70
+    },
+    "new_states": 27,
+    "verification": "First scheduled completion after repair. No manual feed call, no credential or operational changes. All 752 listed in the race sitemap. All 74 new details HTTP 200, canonical, indexable, unique titles and descriptions within the batch, outbound registration, claims and six related races. 52 have SportsEvent. All 664 affected 2027 listings linked from the correct guides, including all 70 new ones. The repository verifier also passed 48 of 48 regional detail samples. New York and Florida sample dates matched both live registration pages.",
+    "new_examples": [
+      "/races/chasing-memphis-a-legacy-run-bronx-ny",
+      "/races/chilly-willy-5k-10k-half-marathon-sarasota-sarasota-fl"
+    ]
+  },
+  "audit_before": {
+    "sitemaps": 8,
+    "sitemap_urls": 12812,
+    "pages_checked": 166,
+    "internal_targets_checked": 90,
+    "issues": []
+  },
+  "audit": {
+    "sitemaps": 8,
+    "sitemap_urls": 12811,
+    "pages_checked": 166,
+    "internal_targets_checked": 90,
+    "issues": []
+  },
+  "audit_recheck": "Robots, sitemap traversal, canonical checks, metadata and links clear in two runs of the daily sample. Used a 12 MB response allowance in memory for the large race XML. The default 2 MB is smaller than the current file. Initial Red Rock Canyon SSR was stale, final public URL returned the new prices and half classification.",
+  "sitemaps": {
+    "before": {
+      "/sitemap-pages.xml": 13,
+      "/sitemap-races.xml": 11169,
+      "/sitemap-states.xml": 102,
+      "/sitemap-cities.xml": 425,
+      "/sitemap-decision.xml": 3,
+      "/sitemap-seo.xml": 1048,
+      "/sitemap-race-guides.xml": 52
+    },
+    "after": {
+      "/sitemap-pages.xml": 13,
+      "/sitemap-races.xml": 11169,
+      "/sitemap-states.xml": 102,
+      "/sitemap-cities.xml": 425,
+      "/sitemap-decision.xml": 3,
+      "/sitemap-seo.xml": 1047,
+      "/sitemap-race-guides.xml": 52
+    },
+    "added": [],
+    "removed": [
+      "/las-vegas-nv/marathons"
+    ],
+    "note": "Las Vegas full calendar remains accessible. Its count fell from five to four when Twilight moved to the half calendar, so the existing minimum of five automatically removed it and set noindex. No race URL removed by this change."
+  },
+  "changed_urls": [
+    "https://running.services/races/twilight-red-rock-1-2-marathon-10k-and-5k-las-vegas-nv",
+    "https://running.services/races/red-rock-canyon-marathon-1-2-and-5k-las-vegas-nv",
+    "https://running.services/races/valley-of-fire-marathon-1-2-marathon-10k-and-5k-overton-nv",
+    "https://running.services/race-guides/2027/nevada",
+    "https://running.services/state/nevada/half-marathons",
+    "https://running.services/state/nevada/marathons",
+    "https://running.services/las-vegas-nv/half-marathons",
+    "https://running.services/las-vegas-nv/marathons",
+    "https://running.services/las-vegas-nv/half-marathons/january",
+    "https://running.services/las-vegas-nv/half-marathons/october"
+  ],
+  "before": [
+    {
+      "path": "/races/twilight-red-rock-1-2-marathon-10k-and-5k-las-vegas-nv",
+      "table": "1/2 Marathon Marathon 5:45 PM $110 Oct 14, 2027",
+      "schedule": [
+        "1/2 Marathon Marathon 5:45 PM $110 Oct 14, 2027",
+        "5K 5K 6:20 PM $50 Oct 14, 2027",
+        "10K 10K 6:20 PM $55 Oct 14, 2027"
+      ],
+      "pace_10_min_mile": "10:00 6:13 4:22:11 10:07 PM",
+      "title": "Twilight Red Rock 1/2 Marathon, 10K, and 5K | Las Vegas, NV · Oct 16, 2027",
+      "h1": "Twilight Red Rock 1/2 Marathon, 10K, and 5K Saturday, October 16, 2027",
+      "self_canonical": true,
+      "structured_event": false,
+      "registration": true,
+      "guide_link": true
+    },
+    {
+      "path": "/races/red-rock-canyon-marathon-1-2-and-5k-las-vegas-nv",
+      "table": "1/2 Marathon Marathon 7:30 AM $120 Jan 21, 2027",
+      "schedule": [
+        "Marathon Marathon 6:45 AM $140 Jan 21, 2027",
+        "1/2 Marathon Marathon 7:30 AM $120 Jan 21, 2027",
+        "5K 5K 8:15 AM $55 Jan 21, 2027"
+      ],
+      "pace_10_min_mile": "10:00 6:13 4:22:11 11:07 AM",
+      "title": "Red Rock Canyon Marathon, 1/2, and 5K | Las Vegas, NV · Jan 23, 2027",
+      "h1": "Red Rock Canyon Marathon, 1/2, and 5K Saturday, January 23, 2027",
+      "self_canonical": true,
+      "structured_event": false,
+      "registration": true,
+      "guide_link": true
+    },
+    {
+      "path": "/races/valley-of-fire-marathon-1-2-marathon-10k-and-5k-overton-nv",
+      "table": "1/2 Marathon Marathon 7:00 AM $120 Apr 1, 2027",
+      "schedule": [
+        "1/2 Marathon Marathon 7:00 AM $120 Apr 1, 2027",
+        "Marathon Marathon 7:00 AM $150 Apr 1, 2027",
+        "10K 10K 7:15 AM $60 Apr 1, 2027",
+        "5K 5K 7:20 AM $55 Apr 1, 2027"
+      ],
+      "pace_10_min_mile": "10:00 6:13 4:22:11 11:22 AM",
+      "title": "Valley of Fire Marathon, 1/2 Marathon, 10K and… | Overton, NV · Apr 3, 2027",
+      "h1": "Valley of Fire Marathon, 1/2 Marathon, 10K and 5K Saturday, April 3, 2027",
+      "self_canonical": true,
+      "structured_event": false,
+      "registration": true,
+      "guide_link": true
+    },
+    {
+      "path": "/race-guides/2027/nevada",
+      "http": 200,
+      "links": 64,
+      "noindex": false,
+      "affected_details": [
+        "/races/twilight-red-rock-1-2-marathon-10k-and-5k-las-vegas-nv",
+        "/races/red-rock-canyon-marathon-1-2-and-5k-las-vegas-nv",
+        "/races/valley-of-fire-marathon-1-2-marathon-10k-and-5k-overton-nv"
+      ]
+    },
+    {
+      "path": "/state/nevada/half-marathons",
+      "http": 200,
+      "links": 38,
+      "noindex": false,
+      "affected_details": []
+    },
+    {
+      "path": "/state/nevada/marathons",
+      "http": 200,
+      "links": 8,
+      "noindex": false,
+      "affected_details": [
+        "/races/twilight-red-rock-1-2-marathon-10k-and-5k-las-vegas-nv",
+        "/races/red-rock-canyon-marathon-1-2-and-5k-las-vegas-nv",
+        "/races/valley-of-fire-marathon-1-2-marathon-10k-and-5k-overton-nv"
+      ]
+    },
+    {
+      "path": "/las-vegas-nv/half-marathons",
+      "http": 200,
+      "links": 26,
+      "noindex": false,
+      "affected_details": []
+    },
+    {
+      "path": "/las-vegas-nv/marathons",
+      "http": 200,
+      "links": 5,
+      "noindex": false,
+      "affected_details": [
+        "/races/twilight-red-rock-1-2-marathon-10k-and-5k-las-vegas-nv",
+        "/races/red-rock-canyon-marathon-1-2-and-5k-las-vegas-nv"
+      ]
+    },
+    {
+      "path": "/las-vegas-nv/half-marathons/january",
+      "http": 200,
+      "links": 3,
+      "noindex": true,
+      "affected_details": []
+    },
+    {
+      "path": "/las-vegas-nv/half-marathons/october",
+      "http": 200,
+      "links": 0,
+      "noindex": true,
+      "affected_details": []
+    }
+  ],
+  "after": [
+    {
+      "path": "/races/twilight-red-rock-1-2-marathon-10k-and-5k-las-vegas-nv",
+      "table": "1/2 Marathon Half Marathon 5:45 PM $110 Oct 14, 2027",
+      "schedule": [
+        "1/2 Marathon Half Marathon 5:45 PM $110 Oct 14, 2027",
+        "5K 5K 6:20 PM $50 Oct 14, 2027",
+        "10K 10K 6:20 PM $55 Oct 14, 2027"
+      ],
+      "pace_10_min_mile": "10:00 6:13 2:11:06 7:56 PM",
+      "title": "Twilight Red Rock 1/2 Marathon, 10K, and 5K | Las Vegas, NV · Oct 16, 2027",
+      "h1": "Twilight Red Rock 1/2 Marathon, 10K, and 5K Saturday, October 16, 2027",
+      "self_canonical": true,
+      "structured_event": false,
+      "registration": true,
+      "guide_link": true
+    },
+    {
+      "path": "/races/red-rock-canyon-marathon-1-2-and-5k-las-vegas-nv",
+      "table": "1/2 Marathon Half Marathon 7:30 AM $130 Jan 21, 2027",
+      "schedule": [
+        "Marathon Marathon 6:45 AM $150 Jan 21, 2027",
+        "1/2 Marathon Half Marathon 7:30 AM $130 Jan 21, 2027",
+        "5K 5K 8:15 AM $60 Jan 21, 2027"
+      ],
+      "pace_10_min_mile": "10:00 6:13 4:22:11 11:07 AM",
+      "title": "Red Rock Canyon Marathon, 1/2, and 5K | Las Vegas, NV · Jan 23, 2027",
+      "h1": "Red Rock Canyon Marathon, 1/2, and 5K Saturday, January 23, 2027",
+      "self_canonical": true,
+      "structured_event": false,
+      "registration": true,
+      "guide_link": true
+    },
+    {
+      "path": "/races/valley-of-fire-marathon-1-2-marathon-10k-and-5k-overton-nv",
+      "table": "1/2 Marathon Half Marathon 7:00 AM $120 Apr 1, 2027",
+      "schedule": [
+        "1/2 Marathon Half Marathon 7:00 AM $120 Apr 1, 2027",
+        "Marathon Marathon 7:00 AM $150 Apr 1, 2027",
+        "10K 10K 7:15 AM $60 Apr 1, 2027",
+        "5K 5K 7:20 AM $55 Apr 1, 2027"
+      ],
+      "pace_10_min_mile": "10:00 6:13 2:11:06 9:11 AM",
+      "title": "Valley of Fire Marathon, 1/2 Marathon, 10K and… | Overton, NV · Apr 3, 2027",
+      "h1": "Valley of Fire Marathon, 1/2 Marathon, 10K and 5K Saturday, April 3, 2027",
+      "self_canonical": true,
+      "structured_event": false,
+      "registration": true,
+      "guide_link": true
+    },
+    {
+      "path": "/race-guides/2027/nevada",
+      "http": 200,
+      "links": 64,
+      "noindex": false,
+      "affected_details": [
+        "/races/twilight-red-rock-1-2-marathon-10k-and-5k-las-vegas-nv",
+        "/races/red-rock-canyon-marathon-1-2-and-5k-las-vegas-nv",
+        "/races/valley-of-fire-marathon-1-2-marathon-10k-and-5k-overton-nv"
+      ]
+    },
+    {
+      "path": "/state/nevada/half-marathons",
+      "http": 200,
+      "links": 41,
+      "noindex": false,
+      "affected_details": [
+        "/races/twilight-red-rock-1-2-marathon-10k-and-5k-las-vegas-nv",
+        "/races/red-rock-canyon-marathon-1-2-and-5k-las-vegas-nv",
+        "/races/valley-of-fire-marathon-1-2-marathon-10k-and-5k-overton-nv"
+      ]
+    },
+    {
+      "path": "/state/nevada/marathons",
+      "http": 200,
+      "links": 7,
+      "noindex": false,
+      "affected_details": [
+        "/races/red-rock-canyon-marathon-1-2-and-5k-las-vegas-nv",
+        "/races/valley-of-fire-marathon-1-2-marathon-10k-and-5k-overton-nv"
+      ]
+    },
+    {
+      "path": "/las-vegas-nv/half-marathons",
+      "http": 200,
+      "links": 28,
+      "noindex": false,
+      "affected_details": [
+        "/races/twilight-red-rock-1-2-marathon-10k-and-5k-las-vegas-nv",
+        "/races/red-rock-canyon-marathon-1-2-and-5k-las-vegas-nv"
+      ]
+    },
+    {
+      "path": "/las-vegas-nv/marathons",
+      "http": 200,
+      "links": 4,
+      "noindex": true,
+      "affected_details": [
+        "/races/red-rock-canyon-marathon-1-2-and-5k-las-vegas-nv"
+      ]
+    },
+    {
+      "path": "/las-vegas-nv/half-marathons/january",
+      "http": 200,
+      "links": 4,
+      "noindex": true,
+      "affected_details": [
+        "/races/red-rock-canyon-marathon-1-2-and-5k-las-vegas-nv"
+      ]
+    },
+    {
+      "path": "/las-vegas-nv/half-marathons/october",
+      "http": 200,
+      "links": 1,
+      "noindex": true,
+      "affected_details": [
+        "/races/twilight-red-rock-1-2-marathon-10k-and-5k-las-vegas-nv"
+      ]
+    }
+  ],
+  "catalog_correction": {
+    "scope": "3 unclaimed 2027 Nevada races and 10 verified affected URLs. Each individual half now projects 21,098 meters. Two genuine 42,195 m offerings preserved. Red Rock corrected current base fees from $55/$120/$140 to $60/$130/$150 for its 5K/half/full. Processing charges excluded. Dates, times, deadlines, links, verification timestamps, ownership, prior editions and data access policies unchanged.",
+    "review": {
+      "/races/twilight-red-rock-1-2-marathon-10k-and-5k-las-vegas-nv": {
+        "schedule": "https://www.calicoracing.com/events/twilight-redrock/",
+        "registration": "https://runsignup.com/Race/Events/NV/LasVegas/TwilightRedRock",
+        "date": "2027-10-16",
+        "local_start_and_base_fee_USD": {
+          "1/2 Marathon": [
+            "5:45 PM",
+            110
+          ],
+          "5K": [
+            "6:20 PM",
+            50
+          ],
+          "10K": [
+            "6:20 PM",
+            55
+          ]
+        }
+      },
+      "/races/red-rock-canyon-marathon-1-2-and-5k-las-vegas-nv": {
+        "schedule": "https://www.calicoracing.com/events/red-rock-canyon/",
+        "registration": "https://runsignup.com/Race/Events/NV/LasVegas/RedRockCanyon",
+        "date": "2027-01-23",
+        "local_start_and_base_fee_USD": {
+          "Marathon": [
+            "6:45 AM",
+            150
+          ],
+          "1/2 Marathon": [
+            "7:30 AM",
+            130
+          ],
+          "5K": [
+            "8:15 AM",
+            60
+          ]
+        }
+      },
+      "/races/valley-of-fire-marathon-1-2-marathon-10k-and-5k-overton-nv": {
+        "schedule": "https://www.calicoracing.com/events/valleyoffire/",
+        "registration": "https://runsignup.com/Race/Events/NV/Overton/ValleyOfFireMarathonHalf10KAnd5K",
+        "date": "2027-04-03",
+        "local_start_and_base_fee_USD": {
+          "1/2 Marathon": [
+            "7:00 AM",
+            120
+          ],
+          "Marathon": [
+            "7:00 AM",
+            150
+          ],
+          "10K": [
+            "7:15 AM",
+            60
+          ],
+          "5K": [
+            "7:20 AM",
+            55
+          ]
+        }
+      }
+    },
+    "sources": "Calico Racing 2027 race-day schedules from search-indexed organizer pages. Direct TLS failed due to expired certificate. Checked registration dates, distances and fee windows separately on each official RunSignup Event Info page. No override of certificate checks.",
+    "guards": "Single conditional write matched all three original records, one source each, no claims or organizer. Local SQLite 22 guard cases, idempotence and rollback passed. Remote readback matched the tested projection for all fields queried. No feed, credential, API or commerce changes.",
+    "deferred": {
+      "19th-annual-jim-rowland-fca-river-valley-run-5k-10k-half-marathon": "availability review",
+      "buzz-marathon-26-san-miguel-ca": "option count",
+      "ventura-marathon-ventura-ca": "date, name or time unconfirmed",
+      "sandpoint-marathon-sandpoint-id": "Automatic update changed the category to Half Marathon. Reconcile the organizer prose with the event dates before any further edit.",
+      "rend-lake-marathon-barren-township-il": "other fractional distance",
+      "the-yellowstone-trail-marathon-and-trail-races-west-yellowstone-mt": "ambiguous time",
+      "montana-trail-series-west-yellowstone-mt": "ambiguous time",
+      "summers-done-13-1-cary-nc": "other fractional distance",
+      "triple-lakes-trail-race-greensboro-nc": "special format",
+      "33-ultra-odell-ne": "ambiguous time",
+      "great-balloon-chase-5k-10k-1-2-marathon-albuquerque-nm": "date, name or time unconfirmed",
+      "the-little-miami-trail-challenge-john-bryan-yellow-springs-oh": "date, name or time unconfirmed",
+      "the-sink-or-swim-caesar-creek-waynesville-oh": "date, name or time unconfirmed",
+      "hueston-woods-trail-race-hueston-woods-state-park-oh": "date, name or time unconfirmed",
+      "the-mad-maple-50k-hueston-woods-college-corner-oh": "multi-day review",
+      "nationwide-childrens-hospital-columbus-marathon-1-2-marathon-jesse-owens-5k-1-mi": "date, name or time unconfirmed",
+      "run-for-the-oaks-rickreall-or": "date, name or time unconfirmed",
+      "the-jim-thorpe-area-running-festival-presented-by-lehigh-valley-health-network": "date, name or time unconfirmed",
+      "lake-travis-new-years-trail-challenge-ruck-options-available-100k-50k-25k-half-m": "multi-day review",
+      "first-call-5k-10k-1-2-marathon-waukesha-wi": "ambiguous time"
+    }
+  },
+  "inventory": {
+    "previous_release_race_sitemap": 10673,
+    "current_race_sitemap": 11169,
+    "race_details": 11155,
+    "month_archives": 14,
+    "previous_daily_sitemap_urls": 12286,
+    "latest_sitemap_urls": 12811,
+    "current_calendar_links": {
+      "/this-weekend": 49,
+      "/los-angeles-ca/half-marathons": 60,
+      "/state/new-york/half-marathons": 60,
+      "/philadelphia-pa/half-marathons": 8,
+      "/boston-ma/half-marathons": 14,
+      "/new-york-ny/5k-races": 60,
+      "/": 12,
+      "/races": 25,
+      "/race-guides/2027/new-york": 342,
+      "/race-guides/2027/florida": 1129,
+      "/state/florida/half-marathons": 60,
+      "/orlando-fl/half-marathons": 12,
+      "/state/colorado/half-marathons": 60,
+      "/best/beginner-half-marathons": 30,
+      "/dallas-tx/half-marathons": 60,
+      "/race-guides/2027/texas": 937,
+      "/race-guides/2027/mississippi": 40,
+      "/race-guides/2027/ohio": 434,
+      "/race-guides/2027/oklahoma": 170,
+      "/race-guides/2027/idaho": 50,
+      "/race-guides/2027/illinois": 288,
+      "/race-guides/2027/indiana": 261,
+      "/race-guides/2027/iowa": 133,
+      "/race-guides/2027/kansas": 81,
+      "/race-guides/2027/kentucky": 180,
+      "/race-guides/2027/louisiana": 151,
+      "/race-guides/2027/wyoming": 6,
+      "/race-guides/2027/district-of-columbia": 9,
+      "/new-york-ny/half-marathons": 3,
+      "/los-angeles-ca/half-marathons/february": 11
+    },
+    "prior_corrections_checked": 82,
+    "prior_rendered_confirmed": 82,
+    "note": "The 496 additional race sitemap entries since the last daily report span both the Dec 17 recovery and the Dec 18 scheduled run, including renewed eligibility. Do not read this delta as new race creation. New York guide 330 to 342, Florida 1085 to 1129, Boston half 13 to 14."
+  },
+  "guides": {
+    "sitemap_entries": 52,
+    "regional_links_from_hub": 51,
+    "rotation": {
+      "/race-guides/2027/new-york": 342,
+      "/race-guides/2027/florida": 1129,
+      "/race-guides/2027/texas": 937,
+      "/race-guides/2027/mississippi": 40,
+      "/race-guides/2027/ohio": 434,
+      "/race-guides/2027/oklahoma": 170,
+      "/race-guides/2027/idaho": 50,
+      "/race-guides/2027/illinois": 288,
+      "/race-guides/2027/indiana": 261,
+      "/race-guides/2027/iowa": 133,
+      "/race-guides/2027/kansas": 81,
+      "/race-guides/2027/kentucky": 180,
+      "/race-guides/2027/louisiana": 151,
+      "/race-guides/2027/wyoming": 6,
+      "/race-guides/2027/district-of-columbia": 9
+    },
+    "verified": [
+      "/race-guides/2027/nevada"
+    ],
+    "note": "2027 hub links all 50 states and DC. Verified guide-to-detail and return links for all three corrections. Next full weekly guide check Dec 21."
+  },
+  "checks": {
+    "build": "Node 24.24.0, npm run check, 23 tests in the race, growth, MCP, annual and scheduled suites and npm run build passed. Nonblocking client chunk size warning.",
+    "production": "Verified all 37 pre/post paths, including the corrected races, their schedules, Nevada guide, city and state distances, core public URLs and sitemap parity. All served 200 with stable title, H1 and correct canonical. Two month listings still under threshold. One expected noindex change.",
+    "acquisition": "43 priority, rotating and investigation pages plus 33 representative details. All 33 had registration and claim links, 19 had structured event start dates. Homepage submission and claims, organizer search, API request, public scopes and OpenAPI links confirmed. /organizers 301 to /for-organizers. Weekend Dec 18–20 lists 49 races. No synthetic events.",
+    "duplicate_metadata": "Two Camden listings use distinct registration URLs and H1s for the same location and date. Checked live details and public registration pages. The identifying suffix is lost in both shortened titles and descriptions. Distinct physical events not confirmed, no merge or rewrite.",
+    "paths": "GA4 showed /CreateAccount and /Race/Register with 33 and 30 views in the last 28 days and zero average engagement. No corresponding internal path literals or relative registration or website URLs in active upcoming records. Cause unconfirmed."
+  },
+  "blockers": [
+    "Twenty entries on the existing review list need further checks. Do not infer a distance from a mixed program or sponsor name.",
+    "Camden registration links differ. Verify physical event identity before consolidating or changing metadata.",
+    "Low Search Console volume precludes CTR or blog experiments. No exact lead/claim rows in GA4. Two prior DataForSEO reservations remain unsettled. No new calls."
+  ],
+  "next_actions": [
+    {
+      "check": "2026-12-19",
+      "status": "monitor resumed scheduled import",
+      "urls": [
+        "/races",
+        "/this-weekend",
+        "/race-guides/2027"
+      ],
+      "baseline": "74 added, 678 refreshed, cursor Dec 18 page 1. All 82 earlier corrections still render.",
+      "work": "Read the next daily receipts and scope. Verify sitemap and guide links without triggering a feed or adjusting credentials."
+    },
+    {
+      "check": "2026-12-19",
+      "status": "check corrected labels and fee windows",
+      "urls": [
+        "/races/twilight-red-rock-1-2-marathon-10k-and-5k-las-vegas-nv",
+        "/races/red-rock-canyon-marathon-1-2-and-5k-las-vegas-nv",
+        "/races/valley-of-fire-marathon-1-2-marathon-10k-and-5k-overton-nv",
+        "/race-guides/2027/nevada",
+        "/state/nevada/half-marathons",
+        "/las-vegas-nv/half-marathons",
+        "/las-vegas-nv/marathons"
+      ],
+      "baseline": "Nevada 41 half, seven full. Las Vegas 28 half and four genuine full races. Red Rock base fees 60, 130 and 150 USD.",
+      "work": "Recheck race facts after automatic changes and keep the full calendar threshold. Verify genuine additions only. Recheck Twilight pricing Jan 1 and Valley of Fire March 1."
+    },
+    {
+      "check": "2026-12-19",
+      "status": "verify identity before changing shared metadata",
+      "urls": [
+        "/races/run-together-against-breast-cancer-5k-10k-13-1-new-jersey-camden-nj",
+        "/races/run-together-against-breast-cancer-5k-10k-13-1-philadelphia-camden-nj"
+      ],
+      "baseline": "Both live listings share their title and meta description. Separate public registration links for NJ and Philadelphia show Aug 7, 2027 in Camden.",
+      "work": "Check the organizer course, address and purpose. Review other same-day candidate collisions. Avoid a merge without confirmation."
+    },
+    {
+      "check": "2026-12-19",
+      "status": "distance and weekend review",
+      "urls": [
+        "/races/first-call-5k-10k-1-2-marathon-waukesha-wi",
+        "/races/the-little-miami-trail-challenge-john-bryan-yellow-springs-oh",
+        "/races/sandpoint-marathon-sandpoint-id",
+        "/races/the-20th-annual-liquid-youth-fort-lauderdale-running-festival"
+      ],
+      "baseline": "Twenty cases carried forward including early starts and multi-day options. Sandpoint now lists half.",
+      "work": "Check each day and fee with the organizer, including start variants. Preserve real full distances, relay and child options and defer contradictions."
+    },
+    {
+      "check": "2026-12-19",
+      "status": "acquisition monitoring",
+      "urls": [
+        "/",
+        "/for-organizers",
+        "/developers",
+        "/races"
+      ],
+      "baseline": "71 organic sessions, 49 engaged and four all-channel registration clicks over 28 days. Bing organic 59. No lead or verified claim rows.",
+      "work": "Compare GA4 source and channel reports. Investigate high volume invalid paths only if reproducible. Monitor direct anomalies separately from organic activity."
+    },
+    {
+      "check": "2026-12-20",
+      "status": "waiting for complete windows",
+      "urls": [
+        "/",
+        "/for-organizers",
+        "/developers",
+        "/races",
+        "/this-weekend"
+      ],
+      "baseline": "Use Dec 12 and Dec 13 release records plus today’s dated snapshots.",
+      "work": "Compare acquisition, search clicks and all six tracked events after complete seven-day windows for each release. Recheck the weekend on Sunday for same-day multi-distance events and annual rollover. Expired Rocket City and Palm Beaches now correctly excluded, so no retrospective indexability change."
+    },
+    {
+      "check": "2026-12-21",
+      "status": "priority crawl requested",
+      "urls": [
+        "/race-guides/2027/district-of-columbia",
+        "/race-guides/2027/wyoming",
+        "/race-guides/2027/north-dakota"
+      ],
+      "baseline": "Unknown D.C. URL accepted Dec 14. 7, 6 and 11 links respectively.",
+      "work": "Check Google-selected canonical and index status without duplicating priority requests. Verify genuine additions before catalog changes."
+    },
+    {
+      "check": "2026-12-21",
+      "status": "weekly inspection queued",
+      "urls": [
+        "/los-angeles-ca/half-marathons",
+        "/los-angeles-ca/half-marathons/february",
+        "/philadelphia-pa/half-marathons",
+        "/state/new-york/half-marathons",
+        "/state/florida/half-marathons",
+        "/races/great-south-bay-run-bay-shore-ny",
+        "/races/rotary-club-of-westons-29th-annual-joe-dimaggio-childrens-hospital-run-for-tomor"
+      ],
+      "baseline": "Los Angeles parent 14 impressions. February now has five city events and eleven regional details. Philadelphia went from seven to eight.",
+      "work": "Revisit February LA plus the NY and FL corrections. Inspect Google-selected canonicals and discovery. Request indexing only for improved eligible pages that need it. Respect existing requests and quotas."
+    },
+    {
+      "check": "2026-12-21",
+      "status": "next weekly batch",
+      "urls": [
+        "/los-angeles-ca/half-marathons",
+        "/dallas-tx/half-marathons",
+        "/orlando-fl/half-marathons",
+        "/state/new-york/half-marathons",
+        "/new-york-ny/half-marathons",
+        "/best/flat-fast-marathons"
+      ],
+      "baseline": "Los Angeles 14 impressions, Dallas nine, Orlando 12 calendar links. NYC half three and flat-fast zero remain noindex. Retain the two unconfirmed reservations.",
+      "work": "Recheck mobile, competitor and AI evidence. Prioritize existing pages. Do not broaden geography solely to meet thresholds or reissue failed paid tasks."
+    },
+    {
+      "check": "2026-12-21",
+      "status": "weekly review",
+      "urls": [
+        "/races/twilight-red-rock-1-2-marathon-10k-and-5k-las-vegas-nv",
+        "/races/red-rock-canyon-marathon-1-2-and-5k-las-vegas-nv",
+        "/races/valley-of-fire-marathon-1-2-marathon-10k-and-5k-overton-nv",
+        "/race-guides/2027/nevada",
+        "/state/nevada/half-marathons",
+        "/las-vegas-nv/half-marathons",
+        "/las-vegas-nv/marathons"
+      ],
+      "baseline": "All three races in guide and race sitemap. Las Vegas full calendar intentionally noindex at four.",
+      "work": "Check eligible corrected listings and half calendars in Search Console. No request for ineligible pages."
+    },
+    {
+      "check": "2026-12-23",
+      "status": "waiting for finalized data",
+      "urls": [
+        "/",
+        "/for-organizers",
+        "/developers",
+        "/races",
+        "/this-weekend"
+      ],
+      "baseline": "Dec 14 release. 29 organic sessions, 2 all-channel registration clicks. No exact lead, claim or directory event rows.",
+      "work": "Compare Dec 15–21 with Dec 8–14 once complete. Revisit if processing lags. No sales inference from link visits."
+    },
+    {
+      "check": "2026-12-24",
+      "status": "waiting for finalized search and analytics",
+      "urls": [
+        "/los-angeles-ca/half-marathons",
+        "/los-angeles-ca/half-marathons/february",
+        "/philadelphia-pa/half-marathons",
+        "/state/new-york/half-marathons",
+        "/state/florida/half-marathons"
+      ],
+      "baseline": "Dec 15 catalog release. Pre-release seven days, GSC 43 impressions and zero clicks, GA4 eight organic sessions with no registration click row.",
+      "work": "Compare Dec 16–22 with Dec 9–15 when both sources are complete. Track the six event names, organic sessions and registration click-through."
+    },
+    {
+      "check": "2026-12-25",
+      "status": "awaiting complete windows",
+      "urls": [
+        "/state/tennessee/half-marathons",
+        "/state/colorado/half-marathons",
+        "/state/ohio/half-marathons"
+      ],
+      "baseline": "Dec 16 release. Seven days of GSC, 45 impressions, zero clicks. Seven days of GA4, 16 organic sessions and one all-channel registration click.",
+      "work": "Compare Dec 17–23 with Dec 10–16 after processing. Revisit if Google reports are delayed."
+    },
+    {
+      "check": "2026-12-26",
+      "status": "awaiting complete windows",
+      "urls": [
+        "/race-guides/2027/new-york",
+        "/race-guides/2027/florida",
+        "/state/new-york/half-marathons",
+        "/state/florida/half-marathons",
+        "/state/pennsylvania/half-marathons"
+      ],
+      "baseline": "Dec 17 distance corrections. Seven-day GSC 38 impressions, zero clicks. GA4 29 organic sessions, two registration clicks.",
+      "work": "Compare Dec 18–24 with Dec 10–16, excluding the launch day. Track all six acquisition events."
+    },
+    {
+      "check": "2026-12-27",
+      "status": "waiting for complete windows",
+      "urls": [
+        "/races/twilight-red-rock-1-2-marathon-10k-and-5k-las-vegas-nv",
+        "/races/red-rock-canyon-marathon-1-2-and-5k-las-vegas-nv",
+        "/races/valley-of-fire-marathon-1-2-marathon-10k-and-5k-overton-nv",
+        "/race-guides/2027/nevada",
+        "/state/nevada/half-marathons",
+        "/las-vegas-nv/half-marathons",
+        "/las-vegas-nv/marathons"
+      ],
+      "baseline": "Seven-day GSC 34 impressions and zero clicks. GA4 46 organic sessions and two registration clicks.",
+      "work": "Compare Dec 19–25 to Dec 11–17 using complete data, including six event names."
+    },
+    {
+      "check": "2026-12-30",
+      "status": "scheduled",
+      "urls": [
+        "/",
+        "/for-organizers",
+        "/developers",
+        "/races",
+        "/this-weekend"
+      ],
+      "baseline": "Nov 30 keyword volume review, 23 queries and 20 targets.",
+      "work": "Review the map with one budgeted US Ads batch if available. Distinguish a date filter from evergreen distance queries."
+    },
+    {
+      "check": "2027-01-13",
+      "status": "not due",
+      "urls": [
+        "/",
+        "/for-organizers",
+        "/developers",
+        "/races",
+        "/this-weekend"
+      ],
+      "baseline": "No pending title or blog changes. Reference Dec 12, 13 and 14 logs.",
+      "work": "Check first 28 complete days separately after each release when data finalizes, including Dec 15–Jan 11 for this change."
+    },
+    {
+      "check": "2027-01-14",
+      "status": "not due",
+      "urls": [
+        "/los-angeles-ca/half-marathons",
+        "/los-angeles-ca/half-marathons/february",
+        "/philadelphia-pa/half-marathons",
+        "/state/new-york/half-marathons",
+        "/state/florida/half-marathons"
+      ],
+      "baseline": "Dec 15 distance correction. 55 Web impressions and zero clicks. 29 organic sessions, two registration clicks, no verified sales.",
+      "work": "Evaluate Dec 16–Jan 12 using finalized 28-day data against the prior 28 days."
+    },
+    {
+      "check": "2027-01-15",
+      "status": "not due",
+      "urls": [
+        "/state/tennessee/half-marathons",
+        "/state/colorado/half-marathons",
+        "/state/ohio/half-marathons"
+      ],
+      "baseline": "60 Web impressions, no clicks, 40 organic sessions and three registration clicks.",
+      "work": "Compare Dec 17–Jan 13 with the previous 28 complete days and track the six acquisition events."
+    },
+    {
+      "check": "2027-01-16",
+      "status": "not due",
+      "urls": [
+        "/race-guides/2027/new-york",
+        "/race-guides/2027/florida",
+        "/state/new-york/half-marathons",
+        "/state/florida/half-marathons",
+        "/state/pennsylvania/half-marathons"
+      ],
+      "baseline": "Dec 17 release. Latest available 28 days, 64 impressions and zero Google clicks. GA4 54 organic sessions and four registration clicks.",
+      "work": "Compare Dec 18–Jan 14 with Nov 19–Dec 16 once both reports are complete."
+    },
+    {
+      "check": "2027-01-17",
+      "status": "waiting for complete windows",
+      "urls": [
+        "/races/twilight-red-rock-1-2-marathon-10k-and-5k-las-vegas-nv",
+        "/races/red-rock-canyon-marathon-1-2-and-5k-las-vegas-nv",
+        "/races/valley-of-fire-marathon-1-2-marathon-10k-and-5k-overton-nv",
+        "/race-guides/2027/nevada",
+        "/state/nevada/half-marathons",
+        "/las-vegas-nv/half-marathons",
+        "/las-vegas-nv/marathons"
+      ],
+      "baseline": "28-day GSC 65 impressions and zero clicks. GA4 71 organic sessions and four registration clicks.",
+      "work": "Evaluate Dec 19–Jan 15 against Nov 20–Dec 17 after finalization. No sale attribution without evidence."
+    }
+  ]
+}
