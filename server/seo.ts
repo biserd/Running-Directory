@@ -1,11 +1,44 @@
 import type { Express } from "express";
+import { and, eq, gte, lt, sql } from "drizzle-orm";
+import { races as raceTable, type Race } from "@shared/schema";
+import { db } from "./db";
 import { storage } from "./storage";
 import { RACE_GUIDES, RACE_GUIDES_HREF, canIndexRaceGuide, raceGuideHref } from "@shared/race-guides";
-import { MIN_MONTH_RACES, monthCalendarHref } from "@shared/race-program";
+import { MIN_MONTH_RACES, hasRaceListingValue, monthCalendarHref } from "@shared/race-program";
 import { loadAllGuideRaces } from "./race-guides";
 
 const SITEMAP_MAX = 45000;
 const BASE_URL = "https://running.services";
+
+// Match the four-day edition window used by the calendar importer. A second
+// start can keep the detail page live, but must not inflate month archives.
+const EXTRA_RACE_DAYS = 3;
+
+export function isRaceDetailIndexable(race: Race, today = new Date().toISOString().slice(0, 10)) {
+  if (!race.isActive || !hasRaceListingValue(race)) return false;
+  if (race.date >= today) return true;
+  const program = race.raceProgram;
+  if (!Array.isArray(program?.options) || program.status === "cancelled" || program.status === "postponed") return false;
+  const lastDay = Date.parse(race.date) + EXTRA_RACE_DAYS * 86400000;
+  return program.options.some(option =>
+    option && option.format !== "virtual" && option.date >= today &&
+    /^\d{4}-\d{2}-\d{2}$/.test(option.date) && Date.parse(option.date) <= lastDay &&
+    new Date(option.date).toISOString().slice(0, 10) === option.date
+  );
+}
+
+async function continuingRaces(today: string) {
+  const from = new Date(Date.parse(today) - EXTRA_RACE_DAYS * 86400000).toISOString().slice(0, 10);
+  // Only read programs from the last few days with a remaining event.
+  const candidates = await db.select().from(raceTable).where(and(
+    eq(raceTable.isActive, true), gte(raceTable.date, from), lt(raceTable.date, today),
+    sql`exists (
+      select 1 from json_each(case when json_valid(${raceTable.raceProgram}) then ${raceTable.raceProgram} end, '$.options') o
+      where case when o.type = 'object' then json_extract(o.value, '$.date') end >= ${today}
+    )`,
+  )).orderBy(raceTable.date, raceTable.id);
+  return candidates.filter(race => isRaceDetailIndexable(race, today));
+}
 
 function toISODate(d: Date | string | null | undefined): string {
   if (!d) return new Date().toISOString().split("T")[0];
@@ -116,7 +149,11 @@ ${sitemaps.map(s => `  <sitemap><loc>${BASE_URL}${s}</loc></sitemap>`).join("\n"
 
   app.get("/sitemap-races.xml", async (_req, res) => {
     try {
-      const races = await storage.getRaceSitemapEntries(SITEMAP_MAX);
+      const today = new Date().toISOString().slice(0, 10);
+      const [races, continuing] = await Promise.all([
+        storage.getRaceSitemapEntries(SITEMAP_MAX),
+        continuingRaces(today),
+      ]);
       const counts = new Map<string, number>();
       for (const race of races) {
         const month = race.date.slice(0,7);
@@ -124,7 +161,8 @@ ${sitemaps.map(s => `  <sitemap><loc>${BASE_URL}${s}</loc></sitemap>`).join("\n"
       }
       const entries = [...counts].filter(([,n]) => n >= MIN_MONTH_RACES)
         .map(([month]) => urlEntry(monthCalendarHref(month), { changefreq: "daily", priority: "0.8" }));
-      entries.push(...races.map(r =>
+      const details = [...continuing, ...races].slice(0, SITEMAP_MAX);
+      entries.push(...details.map(r =>
         urlEntry(`/races/${encodeURIComponent(r.slug)}`, {
           changefreq: "weekly",
           priority: "0.7",

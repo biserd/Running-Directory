@@ -1,5 +1,6 @@
 import { QueryClient } from "@tanstack/react-query";
 import { storage } from "./storage";
+import { isRaceDetailIndexable } from "./seo";
 import type { PageMeta } from "../client/src/entry-server";
 import { getStateName } from "@shared/states";
 import { DISTANCE_SLUG_TO_LABEL, isValidDistanceSlug, isValidMonthSlug, MONTH_NAMES as METRO_MONTH_NAMES, MONTH_SLUG_TO_NUM, buildMetroSlug, NYC_FIVE_K_CALENDAR, regionalRaceCalendar } from "@shared/metro";
@@ -13,7 +14,7 @@ import { canIndexRaceGuide, getRaceGuide, RACE_GUIDES, RACE_GUIDES_HREF, RACE_GU
 import { loadGuideRaces } from "./race-guides";
 import { eventOffers } from "@shared/offering";
 import { editionName, organizerExcerpt, planningSummary, raceHead } from "@shared/race-content";
-import { MIN_MONTH_RACES, hasRaceListingValue, publishedRaceDistance, raceEventStartDate, stateRaceCalendarHref, RACE_CALENDAR_PAGE_SIZE } from "@shared/race-program";
+import { MIN_MONTH_RACES, publishedRaceDistance, raceEventStartDate, stateRaceCalendarHref, RACE_CALENDAR_PAGE_SIZE } from "@shared/race-program";
 
 type PrefetchFn = (queryClient: QueryClient, params: Record<string, string>) => Promise<PageMeta>;
 
@@ -297,7 +298,7 @@ const prefetchRaceDetail: PrefetchFn = async (qc, params) => {
     const related = await storage.getRelatedRaces(race).catch(() => []);
     qc.setQueryData(["/api/races", slug, "similar"], related);
     const canonicalUrl = `https://running.services/races/${encodeURIComponent(slug)}`;
-    const indexable = race.isActive && race.date >= new Date().toISOString().slice(0, 10) && hasRaceListingValue(race);
+    const indexable = isRaceDetailIndexable(race);
     const venue = race.raceProgram?.venue;
     const head = raceHead(race);
     const description = [planningSummary(race), organizerExcerpt(race)].filter(Boolean).join(" ");
