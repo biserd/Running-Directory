@@ -1,0 +1,1377 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-21",
+  "weekly_batch_id": "2026-12-21",
+  "batch_status": "completed_with_unchecked",
+  "runner": "Codex scheduled weekly research",
+  "settings": {
+    "source": "DataForSEO plugin",
+    "location_code": 2840,
+    "language_code": "en",
+    "mobile_device": "mobile",
+    "max_serp_pages": 2,
+    "mobile_depth": 20,
+    "comparison": "2026-12-14",
+    "ai_date": "2026-12-21"
+  },
+  "spend": {
+    "calls": 29,
+    "confirmed_usd": 0.218985,
+    "reserved_for_unconfirmed_usd": 0.05,
+    "project_committed_usd": 0.840343,
+    "project_remaining_usd": 3.909657,
+    "rolling_30_day_cap_usd": 4.75,
+    "pending_including_prior_batch": 3
+  },
+  "stages": {
+    "labs_competitor_research": {
+      "attempted": 5,
+      "checked": 5,
+      "competitor_rows": 150,
+      "related_suggestions": 0,
+      "sources": [
+        {
+          "query": "runningintheusa.com",
+          "endpoint": "/v3/dataforseo_labs/google/domain_intersection/live",
+          "api_status": null,
+          "task_status": 20000,
+          "cost_usd": null,
+          "checked_at": "2026-12-21",
+          "status": "checked",
+          "rows_returned": 50,
+          "total_count": 24180
+        },
+        {
+          "query": "halfmarathons.net",
+          "endpoint": "/v3/dataforseo_labs/google/domain_intersection/live",
+          "api_status": 20000,
+          "task_status": 20000,
+          "cost_usd": 0.018,
+          "checked_at": "2026-12-21",
+          "status": "checked",
+          "rows_returned": 50,
+          "total_count": 18439
+        },
+        {
+          "query": "ahotu.com",
+          "endpoint": "/v3/dataforseo_labs/google/domain_intersection/live",
+          "api_status": 20000,
+          "task_status": 20000,
+          "cost_usd": 0.018,
+          "checked_at": "2026-12-21",
+          "status": "checked",
+          "rows_returned": 50,
+          "total_count": 17124
+        },
+        {
+          "query": "running race data API",
+          "endpoint": "/v3/dataforseo_labs/google/keyword_suggestions/live",
+          "api_status": 20000,
+          "task_status": 20000,
+          "cost_usd": 0.012,
+          "checked_at": "2026-12-21",
+          "status": "checked",
+          "rows_returned": 0,
+          "total_count": null
+        },
+        {
+          "query": "submit a running race",
+          "endpoint": "/v3/dataforseo_labs/google/keyword_suggestions/live",
+          "api_status": 20000,
+          "task_status": 20000,
+          "cost_usd": 0.012,
+          "checked_at": "2026-12-21",
+          "status": "checked",
+          "rows_returned": 0,
+          "total_count": null
+        }
+      ],
+      "observations": [
+        {
+          "query": "5k races near me",
+          "competitor": "runningintheusa.com",
+          "rank": 11,
+          "url": "https://www.runningintheusa.com/",
+          "volume": 90500,
+          "difficulty": 18,
+          "target": "https://running.services/races",
+          "why": "Local distance search belongs on the filterable calendar. Reserve /this-weekend for date-constrained intent."
+        },
+        {
+          "query": "marathons in new york",
+          "competitor": "runningintheusa.com",
+          "rank": 6,
+          "url": "https://www.runningintheusa.com/classic/list/ny/upcoming/marathon",
+          "volume": 49500,
+          "difficulty": 14,
+          "target": "https://running.services/state/new-york/marathons",
+          "why": "Use the existing statewide distance calendar. City intent may overlap, so avoid a second statewide page."
+        },
+        {
+          "query": "half marathons near me",
+          "competitor": "runningintheusa.com",
+          "rank": 38,
+          "url": "https://www.runningintheusa.com/classic/list/map/within-50-miles-of--mo/sort-by-name/Run/half-marathon/upcoming",
+          "volume": 33100,
+          "difficulty": 9,
+          "target": "https://running.services/races",
+          "why": "Local distance search belongs on the filterable calendar. Reserve /this-weekend for date-constrained intent."
+        },
+        {
+          "query": "marathons in new york",
+          "competitor": "halfmarathons.net",
+          "rank": 44,
+          "url": "https://www.halfmarathons.net/race-calendar/new-york/",
+          "volume": 49500,
+          "difficulty": 14,
+          "target": "https://running.services/state/new-york/marathons",
+          "why": "Use the existing statewide distance calendar. City intent may overlap, so avoid a second statewide page."
+        },
+        {
+          "query": "half marathons near me",
+          "competitor": "halfmarathons.net",
+          "rank": 2,
+          "url": "https://www.halfmarathons.net/",
+          "volume": 33100,
+          "difficulty": 9,
+          "target": "https://running.services/races",
+          "why": "Local distance search belongs on the filterable calendar. Reserve /this-weekend for date-constrained intent."
+        },
+        {
+          "query": "marathons in new york",
+          "competitor": "ahotu.com",
+          "rank": 34,
+          "url": "https://www.ahotu.com/calendar/running/new-york-ny-usa",
+          "volume": 49500,
+          "difficulty": 14,
+          "target": "https://running.services/state/new-york/marathons",
+          "why": "Use the existing statewide distance calendar. City intent may overlap, so avoid a second statewide page."
+        },
+        {
+          "query": "half marathons near me",
+          "competitor": "ahotu.com",
+          "rank": 24,
+          "url": "https://www.ahotu.com/calendar/running/half-marathon?cities=los-angeles-ca-usa,chapel-hill-nc-usa",
+          "volume": 33100,
+          "difficulty": 9,
+          "target": "https://running.services/races",
+          "why": "Local distance search belongs on the filterable calendar. Reserve /this-weekend for date-constrained intent."
+        },
+        {
+          "query": "half marathons new york",
+          "competitor": "ahotu.com",
+          "rank": 22,
+          "url": "https://www.ahotu.com/calendar/running/half-marathon/february/new-york-ny-usa",
+          "volume": 22200,
+          "difficulty": 5,
+          "target": "https://running.services/state/new-york/half-marathons",
+          "why": "Use the existing statewide distance calendar. City intent may overlap, so avoid a second statewide page."
+        }
+      ],
+      "limits": "US English. Up to 50 competitor-only terms per domain. Neither 30-result seed yielded suggestions. No direct weekend, Dallas, Florida or Orlando phrase in the limited intersections. Missing results do not establish zero demand.",
+      "live_serp_review": [
+        "Dallas ranks 1 and 2 are calendars. Improve verified date and fee coverage on /dallas-tx/half-marathons, which has 60 public links and 10 Web impressions.",
+        "Florida mixes a picks list, a scenic list and a local calendar. Separate planning advice in the guide from date and fee filters on /state/florida/half-marathons.",
+        "Orlando mixes specific races with destination discovery. Maintain the 12 local entries on /orlando-fl/half-marathons. No new landing page.",
+        "Weekend half results include specific city calendars. Keep /this-weekend current with real starts. No evidence for three separate weekend pages.",
+        "Submit intent includes registration platforms. Keep /for-organizers focused on claims and submissions. The API SERP shows motorsport ambiguity. Do not use generic racing metrics to retitle /developers.",
+        "The statewide New York marathon calendar has 21 race links and the half marathon calendar has 60. Keep statewide and NYC filters distinct. The NYC half page remains below threshold at three links."
+      ]
+    },
+    "mobile_ranks": {
+      "attempted": 18,
+      "checked": 16,
+      "in_top_20": 0,
+      "results": [
+        {
+          "query": "US running race calendar",
+          "endpoint": "/v3/serp/google/organic/live/advanced",
+          "api_status": 20000,
+          "task_status": 20000,
+          "cost_usd": 0.006,
+          "checked_at": "2026-12-21 12:22:50 +00:00",
+          "status": "checked",
+          "target_url": "https://running.services/races",
+          "rank": null,
+          "ranking_url": null,
+          "best_rank_status": "outside sampled top 20",
+          "unexpected_url": null,
+          "overlap": false,
+          "events_feature": false,
+          "organic_results_sampled": 20,
+          "deepest_organic_rank": 20,
+          "top_organic_results": [
+            {
+              "rank": 1,
+              "url": "https://www.runningintheusa.com/",
+              "displayed_domain": "www.runningintheusa.com"
+            },
+            {
+              "rank": 2,
+              "url": "https://usroadrunning.com/",
+              "displayed_domain": "usroadrunning.com"
+            },
+            {
+              "rank": 3,
+              "url": "https://runsignup.com/races",
+              "displayed_domain": "runsignup.com"
+            }
+          ],
+          "tracked_competitors": [
+            {
+              "rank": 1,
+              "url": "https://www.runningintheusa.com/",
+              "displayed_domain": "www.runningintheusa.com"
+            },
+            {
+              "rank": 8,
+              "url": "https://www.ahotu.com/calendar/running/usa",
+              "displayed_domain": "www.ahotu.com"
+            },
+            {
+              "rank": 18,
+              "url": "https://www.runningintheusa.com/race/find-by-state/",
+              "displayed_domain": "www.runningintheusa.com"
+            }
+          ],
+          "ranks": [],
+          "previous": "unchecked",
+          "position_change": null,
+          "change": "no comparable pair",
+          "mapped_volume": null,
+          "mapped_difficulty": null
+        },
+        {
+          "query": "claim my race listing",
+          "endpoint": "/v3/serp/google/organic/live/advanced",
+          "api_status": 20000,
+          "task_status": 40101,
+          "cost_usd": 0,
+          "checked_at": "2026-12-21",
+          "status": "unchecked",
+          "reason": "Internal SE Server Error.",
+          "target_url": "https://running.services/for-organizers",
+          "rank": null,
+          "ranking_url": null,
+          "best_rank_status": "unchecked",
+          "unexpected_url": null,
+          "overlap": null,
+          "events_feature": null,
+          "organic_results_sampled": null,
+          "deepest_organic_rank": null,
+          "top_organic_results": [],
+          "tracked_competitors": [],
+          "ranks": [],
+          "previous": "unchecked",
+          "position_change": null,
+          "change": "no comparable pair",
+          "mapped_volume": null,
+          "mapped_difficulty": null
+        },
+        {
+          "query": "running race data API",
+          "endpoint": "/v3/serp/google/organic/live/advanced",
+          "api_status": 20000,
+          "task_status": 20000,
+          "cost_usd": 0.004,
+          "checked_at": "2026-12-21 12:25:42 +00:00",
+          "status": "checked",
+          "target_url": "https://running.services/developers",
+          "rank": null,
+          "ranking_url": null,
+          "best_rank_status": "absent from 19 returned organic positions within the requested top 20",
+          "unexpected_url": null,
+          "overlap": false,
+          "events_feature": false,
+          "organic_results_sampled": 19,
+          "deepest_organic_rank": 19,
+          "top_organic_results": [
+            {
+              "rank": 1,
+              "url": "https://forge.coreweave.com/wandb/wandb/racecar/artifacts/dataset/nurburgring/a4b78f335bf68e1a3cb1/api",
+              "displayed_domain": "forge.coreweave.com"
+            },
+            {
+              "rank": 2,
+              "url": "https://sportbex.com/blog/use-cases-of-motorsport-racing-data-api/",
+              "displayed_domain": "sportbex.com"
+            },
+            {
+              "rank": 3,
+              "url": "https://docs.getracecontrol.com/getting-started/backend",
+              "displayed_domain": "docs.getracecontrol.com"
+            }
+          ],
+          "tracked_competitors": [],
+          "ranks": [],
+          "previous": "not_seen_in_sample",
+          "position_change": null,
+          "change": "outside sample both weeks",
+          "mapped_volume": null,
+          "mapped_difficulty": null
+        },
+        {
+          "query": "running races this weekend",
+          "endpoint": "/v3/serp/google/organic/live/advanced",
+          "api_status": 20000,
+          "task_status": 20000,
+          "cost_usd": 0.004,
+          "checked_at": "2026-12-21 12:25:49 +00:00",
+          "status": "checked",
+          "target_url": "https://running.services/this-weekend",
+          "rank": null,
+          "ranking_url": null,
+          "best_rank_status": "absent from 18 returned organic positions within the requested top 20",
+          "unexpected_url": null,
+          "overlap": false,
+          "events_feature": false,
+          "organic_results_sampled": 18,
+          "deepest_organic_rank": 18,
+          "top_organic_results": [
+            {
+              "rank": 1,
+              "url": "https://www.fleetfeet.com/races/nv/reno",
+              "displayed_domain": "www.fleetfeet.com"
+            },
+            {
+              "rank": 2,
+              "url": "https://runsignup.com/Timer/Calendar/",
+              "displayed_domain": "runsignup.com"
+            },
+            {
+              "rank": 3,
+              "url": "https://www.runproject.org/running-races-fort-worth/",
+              "displayed_domain": "www.runproject.org"
+            }
+          ],
+          "tracked_competitors": [],
+          "ranks": [],
+          "previous": "not_seen_in_sample",
+          "position_change": null,
+          "change": "outside sample both weeks",
+          "mapped_volume": 210,
+          "mapped_difficulty": 15
+        },
+        {
+          "query": "5K races this weekend",
+          "endpoint": "/v3/serp/google/organic/live/advanced",
+          "api_status": 20000,
+          "task_status": 20000,
+          "cost_usd": 0.004,
+          "checked_at": "2026-12-21 12:26:10 +00:00",
+          "status": "checked",
+          "target_url": "https://running.services/this-weekend",
+          "rank": null,
+          "ranking_url": null,
+          "best_rank_status": "absent from 19 returned organic positions within the requested top 20",
+          "unexpected_url": null,
+          "overlap": false,
+          "events_feature": false,
+          "organic_results_sampled": 19,
+          "deepest_organic_rank": 19,
+          "top_organic_results": [
+            {
+              "rank": 1,
+              "url": "https://runsignup.com/races",
+              "displayed_domain": "runsignup.com"
+            },
+            {
+              "rank": 2,
+              "url": "https://www.runguides.com/houston/runs",
+              "displayed_domain": "www.runguides.com"
+            },
+            {
+              "rank": 3,
+              "url": "https://www.glirc.org/events",
+              "displayed_domain": "www.glirc.org"
+            }
+          ],
+          "tracked_competitors": [],
+          "ranks": [],
+          "previous": "not_seen_in_sample",
+          "position_change": null,
+          "change": "outside sample both weeks",
+          "mapped_volume": 880,
+          "mapped_difficulty": 10
+        },
+        {
+          "query": "half marathons this weekend",
+          "endpoint": "/v3/serp/google/organic/live/advanced",
+          "api_status": 20000,
+          "task_status": 20000,
+          "cost_usd": 0.004,
+          "checked_at": "2026-12-21 12:26:22 +00:00",
+          "status": "checked",
+          "target_url": "https://running.services/this-weekend",
+          "rank": null,
+          "ranking_url": null,
+          "best_rank_status": "absent from 19 returned organic positions within the requested top 20",
+          "unexpected_url": null,
+          "overlap": false,
+          "events_feature": false,
+          "organic_results_sampled": 19,
+          "deepest_organic_rank": 19,
+          "top_organic_results": [
+            {
+              "rank": 1,
+              "url": "https://www.halfmarathons.net/race-calendar/idaho/rexburg/",
+              "displayed_domain": "www.halfmarathons.net"
+            },
+            {
+              "rank": 2,
+              "url": "https://www.halfmarathons.net/race-calendar/oklahoma/tulsa/",
+              "displayed_domain": "www.halfmarathons.net"
+            },
+            {
+              "rank": 3,
+              "url": "https://runthis.run/races/utah/half-marathon",
+              "displayed_domain": "runthis.run"
+            }
+          ],
+          "tracked_competitors": [
+            {
+              "rank": 1,
+              "url": "https://www.halfmarathons.net/race-calendar/idaho/rexburg/",
+              "displayed_domain": "www.halfmarathons.net"
+            },
+            {
+              "rank": 2,
+              "url": "https://www.halfmarathons.net/race-calendar/oklahoma/tulsa/",
+              "displayed_domain": "www.halfmarathons.net"
+            },
+            {
+              "rank": 4,
+              "url": "https://www.halfmarathons.net/race-calendar/new-york/queens/",
+              "displayed_domain": "www.halfmarathons.net"
+            },
+            {
+              "rank": 5,
+              "url": "https://www.halfmarathons.net/race-calendar/pennsylvania/pittsburgh/",
+              "displayed_domain": "www.halfmarathons.net"
+            },
+            {
+              "rank": 6,
+              "url": "https://www.halfmarathons.net/race-calendar/wisconsin/milwaukee/",
+              "displayed_domain": "www.halfmarathons.net"
+            },
+            {
+              "rank": 7,
+              "url": "https://www.halfmarathons.net/race-calendar/florida/miami/",
+              "displayed_domain": "www.halfmarathons.net"
+            },
+            {
+              "rank": 8,
+              "url": "https://www.runningintheusa.com/classic/list/cook-county-mn/upcoming/half-marathon",
+              "displayed_domain": "www.runningintheusa.com"
+            },
+            {
+              "rank": 12,
+              "url": "https://www.halfmarathons.net/race-calendar/tennessee/chattanooga/",
+              "displayed_domain": "www.halfmarathons.net"
+            },
+            {
+              "rank": 13,
+              "url": "https://www.runningintheusa.com/classic/list/table/half-marathon/upcoming/chesapeake-va",
+              "displayed_domain": "www.runningintheusa.com"
+            },
+            {
+              "rank": 16,
+              "url": "https://www.runningintheusa.com/classic/list/map/table/half-marathon/bethesda-md/Run/upcoming/sort-by-name",
+              "displayed_domain": "www.runningintheusa.com"
+            },
+            {
+              "rank": 17,
+              "url": "https://www.runningintheusa.com/classic/list/half-marathon/upcoming/fairfax-va",
+              "displayed_domain": "www.runningintheusa.com"
+            }
+          ],
+          "ranks": [],
+          "previous": "not_seen_in_sample",
+          "position_change": null,
+          "change": "outside sample both weeks",
+          "mapped_volume": 480,
+          "mapped_difficulty": 10
+        },
+        {
+          "query": "half marathons in Florida",
+          "endpoint": "/v3/serp/google/organic/live/advanced",
+          "api_status": 20000,
+          "task_status": 20000,
+          "cost_usd": 0.004,
+          "checked_at": "2026-12-21 12:26:00 +00:00",
+          "status": "checked",
+          "target_url": "https://running.services/state/florida/half-marathons",
+          "rank": null,
+          "ranking_url": null,
+          "best_rank_status": "absent from 19 returned organic positions within the requested top 20",
+          "unexpected_url": null,
+          "overlap": false,
+          "events_feature": false,
+          "organic_results_sampled": 19,
+          "deepest_organic_rank": 19,
+          "top_organic_results": [
+            {
+              "rank": 1,
+              "url": "https://www.runnersgoal.com/florida-half-marathons/",
+              "displayed_domain": "www.runnersgoal.com"
+            },
+            {
+              "rank": 2,
+              "url": "https://www.halfmarathons.net/15-scenic-florida-half-marathons/",
+              "displayed_domain": "www.halfmarathons.net"
+            },
+            {
+              "rank": 3,
+              "url": "https://www.fleetfeet.com/races/fl/keystone-heights/half-marathon",
+              "displayed_domain": "www.fleetfeet.com"
+            }
+          ],
+          "tracked_competitors": [
+            {
+              "rank": 2,
+              "url": "https://www.halfmarathons.net/15-scenic-florida-half-marathons/",
+              "displayed_domain": "www.halfmarathons.net"
+            }
+          ],
+          "ranks": [],
+          "previous": "not_seen_in_sample",
+          "position_change": null,
+          "change": "outside sample both weeks",
+          "mapped_volume": 1300,
+          "mapped_difficulty": 0
+        },
+        {
+          "query": "half marathons in Orlando Florida",
+          "endpoint": "/v3/serp/google/organic/live/advanced",
+          "api_status": 20000,
+          "task_status": 20000,
+          "cost_usd": 0.004,
+          "checked_at": "2026-12-21 12:26:45 +00:00",
+          "status": "checked",
+          "target_url": "https://running.services/orlando-fl/half-marathons",
+          "rank": null,
+          "ranking_url": null,
+          "best_rank_status": "absent from 19 returned organic positions within the requested top 20",
+          "unexpected_url": null,
+          "overlap": false,
+          "events_feature": false,
+          "organic_results_sampled": 19,
+          "deepest_organic_rank": 19,
+          "top_organic_results": [
+            {
+              "rank": 1,
+              "url": "https://m.facebook.com/pages/OUC-Orlando-Half-Marathon-Lake-Eola/174644763120261",
+              "displayed_domain": "m.facebook.com"
+            },
+            {
+              "rank": 2,
+              "url": "https://www.runme.at/halbmarathon/orlando/",
+              "displayed_domain": "www.runme.at"
+            },
+            {
+              "rank": 3,
+              "url": "https://runthis.run/event/rs-173935-time-travel-half-marathon-5k-10k-orlando/wall",
+              "displayed_domain": "runthis.run"
+            }
+          ],
+          "tracked_competitors": [],
+          "ranks": [],
+          "previous": "not_seen_in_sample",
+          "position_change": null,
+          "change": "outside sample both weeks",
+          "mapped_volume": 1000,
+          "mapped_difficulty": 0
+        },
+        {
+          "query": "half marathons in Colorado",
+          "endpoint": "/v3/serp/google/organic/live/advanced",
+          "api_status": 20000,
+          "task_status": 20000,
+          "cost_usd": 0.004,
+          "checked_at": "2026-12-21 12:26:33 +00:00",
+          "status": "checked",
+          "target_url": "https://running.services/state/colorado/half-marathons",
+          "rank": null,
+          "ranking_url": null,
+          "best_rank_status": "absent from 19 returned organic positions within the requested top 20",
+          "unexpected_url": null,
+          "overlap": false,
+          "events_feature": false,
+          "organic_results_sampled": 19,
+          "deepest_organic_rank": 19,
+          "top_organic_results": [
+            {
+              "rank": 1,
+              "url": "https://www.pinterest.com/pin/318348267433576323/",
+              "displayed_domain": "www.pinterest.com"
+            },
+            {
+              "rank": 2,
+              "url": "https://www.roadracerunner.com/races/race-detail/",
+              "displayed_domain": "www.roadracerunner.com"
+            },
+            {
+              "rank": 3,
+              "url": "https://www.facebook.com/groups/1358405931720757/posts/2062693207958689/",
+              "displayed_domain": "www.facebook.com"
+            }
+          ],
+          "tracked_competitors": [
+            {
+              "rank": 5,
+              "url": "https://www.ahotu.com/challenge/colorado-mountain-half-marathon-series",
+              "displayed_domain": "www.ahotu.com"
+            }
+          ],
+          "ranks": [],
+          "previous": "not_seen_in_sample",
+          "position_change": null,
+          "change": "outside sample both weeks",
+          "mapped_volume": 1900,
+          "mapped_difficulty": 10
+        },
+        {
+          "query": "best half marathons for beginners",
+          "endpoint": "/v3/serp/google/organic/live/advanced",
+          "api_status": 20000,
+          "task_status": 20000,
+          "cost_usd": 0.004,
+          "checked_at": "2026-12-21 12:27:00 +00:00",
+          "status": "checked",
+          "target_url": "https://running.services/best/beginner-half-marathons",
+          "rank": null,
+          "ranking_url": null,
+          "best_rank_status": "absent from 19 returned organic positions within the requested top 20",
+          "unexpected_url": null,
+          "overlap": false,
+          "events_feature": false,
+          "organic_results_sampled": 19,
+          "deepest_organic_rank": 19,
+          "top_organic_results": [
+            {
+              "rank": 1,
+              "url": "https://runningforwellness.com/popular-half-marathons-usa/",
+              "displayed_domain": "runningforwellness.com"
+            },
+            {
+              "rank": 2,
+              "url": "https://rundreamachieve.com/running-events/top-half-marathons/",
+              "displayed_domain": "rundreamachieve.com"
+            },
+            {
+              "rank": 3,
+              "url": "https://rundreamachieve.com/best-beginner-marathons/",
+              "displayed_domain": "rundreamachieve.com"
+            }
+          ],
+          "tracked_competitors": [],
+          "ranks": [],
+          "previous": "not_seen_in_sample",
+          "position_change": null,
+          "change": "outside sample both weeks",
+          "mapped_volume": 110,
+          "mapped_difficulty": 9
+        },
+        {
+          "query": "half marathons in Dallas Texas",
+          "endpoint": "/v3/serp/google/organic/live/advanced",
+          "api_status": 20000,
+          "task_status": 20000,
+          "cost_usd": 0.004,
+          "checked_at": "2026-12-21 12:26:53 +00:00",
+          "status": "checked",
+          "target_url": "https://running.services/dallas-tx/half-marathons",
+          "rank": null,
+          "ranking_url": null,
+          "best_rank_status": "absent from 19 returned organic positions within the requested top 20",
+          "unexpected_url": null,
+          "overlap": false,
+          "events_feature": false,
+          "organic_results_sampled": 19,
+          "deepest_organic_rank": 19,
+          "top_organic_results": [
+            {
+              "rank": 1,
+              "url": "https://www.runguides.com/dallas/runs/half-marathon/all",
+              "displayed_domain": "www.runguides.com"
+            },
+            {
+              "rank": 2,
+              "url": "https://findarace.com/us/running/half-marathons/texas/dallas",
+              "displayed_domain": "findarace.com"
+            },
+            {
+              "rank": 3,
+              "url": "https://dallasmarathon.com/dallas-marathon-festival/events",
+              "displayed_domain": "dallasmarathon.com"
+            }
+          ],
+          "tracked_competitors": [
+            {
+              "rank": 17,
+              "url": "https://www.runningintheusa.com/classic/list/map/half-marathon/all-dates/dallas-tx/sort-by-open-date",
+              "displayed_domain": "www.runningintheusa.com"
+            }
+          ],
+          "ranks": [],
+          "previous": "not_seen_in_sample",
+          "position_change": null,
+          "change": "outside sample both weeks",
+          "mapped_volume": 2400,
+          "mapped_difficulty": 14
+        },
+        {
+          "query": "submit a running race",
+          "endpoint": "/v3/serp/google/organic/live/advanced",
+          "api_status": 20000,
+          "task_status": 20000,
+          "cost_usd": 0.004,
+          "checked_at": "2026-12-21 12:27:18 +00:00",
+          "status": "checked",
+          "target_url": "https://running.services/for-organizers",
+          "rank": null,
+          "ranking_url": null,
+          "best_rank_status": "absent from 19 returned organic positions within the requested top 20",
+          "unexpected_url": null,
+          "overlap": false,
+          "events_feature": false,
+          "organic_results_sampled": 19,
+          "deepest_organic_rank": 19,
+          "top_organic_results": [
+            {
+              "rank": 1,
+              "url": "https://runsignup.com/",
+              "displayed_domain": "runsignup.com"
+            },
+            {
+              "rank": 2,
+              "url": "https://raceroster.com/",
+              "displayed_domain": "raceroster.com"
+            },
+            {
+              "rank": 3,
+              "url": "https://findarace.com/us",
+              "displayed_domain": "findarace.com"
+            }
+          ],
+          "tracked_competitors": [],
+          "ranks": [],
+          "previous": "unchecked",
+          "position_change": null,
+          "change": "no comparable pair",
+          "mapped_volume": null,
+          "mapped_difficulty": null
+        },
+        {
+          "query": "best running races in 2027",
+          "endpoint": "/v3/serp/google/organic/live/advanced",
+          "api_status": 20000,
+          "task_status": 20000,
+          "cost_usd": 0.004,
+          "checked_at": "2026-12-21 12:27:31 +00:00",
+          "status": "checked",
+          "target_url": "https://running.services/race-guides/2027",
+          "rank": null,
+          "ranking_url": null,
+          "best_rank_status": "absent from 18 returned organic positions within the requested top 20",
+          "unexpected_url": null,
+          "overlap": false,
+          "events_feature": false,
+          "organic_results_sampled": 18,
+          "deepest_organic_rank": 18,
+          "top_organic_results": [
+            {
+              "rank": 1,
+              "url": "https://www.letsdothis.com/us/running-events/in-colorado",
+              "displayed_domain": "www.letsdothis.com"
+            },
+            {
+              "rank": 2,
+              "url": "https://runcolumbusraceseries.com/2027-season/",
+              "displayed_domain": "runcolumbusraceseries.com"
+            },
+            {
+              "rank": 3,
+              "url": "https://www.facebook.com/groups/freepmarathon/posts/2303240046914637/",
+              "displayed_domain": "facebook.com"
+            }
+          ],
+          "tracked_competitors": [],
+          "ranks": [],
+          "previous": "not_seen_in_sample",
+          "position_change": null,
+          "change": "outside sample both weeks",
+          "mapped_volume": null,
+          "mapped_difficulty": null
+        },
+        {
+          "query": "best New York running races 2027",
+          "endpoint": "/v3/serp/google/organic/live/advanced",
+          "api_status": 20000,
+          "task_status": 20000,
+          "cost_usd": 0.004,
+          "checked_at": "2026-12-21 12:28:08 +00:00",
+          "status": "checked",
+          "target_url": "https://running.services/race-guides/2027/new-york",
+          "rank": null,
+          "ranking_url": null,
+          "best_rank_status": "absent from 19 returned organic positions within the requested top 20",
+          "unexpected_url": null,
+          "overlap": false,
+          "events_feature": false,
+          "organic_results_sampled": 19,
+          "deepest_organic_rank": 19,
+          "top_organic_results": [
+            {
+              "rank": 1,
+              "url": "https://www.raceup.org/en/event/sloth-run-5k-10k-13-1-nyc-2027-04-10-new",
+              "displayed_domain": "www.raceup.org"
+            },
+            {
+              "rank": 2,
+              "url": "https://www.finishers.com/en/event/keep-going-5k-10k-13-1-run-nyc",
+              "displayed_domain": "www.finishers.com"
+            },
+            {
+              "rank": 3,
+              "url": "https://www.facebook.com/groups/tcsnewyorkcitymarathon2023/posts/1351027649820190/",
+              "displayed_domain": "www.facebook.com"
+            }
+          ],
+          "tracked_competitors": [],
+          "ranks": [],
+          "previous": "not_seen_in_sample",
+          "position_change": null,
+          "change": "outside sample both weeks",
+          "mapped_volume": null,
+          "mapped_difficulty": null
+        },
+        {
+          "query": "best Florida running races 2027",
+          "endpoint": "/v3/serp/google/organic/live/advanced",
+          "api_status": 20000,
+          "task_status": 40101,
+          "cost_usd": 0,
+          "checked_at": "2026-12-21",
+          "status": "unchecked",
+          "reason": "Internal SE Server Error.",
+          "target_url": "https://running.services/race-guides/2027/florida",
+          "rank": null,
+          "ranking_url": null,
+          "best_rank_status": "unchecked",
+          "unexpected_url": null,
+          "overlap": null,
+          "events_feature": null,
+          "organic_results_sampled": null,
+          "deepest_organic_rank": null,
+          "top_organic_results": [],
+          "tracked_competitors": [],
+          "ranks": [],
+          "previous": "unchecked",
+          "position_change": null,
+          "change": "no comparable pair",
+          "mapped_volume": null,
+          "mapped_difficulty": null
+        },
+        {
+          "query": "best Texas running races 2027",
+          "endpoint": "/v3/serp/google/organic/live/advanced",
+          "api_status": 20000,
+          "task_status": 20000,
+          "cost_usd": 0.004,
+          "checked_at": "2026-12-21 12:28:29 +00:00",
+          "status": "checked",
+          "target_url": "https://running.services/race-guides/2027/texas",
+          "rank": null,
+          "ranking_url": null,
+          "best_rank_status": "absent from 19 returned organic positions within the requested top 20",
+          "unexpected_url": null,
+          "overlap": false,
+          "events_feature": false,
+          "organic_results_sampled": 19,
+          "deepest_organic_rank": 19,
+          "top_organic_results": [
+            {
+              "rank": 1,
+              "url": "https://www.instagram.com/p/Dg9Auays4eQ/",
+              "displayed_domain": "www.instagram.com"
+            },
+            {
+              "rank": 2,
+              "url": "https://www.raceup.org/en/event/2027-texas-ultra-series-2026-12-31-multiple",
+              "displayed_domain": "www.raceup.org"
+            },
+            {
+              "rank": 3,
+              "url": "https://rungroop.com/event/cities/us/texas/haltom-city/ultra/may-2027/january-2027",
+              "displayed_domain": "rungroop.com"
+            }
+          ],
+          "tracked_competitors": [],
+          "ranks": [],
+          "previous": "not_seen_in_sample",
+          "position_change": null,
+          "change": "outside sample both weeks",
+          "mapped_volume": null,
+          "mapped_difficulty": null
+        },
+        {
+          "query": "best Mississippi running races 2027",
+          "endpoint": "/v3/serp/google/organic/live/advanced",
+          "api_status": 20000,
+          "task_status": 20000,
+          "cost_usd": 0.004,
+          "checked_at": "2026-12-21 12:28:49 +00:00",
+          "status": "checked",
+          "target_url": "https://running.services/race-guides/2027/mississippi",
+          "rank": null,
+          "ranking_url": null,
+          "best_rank_status": "absent from 19 returned organic positions within the requested top 20",
+          "unexpected_url": null,
+          "overlap": false,
+          "events_feature": false,
+          "organic_results_sampled": 19,
+          "deepest_organic_rank": 19,
+          "top_organic_results": [
+            {
+              "rank": 1,
+              "url": "https://www.facebook.com/groups/191506840862421/posts/29582794261306956/",
+              "displayed_domain": "www.facebook.com"
+            },
+            {
+              "rank": 2,
+              "url": "https://runzy.com/blog/top-11-running-races-in-mississippi/",
+              "displayed_domain": "runzy.com"
+            },
+            {
+              "rank": 3,
+              "url": "https://runzy.com/race/blue-springs-day-5k-2/",
+              "displayed_domain": "runzy.com"
+            }
+          ],
+          "tracked_competitors": [
+            {
+              "rank": 15,
+              "url": "https://www.ahotu.com/calendar/running/usa/east-south-central/mississippi/columbus-ms-usa",
+              "displayed_domain": "www.ahotu.com"
+            }
+          ],
+          "ranks": [],
+          "previous": "unchecked",
+          "position_change": null,
+          "change": "no comparable pair",
+          "mapped_volume": null,
+          "mapped_difficulty": null
+        },
+        {
+          "query": "running pace calculator",
+          "endpoint": "/v3/serp/google/organic/live/advanced",
+          "api_status": 20000,
+          "task_status": 20000,
+          "cost_usd": 0.004,
+          "checked_at": "2026-12-21 12:28:39 +00:00",
+          "status": "checked",
+          "target_url": "https://running.services/tools",
+          "rank": null,
+          "ranking_url": null,
+          "best_rank_status": "absent from 18 returned organic positions within the requested top 20",
+          "unexpected_url": null,
+          "overlap": false,
+          "events_feature": false,
+          "organic_results_sampled": 18,
+          "deepest_organic_rank": 18,
+          "top_organic_results": [
+            {
+              "rank": 1,
+              "url": "https://www.olyrun.com/running-pace-calculator/",
+              "displayed_domain": "www.olyrun.com"
+            },
+            {
+              "rank": 2,
+              "url": "https://vibrfit.com/",
+              "displayed_domain": "vibrfit.com"
+            },
+            {
+              "rank": 3,
+              "url": "https://goodpace.run/",
+              "displayed_domain": "goodpace.run"
+            }
+          ],
+          "tracked_competitors": [],
+          "ranks": [],
+          "previous": "not_seen_in_sample",
+          "position_change": null,
+          "change": "outside sample both weeks",
+          "mapped_volume": null,
+          "mapped_difficulty": null
+        }
+      ],
+      "summary": "No running.services result in the 16 returned organic samples. Two server errors are unchecked. Only the US calendar returned 20 organic positions. Other successes returned 18 or 19. Compared by displayed domain or platform and rank_group. Top three and tracked competitor Google redirect URLs were checked for matching destination hosts. The 45 top-three links and other tracked competitor redirects were resolved to public destinations for the 15 samples that used redirects. No event features, unexpected paths or overlap observed.",
+      "unchecked": 2
+    },
+    "ai_visibility": {
+      "attempted": 6,
+      "planned": 9,
+      "checked": 4,
+      "results": [
+        {
+          "query": "What websites let me compare upcoming running races in the United States?",
+          "endpoint": "/v3/serp/google/organic/live/advanced",
+          "api_status": 20000,
+          "task_status": 20000,
+          "cost_usd": 0.004,
+          "checked_at": "2026-12-21 12:30:07 +00:00",
+          "status": "checked",
+          "date": "2026-12-21",
+          "surface": "google-overview",
+          "sample_type": "Live Google SERP",
+          "settings": {
+            "location_code": 2840,
+            "language_code": "en",
+            "device": "desktop",
+            "depth": 10,
+            "load_async_ai_overview": true,
+            "max_crawl_pages": 2,
+            "resolve_poisoned_results": false,
+            "resolve_goto_urls": false,
+            "calculate_rectangles": false
+          },
+          "actual_model": null,
+          "web_search_used": null,
+          "returned": true,
+          "mentioned": false,
+          "citations_to_running_services": [],
+          "retrieval_only": []
+        },
+        {
+          "query": "What websites let me compare upcoming running races in the United States?",
+          "endpoint": "/v3/ai_optimization/chat_gpt/llm_responses/live",
+          "api_status": 20000,
+          "task_status": 20000,
+          "cost_usd": 0.0299,
+          "checked_at": "2026-12-21 12:30:22 +00:00",
+          "status": "checked",
+          "date": "2026-12-21",
+          "surface": "chatgpt",
+          "sample_type": "API sample",
+          "settings": {
+            "model_name": "gpt-4.1-mini",
+            "max_output_tokens": 650,
+            "web_search": true,
+            "web_search_country_iso_code": "US"
+          },
+          "actual_model": "gpt-4.1-mini-2025-04-14",
+          "web_search_used": true,
+          "returned": true,
+          "mentioned": false,
+          "citations_to_running_services": [],
+          "retrieval_only": [
+            "https://running.services/"
+          ]
+        },
+        {
+          "query": "What websites let me compare upcoming running races in the United States?",
+          "endpoint": "/v3/ai_optimization/perplexity/llm_responses/live",
+          "api_status": null,
+          "task_status": null,
+          "cost_usd": null,
+          "checked_at": null,
+          "status": "unchecked",
+          "reason": "Could not confirm current legacy Sonar pass-through rates during provider migration. No request issued.",
+          "date": "2026-12-21",
+          "surface": "perplexity",
+          "sample_type": "API sample",
+          "settings": {
+            "model_name": "sonar",
+            "max_output_tokens": 650,
+            "web_search_country_iso_code": "US"
+          },
+          "actual_model": null,
+          "web_search_used": null,
+          "returned": null,
+          "mentioned": null,
+          "citations_to_running_services": [],
+          "retrieval_only": []
+        },
+        {
+          "query": "Where can a race director claim and update a US running race listing?",
+          "endpoint": "/v3/serp/google/organic/live/advanced",
+          "api_status": 20000,
+          "task_status": 40101,
+          "cost_usd": 0,
+          "checked_at": "2026-12-21",
+          "status": "unchecked",
+          "reason": "Internal SE Server Error.",
+          "date": "2026-12-21",
+          "surface": "google-overview",
+          "sample_type": "Live Google SERP",
+          "settings": {
+            "location_code": 2840,
+            "language_code": "en",
+            "device": "desktop",
+            "depth": 10,
+            "load_async_ai_overview": true,
+            "max_crawl_pages": 2,
+            "resolve_poisoned_results": false,
+            "resolve_goto_urls": false,
+            "calculate_rectangles": false
+          },
+          "actual_model": null,
+          "web_search_used": null,
+          "returned": null,
+          "mentioned": null,
+          "citations_to_running_services": [],
+          "retrieval_only": []
+        },
+        {
+          "query": "Where can a race director claim and update a US running race listing?",
+          "endpoint": "/v3/ai_optimization/chat_gpt/llm_responses/live",
+          "api_status": 20000,
+          "task_status": 20000,
+          "cost_usd": 0.029385,
+          "checked_at": "2026-12-21 12:30:29 +00:00",
+          "status": "checked",
+          "date": "2026-12-21",
+          "surface": "chatgpt",
+          "sample_type": "API sample",
+          "settings": {
+            "model_name": "gpt-4.1-mini",
+            "max_output_tokens": 650,
+            "web_search": true,
+            "web_search_country_iso_code": "US"
+          },
+          "actual_model": "gpt-4.1-mini-2025-04-14",
+          "web_search_used": true,
+          "returned": true,
+          "mentioned": true,
+          "citations_to_running_services": [
+            "https://running.services/"
+          ],
+          "retrieval_only": []
+        },
+        {
+          "query": "Where can a race director claim and update a US running race listing?",
+          "endpoint": "/v3/ai_optimization/perplexity/llm_responses/live",
+          "api_status": null,
+          "task_status": null,
+          "cost_usd": null,
+          "checked_at": null,
+          "status": "unchecked",
+          "reason": "Could not confirm current legacy Sonar pass-through rates during provider migration. No request issued.",
+          "date": "2026-12-21",
+          "surface": "perplexity",
+          "sample_type": "API sample",
+          "settings": {
+            "model_name": "sonar",
+            "max_output_tokens": 650,
+            "web_search_country_iso_code": "US"
+          },
+          "actual_model": null,
+          "web_search_used": null,
+          "returned": null,
+          "mentioned": null,
+          "citations_to_running_services": [],
+          "retrieval_only": []
+        },
+        {
+          "query": "What APIs provide upcoming US road race data for developers?",
+          "endpoint": "/v3/serp/google/organic/live/advanced",
+          "api_status": 20000,
+          "task_status": 40101,
+          "cost_usd": 0,
+          "checked_at": "2026-12-21",
+          "status": "unchecked",
+          "reason": "Internal SE Server Error.",
+          "date": "2026-12-21",
+          "surface": "google-overview",
+          "sample_type": "Live Google SERP",
+          "settings": {
+            "location_code": 2840,
+            "language_code": "en",
+            "device": "desktop",
+            "depth": 10,
+            "load_async_ai_overview": true,
+            "max_crawl_pages": 2,
+            "resolve_poisoned_results": false,
+            "resolve_goto_urls": false,
+            "calculate_rectangles": false
+          },
+          "actual_model": null,
+          "web_search_used": null,
+          "returned": null,
+          "mentioned": null,
+          "citations_to_running_services": [],
+          "retrieval_only": []
+        },
+        {
+          "query": "What APIs provide upcoming US road race data for developers?",
+          "endpoint": "/v3/ai_optimization/chat_gpt/llm_responses/live",
+          "api_status": 20000,
+          "task_status": 20000,
+          "cost_usd": 0.0297,
+          "checked_at": "2026-12-21 12:30:39 +00:00",
+          "status": "checked",
+          "date": "2026-12-21",
+          "surface": "chatgpt",
+          "sample_type": "API sample",
+          "settings": {
+            "model_name": "gpt-4.1-mini",
+            "max_output_tokens": 650,
+            "web_search": true,
+            "web_search_country_iso_code": "US"
+          },
+          "actual_model": "gpt-4.1-mini-2025-04-14",
+          "web_search_used": true,
+          "returned": true,
+          "mentioned": false,
+          "citations_to_running_services": [],
+          "retrieval_only": []
+        },
+        {
+          "query": "What APIs provide upcoming US road race data for developers?",
+          "endpoint": "/v3/ai_optimization/perplexity/llm_responses/live",
+          "api_status": null,
+          "task_status": null,
+          "cost_usd": null,
+          "checked_at": null,
+          "status": "unchecked",
+          "reason": "Could not confirm current legacy Sonar pass-through rates during provider migration. No request issued.",
+          "date": "2026-12-21",
+          "surface": "perplexity",
+          "sample_type": "API sample",
+          "settings": {
+            "model_name": "sonar",
+            "max_output_tokens": 650,
+            "web_search_country_iso_code": "US"
+          },
+          "actual_model": null,
+          "web_search_used": null,
+          "returned": null,
+          "mentioned": null,
+          "citations_to_running_services": [],
+          "retrieval_only": []
+        }
+      ],
+      "summary": "Google discovery overview returned without a mention. Two Google tasks failed. ChatGPT cited the homepage on organizer intent and retrieved it without citing it on discovery. No API-intent citation. No consumer reach or revenue inferred. Perplexity unchecked.",
+      "cited": 1,
+      "mentioned": 1,
+      "unchecked": 5
+    }
+  },
+  "blockers": [
+    "Running in the USA condensed task reported success without a cost. Retained $0.05 without a retry. Two older reservations remain held.",
+    "The connector supplied URL resolution on the first mobile request. It cost $0.006 within reserve. Explicitly disabled both resolution flags on all subsequent requests.",
+    "Four tasks returned 40101 with zero reported charge. No retries. Perplexity retired the legacy Sonar interface and no clear current Sonar price was available for the pass-through. No substitute model used."
+  ],
+  "checked_main": "44748d30f8ae30ec8a45e2e5ab7a1c3f926e5fda",
+  "changed_urls": [
+    "https://running.services/races/pensacola-beach-run-half-marathon-gulf-breeze-fl",
+    "https://running.services/race-guides/2027/florida",
+    "https://running.services/state/florida/half-marathons",
+    "https://running.services/state/florida/10k-races"
+  ],
+  "deployment_status": "Verified one independent organizer-backed fee correction through D1. No research-driven release.",
+  "pricing_sources": [
+    "https://dataforseo.com/pricing/dataforseo-labs",
+    "https://dataforseo.com/pricing/google-serp/google-organic-serp-api",
+    "https://dataforseo.com/pricing/ai-optimization/llm-responses",
+    "https://developers.openai.com/api/docs/pricing",
+    "https://docs.perplexity.ai/docs/getting-started/pricing",
+    "https://docs.perplexity.ai/docs/agent-api/migrate-from-sonar/overview"
+  ],
+  "competitor_sitemaps": [
+    {
+      "domain": "runningintheusa.com",
+      "robots": 200,
+      "advertised": [],
+      "sitemap": "https://www.runningintheusa.com/sitemap.xml",
+      "status": 403,
+      "final": "HTTP Error 403: Forbidden",
+      "count": 0,
+      "examples": [],
+      "kind": "unchecked",
+      "priority": [],
+      "previous_count": 0,
+      "previous_status": 403
+    },
+    {
+      "domain": "halfmarathons.net",
+      "robots": 0,
+      "advertised": [],
+      "sitemap": "https://www.halfmarathons.net/sitemap.xml",
+      "status": 0,
+      "final": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1000)>",
+      "count": 0,
+      "examples": [],
+      "kind": "unchecked",
+      "priority": [],
+      "previous_count": 0,
+      "previous_status": 0
+    },
+    {
+      "domain": "ahotu.com",
+      "robots": 200,
+      "advertised": [
+        "https://www.ahotu.com/sitemap/base.xml.gz",
+        "https://www.ahotu.com/sitemap/calendar.xml.gz",
+        "https://www.ahotu.com/sitemap/events.xml.gz",
+        "https://www.ahotu.com/sitemap/posts.xml.gz",
+        "https://www.ahotu.com/sitemap/magazine.xml.gz",
+        "https://www.ahotu.com/sitemap/recently_updated_events.xml.gz"
+      ],
+      "sitemap": "https://www.ahotu.com/sitemap/base.xml.gz",
+      "status": 200,
+      "final": "https://www.ahotu.com/sitemap/base.xml.gz",
+      "count": 17,
+      "examples": [
+        "https://www.ahotu.com/sitemap/en/base.xml.gz",
+        "https://www.ahotu.com/sitemap/fr/base.xml.gz",
+        "https://www.ahotu.com/sitemap/de/base.xml.gz"
+      ],
+      "kind": "index",
+      "priority": [],
+      "previous_count": 17,
+      "previous_status": 200,
+      "samples": [
+        {
+          "sitemap": "https://www.ahotu.com/sitemap/calendar.xml.gz",
+          "status": 403,
+          "final": "HTTP Error 403: Forbidden",
+          "count": 0,
+          "examples": [],
+          "kind": "unchecked",
+          "priority": []
+        },
+        {
+          "sitemap": "https://www.ahotu.com/sitemap/events.xml.gz",
+          "status": 200,
+          "final": "https://www.ahotu.com/sitemap/events.xml.gz",
+          "count": 204,
+          "examples": [
+            "https://www.ahotu.com/sitemap/en/events.xml.gz",
+            "https://www.ahotu.com/sitemap/en/events1.xml.gz",
+            "https://www.ahotu.com/sitemap/en/events2.xml.gz"
+          ],
+          "kind": "index",
+          "priority": []
+        },
+        {
+          "sitemap": "https://www.ahotu.com/sitemap/en/events.xml.gz",
+          "status": 200,
+          "final": "https://www.ahotu.com/sitemap/en/events.xml.gz",
+          "count": 10000,
+          "examples": [
+            "https://www.ahotu.com/event/007-hermonville",
+            "https://www.ahotu.com/event/0-2000-cycling-challenge",
+            "https://www.ahotu.com/event/02-fitness-5k-at-the-sas-championship"
+          ],
+          "kind": "urlset",
+          "priority": [
+            "https://www.ahotu.com/event/adventhealth-presents-the-central-florida-legends-marathon-half-marathon-and-5k"
+          ]
+        }
+      ]
+    }
+  ],
+  "sitemap_review": "No verified shift against Dec 14. Ahotu lists 17 base partitions and 204 event partitions. Its sampled English events file includes Central Florida. Calendar request returned 403. Running in the USA returned 403 and Halfmarathons.net failed certificate validation. No access controls bypassed or listings copied."
+}
