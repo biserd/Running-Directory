@@ -1,0 +1,1427 @@
+{
+  "skill_commit": "11c4f9407d1142301ae1dee2a5370e506c80745a",
+  "skills": [
+    "seo-autopilot",
+    "blog-refresher",
+    "seo-title-optimization"
+  ],
+  "runner": "Codex scheduled daily SEO",
+  "keyword_map": "23 queries and 20 URLs. All mapped URLs present. The weekend and organizer groups intentionally share destinations. No confirmed new conflicting intent. Monthly review Dec 30.",
+  "active_worker_version": "3210c8c2-3374-414a-8fb0-c3a0638ebfcc",
+  "active_worker_traffic_percent": 100,
+  "commit_url": "https://github.com/biserd/Running-Directory/commit/44748d30f8ae30ec8a45e2e5ab7a1c3f926e5fda",
+  "date": "2026-12-23",
+  "triggered_at": "2026-12-23T12:12:52.035Z",
+  "previous_main": "44748d30f8ae30ec8a45e2e5ab7a1c3f926e5fda",
+  "checked_main": "44748d30f8ae30ec8a45e2e5ab7a1c3f926e5fda",
+  "collector": "script/seo_evidence.py with a 12 MB read cap. Two concurrent requests initially, then a single worker with pacing for verification. Legacy AI keys omitted in the collector child. Google data from signed-in Chrome. Local run lock held and no overlapping hosted run found.",
+  "dataforseo": {
+    "weekly_batch_id": "2026-12-21",
+    "record": "runs/2026-12-21-dataforseo-weekly.json",
+    "calls_today": 0,
+    "spend_today_usd": 0,
+    "held_today_usd": 0,
+    "project_committed_usd": 0.840343,
+    "project_remaining_usd": 3.909657,
+    "rolling_30_day_cap_usd": 4.75,
+    "pending_requests": 3,
+    "note": "The Dec 21 Monday batch is complete with recorded gaps. Reused 16 mobile samples and four AI checks. No repeat calls, no qualifying editorial research, and no map review until Dec 30. Previously reserved amounts held.",
+    "next_batch": "2026-12-28",
+    "today_surfaces": {
+      "ChatGPT": "unchecked",
+      "Perplexity": "unchecked",
+      "Google_AI_Overviews": "unchecked"
+    }
+  },
+  "stages": {
+    "seo-autopilot": "Checked production HTML, canonical targets, robots, redirects, inventory and guide links. Confirmed and repaired four local deadlines on one Idaho listing and four Ohio timed entries. Rechecked all 45 intermittent noindex responses at a lower crawl rate and repeated the seven detail checks. Kept shared inventory thresholds. No distinct comparison intent established. Reviewed the Dec 21 weekly samples. All three AI surfaces unchecked today under the weekly cadence.",
+    "blog-refresher": "No eligible query and page pair. The most visible query had two impressions and the top page had 14, both below the 25-impression minimum. No new SERP spend, blog edit or top-three measurement.",
+    "seo-title-optimization": "The complete Web report through Dec 21 had 74 impressions total. No page could reach 100 impressions for a single device, so CTR peer analysis and a title or H1 test were ineligible. No pending tests."
+  },
+  "search_console": {
+    "source": "Signed-in Chrome. sc-domain:running.services, Web. Latest complete report. Page and query totals bound the possible device-specific sample.",
+    "period": {
+      "start": "2026-11-24",
+      "end": "2026-12-21"
+    },
+    "impressions": 74,
+    "clicks": 0,
+    "ctr": 0,
+    "average_position": 78.5,
+    "highest_page_impressions": 14,
+    "highest_reported_query_impressions": 2,
+    "page_rows": 15,
+    "visible_query_rows": 47,
+    "page_impressions": {
+      "/los-angeles-ca/half-marathons": 14,
+      "/dallas-tx/half-marathons": 10,
+      "/new-york-ny/5k-races": 10,
+      "/state/texas/city/austin": 6,
+      "/state/florida/half-marathons": 5,
+      "/state/new-york/half-marathons": 5,
+      "/state/colorado/half-marathons": 5,
+      "/": 4,
+      "/developers": 3,
+      "/philadelphia-pa/half-marathons": 3
+    },
+    "seven_days": {
+      "start": "2026-12-15",
+      "end": "2026-12-21",
+      "clicks": 0,
+      "impressions": 15,
+      "ctr": 0,
+      "average_position": 66.4,
+      "page_impressions": {
+        "/new-york-ny/5k-races": 6,
+        "/dallas-tx/half-marathons": 3,
+        "/race-guides/2027/florida": 2,
+        "/state/new-york/half-marathons": 1,
+        "/philadelphia-pa/half-marathons": 1,
+        "/state/new-york/5k-races": 1,
+        "/state/colorado/half-marathons": 1
+      }
+    },
+    "prior_rolling_28": {
+      "period": {
+        "start": "2026-11-23",
+        "end": "2026-12-20"
+      },
+      "impressions": 73,
+      "clicks": 0,
+      "ctr": 0,
+      "average_position": 79.6
+    },
+    "prior_rolling_7": {
+      "start": "2026-12-14",
+      "end": "2026-12-20",
+      "clicks": 0,
+      "impressions": 19,
+      "ctr": 0,
+      "average_position": 75.8,
+      "page_impressions": {
+        "/new-york-ny/5k-races": 6,
+        "/dallas-tx/half-marathons": 4,
+        "/state/california/half-marathons": 2,
+        "/state/colorado/half-marathons": 2,
+        "/state/new-york/half-marathons": 1,
+        "/race-guides/2027/florida": 1,
+        "/philadelphia-pa/half-marathons": 1,
+        "/state/new-york/5k-races": 1,
+        "/state/texas/city/austin": 1
+      }
+    }
+  },
+  "ga4": {
+    "property": "523756658",
+    "source": "Running.Services in signed-in Chrome, Traffic acquisition and Events. Landing page and session source breakdown filtered to race_registration_click.",
+    "period": {
+      "start": "2026-11-25",
+      "end": "2026-12-22"
+    },
+    "sessions": 12247,
+    "engaged_sessions": 94,
+    "direct_sessions": 12105,
+    "direct_engaged": 27,
+    "organic_search_sessions": 105,
+    "organic_search_engaged_sessions": 65,
+    "organic_search_engagement_rate": 0.619,
+    "organic_average_engagement_seconds": 253,
+    "key_events": 0,
+    "ga4_revenue_usd": 0,
+    "observed_downstream_sales": null,
+    "events": {
+      "race_registration_click": 9,
+      "generate_lead": null,
+      "race_claim_verified": null,
+      "directory_plan": null,
+      "directory_prediction": null,
+      "directory_form": null,
+      "form_start": 2
+    },
+    "event_rows": 11,
+    "seven_days": {
+      "start": "2026-12-16",
+      "end": "2026-12-22",
+      "sessions": 7195,
+      "engaged_sessions": 47,
+      "direct_sessions": 7134,
+      "direct_engaged": 9,
+      "organic_search_sessions": 69,
+      "organic_search_engaged_sessions": 38,
+      "organic_search_engagement_rate": 0.5507,
+      "organic_average_engagement_seconds": 351,
+      "events": {
+        "race_registration_click": 6,
+        "generate_lead": null,
+        "race_claim_verified": null,
+        "directory_plan": null,
+        "directory_prediction": null,
+        "directory_form": null,
+        "form_start": 1
+      },
+      "event_rows": 8,
+      "ga4_revenue_usd": 0,
+      "session_source_medium": {
+        "bing / organic": 63,
+        "yahoo / organic": 4,
+        "duckduckgo / organic": 1,
+        "(direct) / (none)": 7134,
+        "mx.search.yahoo.com / referral": 1
+      },
+      "source_note": "Selected visible rows only. Organic total uses the channel report. Direct traffic has very low engagement. GA4 alone cannot distinguish automation from people.",
+      "registration_clicks_by_source": {
+        "bing / organic": 4,
+        "yahoo / organic": 1,
+        "(direct) / (none)": 1
+      },
+      "selected_landings": [
+        {
+          "source": "bing / organic",
+          "path": "/races/resolution-5k-10k-fort-lauderdale-fl",
+          "sessions": 42,
+          "engaged": 21,
+          "race_registration_click": 2
+        },
+        {
+          "source": "bing / organic",
+          "path": "/race-guides/2027/florida",
+          "sessions": 4,
+          "engaged": 4,
+          "race_registration_click": 0
+        },
+        {
+          "source": "(direct) / (none)",
+          "path": "/race-guides/2027/missouri",
+          "sessions": 3,
+          "engaged": 1,
+          "race_registration_click": 1
+        }
+      ]
+    },
+    "prior_rolling_28": {
+      "period": {
+        "start": "2026-11-24",
+        "end": "2026-12-21"
+      },
+      "sessions": 12823,
+      "organic_search_sessions": 96,
+      "organic_search_engaged_sessions": 59,
+      "direct_sessions": 12685,
+      "events": {
+        "race_registration_click": 6,
+        "generate_lead": null,
+        "race_claim_verified": null,
+        "directory_plan": null,
+        "directory_prediction": null,
+        "directory_form": null,
+        "form_start": 2
+      }
+    },
+    "prior_rolling_7": {
+      "start": "2026-12-15",
+      "end": "2026-12-21",
+      "sessions": 7923,
+      "engaged_sessions": 50,
+      "direct_sessions": 7857,
+      "direct_engaged": 10,
+      "organic_search_sessions": 71,
+      "organic_search_engaged_sessions": 40,
+      "organic_search_engagement_rate": 0.5634,
+      "organic_average_engagement_seconds": 342,
+      "events": {
+        "race_registration_click": 4,
+        "generate_lead": null,
+        "race_claim_verified": null,
+        "directory_plan": null,
+        "directory_prediction": null,
+        "directory_form": null,
+        "form_start": 2
+      },
+      "event_rows": 9,
+      "ga4_revenue_usd": 0
+    },
+    "event_interpretation": "Null means no exact matching event row, not a tracking validation or evidence of zero conversions. Both 28-day lead and verified-claim searches returned only the QA variant. Excluded both. No directory_ rows. Eight seven-day event rows included neither production lead nor claim. Registration clicks do not establish paid registrations or revenue."
+  },
+  "measurements": "Overlapping 28-day windows moved from 73 to 74 Web impressions with zero clicks, 96 to 105 organic sessions and 6 to 9 registration clicks. Rolling weekly Web impressions moved from 19 to 15. Organic sessions were 71 then 69, while registration clicks rose from 4 to 6. All reports predate today’s publication.",
+  "release_review": {
+    "release": "2026-12-14",
+    "urls": [
+      "/",
+      "/for-organizers",
+      "/developers",
+      "/races",
+      "/this-weekend"
+    ],
+    "web_baseline": {
+      "start": "2026-12-08",
+      "end": "2026-12-14",
+      "clicks": 0,
+      "impressions": 45,
+      "ctr": 0,
+      "average_position": 86.2
+    },
+    "analytics_baseline": {
+      "start": "2026-12-08",
+      "end": "2026-12-14",
+      "sessions": 2831,
+      "engaged_sessions": 15,
+      "organic_search_sessions": 8,
+      "organic_search_engaged_sessions": 6,
+      "direct_sessions": 2822,
+      "direct_engaged": 8,
+      "events": {
+        "race_registration_click": null,
+        "generate_lead": null,
+        "race_claim_verified": null,
+        "directory_plan": null,
+        "directory_prediction": null,
+        "directory_form": null
+      },
+      "event_rows": 7,
+      "ga4_revenue_usd": 0
+    },
+    "web_comparison": {
+      "start": "2026-12-15",
+      "end": "2026-12-21",
+      "clicks": 0,
+      "impressions": 15,
+      "ctr": 0,
+      "average_position": 66.4,
+      "page_impressions": {
+        "/new-york-ny/5k-races": 6,
+        "/dallas-tx/half-marathons": 3,
+        "/race-guides/2027/florida": 2,
+        "/state/new-york/half-marathons": 1,
+        "/philadelphia-pa/half-marathons": 1,
+        "/state/new-york/5k-races": 1,
+        "/state/colorado/half-marathons": 1
+      }
+    },
+    "aligned_analytics": {
+      "start": "2026-12-15",
+      "end": "2026-12-21",
+      "sessions": 7923,
+      "engaged_sessions": 50,
+      "direct_sessions": 7857,
+      "direct_engaged": 10,
+      "organic_search_sessions": 71,
+      "organic_search_engaged_sessions": 40,
+      "organic_search_engagement_rate": 0.5634,
+      "organic_average_engagement_seconds": 342,
+      "events": {
+        "race_registration_click": 4,
+        "generate_lead": null,
+        "race_claim_verified": null,
+        "directory_plan": null,
+        "directory_prediction": null,
+        "directory_form": null,
+        "form_start": 2
+      },
+      "event_rows": 9,
+      "ga4_revenue_usd": 0
+    },
+    "note": "Sitewide Dec 15–21 vs Dec 8–14. Web impressions decreased from 45 to 15, average position improved from 86.2 to 66.4 and clicks stayed zero. Organic sessions rose from 8 to 71 and engaged organic from 6 to 40. Four registration clicks vs no matching row. No production lead, verified claim or directory events in either window. The queued 29 sessions was a rolling 28-day value. These reports cannot isolate a causal effect."
+  },
+  "indexing": {
+    "source": "Last checked in Chrome on Dec 22. This is the prior report, not a new Google count.",
+    "latest_report_date": "2026-12-17",
+    "indexed": 27,
+    "not_indexed_approx": 11400,
+    "requests_today": 0,
+    "next_check": "2026-12-28",
+    "status": "No repeat requests. LA February, Nevada and Pennsylvania accepted on Dec 22. Acceptance does not imply indexing. Philadelphia was indexed. Wyoming and North Dakota remain in the review queue."
+  },
+  "scheduled_import": {
+    "checked_read_only": true,
+    "source": "Cloudflare daily page receipts, item records, cursor and public HTML",
+    "workflow": "changes-2026-12-23",
+    "status": "completed",
+    "modified_day": "2026-12-22",
+    "batches": 60,
+    "fetched": 1124,
+    "created": 43,
+    "updated": 767,
+    "skipped": 314,
+    "distinct_races": 810,
+    "cursor": {
+      "modified": "2026-12-23",
+      "page": 1,
+      "utc": "2026-12-23 10:21:39"
+    },
+    "new_by_year": {
+      "2027": 42,
+      "2026": 1
+    },
+    "new_states": 14,
+    "verification": "All 810 in the race sitemap. Each of the 43 new details returned a direct indexable 200 with a unique title, H1 and description, 6 related races, a registration path and a claim path. 35 have SportsEvent and street evidence. Withheld venue-dependent markup on the other 8. All 42 new 2027 details link to their guide. 776 of 776 affected 2027 races linked from their own region. Initial regional detail sample 40/47, then 47/47 on the recheck. No manual feed run.",
+    "new_urls": [
+      "https://running.services/races/2027-color-run-5k-and-1-mile-cortland-ny",
+      "https://running.services/races/2027-corn-ducky-5k-and-youth-waddle-cortland-ny",
+      "https://running.services/races/2027-leaf-peeper-half-marathon-cortland-ny",
+      "https://running.services/races/2027-trolley-10k-preble-ny",
+      "https://running.services/races/2027-veterans-va5k-lexington-ky",
+      "https://running.services/races/2027-viking-5k-a-memorial-run-for-captain-michael-buzzy-andersen-cortland-ny",
+      "https://running.services/races/47th-toughest-10k-in-texas-5k-1-mile-run-lampasas-tx",
+      "https://running.services/races/bucktown-5k-chicago-il",
+      "https://running.services/races/bunny-5k-10k-13-1m-at-highland-ut-14",
+      "https://running.services/races/cinco-de-miler-chicago-il",
+      "https://running.services/races/derby-city-10k-5k-louisville-ky",
+      "https://running.services/races/eagle-5k-10k-13-1m-at-highland-ut-27",
+      "https://running.services/races/fathers-day-dad-bod-dash-5k-10k-half-marathon-by-califlow-runs-long-beach-ca",
+      "https://running.services/races/full-send-half-new-boston-mi",
+      "https://running.services/races/gemstone-sparkle-sprint-5k-wilton-ct",
+      "https://running.services/races/hacemos-ntx-scholarship-5k-run-walk-arlington-tx",
+      "https://running.services/races/healthy-kids-running-series-spring-2027-hammonton-nj",
+      "https://running.services/races/ironpooch-charlotte-north-carolina-2027-huntersville-nc",
+      "https://running.services/races/jog-the-bog-grayland-wa",
+      "https://running.services/races/john-andrews-memorial-5k-saco-me",
+      "https://running.services/races/let-the-good-times-run-mardi-gras-5k-cleburne-tx",
+      "https://running.services/races/luau-5k-10k-13-1m-at-highland-ut-18",
+      "https://running.services/races/luau-5k-10k-13-1m-at-highland-ut-34",
+      "https://running.services/races/medal-madness-5k-10k-13-1m-at-highland-ut-10",
+      "https://running.services/races/medal-madness-5k-10k-13-1m-at-highland-ut-23",
+      "https://running.services/races/medal-madness-5k-10k-13-1m-at-highland-ut-29",
+      "https://running.services/races/medal-madness-5k-10k-13-1m-at-highland-ut-36",
+      "https://running.services/races/new-years-resolution-run-5k-canfield-oh",
+      "https://running.services/races/north-shore-classic-half-marathon-5k-highland-park-il",
+      "https://running.services/races/oktoberfest-trail-run-farmersville-tx",
+      "https://running.services/races/pine-country-saga-wellston-mi",
+      "https://running.services/races/pirate-5k-10k-13-1m-at-highland-ut-06",
+      "https://running.services/races/run-the-lanes-bedford-hills-ny",
+      "https://running.services/races/scamp-trailblazer-clarkston-mi",
+      "https://running.services/races/six-o-trail-run-cleburne-tx",
+      "https://running.services/races/spa-city-tac-run-5k-hot-springs-national-park-ar",
+      "https://running.services/races/spring-fever-fest-5k-10k-10-miler-half-marathon-long-beach-ca",
+      "https://running.services/races/squirrel-5k-10k-13-1m-at-highland-ut-32",
+      "https://running.services/races/the-great-bunny-dash-5k-10k-half-marathon-kids-dash-by-califlow-runs-long-beach",
+      "https://running.services/races/tom-hamlin-january-freeze-10k-series-binghamton-ny",
+      "https://running.services/races/university-of-louisville-10-mile-8k-louie-dash-louisville-ky",
+      "https://running.services/races/whiskey-row-5k-louisville-ky",
+      "https://running.services/races/will-run-for-beer-5k-chicago-il"
+    ]
+  },
+  "changed_urls": [
+    "https://running.services/races/the-sink-or-swim-caesar-creek-waynesville-oh",
+    "https://running.services/races/the-little-miami-trail-challenge-john-bryan-yellow-springs-oh",
+    "https://running.services/races/hueston-woods-trail-race-hueston-woods-state-park-oh",
+    "https://running.services/races/the-mad-maple-50k-hueston-woods-college-corner-oh",
+    "https://running.services/races/sandpoint-marathon-sandpoint-id"
+  ],
+  "catalog_correction": {
+    "source": "Existing guarded D1 catalog correction path",
+    "published_utc": [
+      "2026-12-23T12:29:16Z",
+      "2026-12-23T12:29:20Z"
+    ],
+    "races": 5,
+    "changed_local_dates": 4,
+    "changed_event_labels": 4,
+    "proof": {
+      "/races/the-sink-or-swim-caesar-creek-waynesville-oh": {
+        "source": "https://runsignup.com/Race/Events/OH/Waynesville/TheSinkOrSwimCaesarCreek",
+        "registration": "https://runsignup.com/Race/OH/Waynesville/TheSinkOrSwimCaesarCreek",
+        "time_zone": "America/New_York",
+        "option": "Saturday 6 Hours of Power",
+        "date": "2027-05-08",
+        "previous": "5K",
+        "corrected": "6-hour run",
+        "unchanged_fee_usd": 55
+      },
+      "/races/the-little-miami-trail-challenge-john-bryan-yellow-springs-oh": {
+        "source": "https://runsignup.com/Race/Events/OH/YellowSprings/runjohnbryanstatepark",
+        "registration": "https://runsignup.com/Race/OH/YellowSprings/runjohnbryanstatepark",
+        "time_zone": "America/New_York",
+        "option": "Saturday 6 Hours of Power",
+        "date": "2027-05-01",
+        "previous": "5K",
+        "corrected": "6-hour run",
+        "unchanged_fee_usd": 60
+      },
+      "/races/hueston-woods-trail-race-hueston-woods-state-park-oh": {
+        "source": "https://runsignup.com/Race/Events/OH/HuestonWoodsStatePark/HuestonWoodsTrail12Marathon10K",
+        "registration": "https://runsignup.com/Race/OH/HuestonWoodsStatePark/HuestonWoodsTrail12Marathon10K",
+        "time_zone": "America/New_York",
+        "option": "Saturday 6 Hours of Power",
+        "date": "2027-05-15",
+        "previous": "5K",
+        "corrected": "5K loops",
+        "unchanged_fee_usd": 55
+      },
+      "/races/the-mad-maple-50k-hueston-woods-college-corner-oh": {
+        "source": "https://runsignup.com/Race/Events/OH/CollegeCorner/TheMadMaple50KHuestonWoods",
+        "registration": "https://runsignup.com/Race/OH/CollegeCorner/TheMadMaple50KHuestonWoods",
+        "time_zone": "America/New_York",
+        "option": "The Mad Maple 6 Hours of Power",
+        "date": "2027-05-15",
+        "previous": "5K",
+        "corrected": "6-hour run",
+        "unchanged_fee_usd": 55
+      },
+      "/races/sandpoint-marathon-sandpoint-id": {
+        "source": "https://runsignup.com/Race/Events/ID/Sandpoint/SandpointMarathon",
+        "registration": "https://runsignup.com/Race/ID/Sandpoint/SandpointMarathon",
+        "time_zone": "America/Los_Angeles",
+        "options": 4,
+        "previous": "Apr 2, 2027",
+        "corrected": "Apr 1, 2027",
+        "closes_local": "2027-04-01 23:59 PDT",
+        "unchanged_fees_usd": [
+          45,
+          75,
+          175,
+          125
+        ]
+      }
+    },
+    "preserved": "Two genuine 5Ks per Ohio weekend retained. No price, event time, URL, prior edition, primary distance, claim, verification timestamp or distribution permission changed. Five matching unclaimed records only. Seven untouched controls identical on reread."
+  },
+  "organizer_sources": [
+    "https://runsignup.com/Race/Events/CA/Ventura/VenturaMarathon",
+    "https://runsignup.com/Race/Events/ID/Sandpoint/SandpointMarathon",
+    "https://runsignup.com/Race/Events/MT/WestYellowstone/TheYellowstoneHalfMarathon",
+    "https://runsignup.com/Race/Events/MT/WestYellowstone/MontanaTrailSeries",
+    "https://runsignup.com/Race/Events/OH/YellowSprings/runjohnbryanstatepark",
+    "https://runsignup.com/Race/Events/OH/Waynesville/TheSinkOrSwimCaesarCreek",
+    "https://runsignup.com/Race/Events/OH/HuestonWoodsStatePark/HuestonWoodsTrail12Marathon10K",
+    "https://runsignup.com/Race/Events/OH/CollegeCorner/TheMadMaple50KHuestonWoods",
+    "https://runsignup.com/Race/Events/OH/Columbus/NationwideChildrensHospitalColumbusMarathon12Marathon5K",
+    "https://runsignup.com/Race/Events/NC/Cary/SummersDone131",
+    "https://runsignup.com/Race/Events/NC/Cary/SizzlingSoles",
+    "https://runsignup.com/Race/Events/FL/FortLauderdale/Resolution5K10K"
+  ],
+  "schedule_review": "Checked all nine pending schedules plus both Cary events and Fort Lauderdale. Resolution still lists both starts at 8 AM and $30. Ventura half $180 before the stated fee. The other Montana calendars show distinct price schedules. Preserve separate records. Columbus registration opens Dec 31. Do not publish future fees. Cary staggered starts still lack confirmed individual times. Yesterday’s four corrected records matched the post-write copy. All four guides contain the corrected cards. Pensacola still shows $80, $65 and $55.",
+  "before": {
+    "/races/the-sink-or-swim-caesar-creek-waynesville-oh": {
+      "status": 200,
+      "canonical": true,
+      "title": "The Sink or Swim @ Caesar Creek State Park | Waynesville, OH · May 8, 2027",
+      "h1": "The Sink or Swim @ Caesar Creek State Park Saturday, May 8, 2027",
+      "noindex": false,
+      "schedule": [
+        "Saturday 6 Hours of Power 5K May 8, 2027 10:00 AM $55 Apr 24, 2027"
+      ],
+      "registration": true,
+      "guide": true,
+      "claim": true,
+      "sports_event": true
+    },
+    "/races/the-little-miami-trail-challenge-john-bryan-yellow-springs-oh": {
+      "status": 200,
+      "canonical": true,
+      "title": "The Little Miami Trail Challenge @ John… | Yellow Springs, OH · May 1, 2027",
+      "h1": "The Little Miami Trail Challenge @ John Bryan Saturday, May 1, 2027",
+      "noindex": false,
+      "schedule": [
+        "Saturday 6 Hours of Power 5K May 1, 2027 10:00 AM $60 May 1, 2027"
+      ],
+      "registration": true,
+      "guide": true,
+      "claim": true,
+      "sports_event": false
+    },
+    "/races/hueston-woods-trail-race-hueston-woods-state-park-oh": {
+      "status": 200,
+      "canonical": true,
+      "title": "Hueston Woods Trail Race | Hueston Woods State Park, OH · May 15, 2027",
+      "h1": "Hueston Woods Trail Race Saturday, May 15, 2027",
+      "noindex": false,
+      "schedule": [
+        "Saturday 6 Hours of Power 5K May 15, 2027 10:00 AM $55 May 15, 2027"
+      ],
+      "registration": true,
+      "guide": true,
+      "claim": true,
+      "sports_event": false
+    },
+    "/races/the-mad-maple-50k-hueston-woods-college-corner-oh": {
+      "status": 200,
+      "canonical": true,
+      "title": "Mad Maple Trail Races @ Hueston Woods | College Corner, OH · May 15, 2027",
+      "h1": "Mad Maple Trail Races @ Hueston Woods Saturday, May 15, 2027",
+      "noindex": false,
+      "schedule": [
+        "The Mad Maple 6 Hours of Power 5K May 15, 2027 10:00 AM $55 May 15, 2027"
+      ],
+      "registration": true,
+      "guide": true,
+      "claim": true,
+      "sports_event": false
+    },
+    "/races/sandpoint-marathon-sandpoint-id": {
+      "status": 200,
+      "canonical": true,
+      "title": "Sandpoint Marathon | Sandpoint, ID · Jun 4, 2027",
+      "h1": "Sandpoint Marathon Friday, June 4, 2027",
+      "noindex": false,
+      "schedule": [
+        "5k Run 5K June 4, 2027 10:00 AM $45 Apr 2, 2027",
+        "10k Run 10K June 4, 2027 10:00 AM $75 Apr 2, 2027",
+        "Sandpoint Full Marathon Marathon June 5, 2027 7:00 AM $175 Apr 2, 2027",
+        "Sandpoint 1/2 Marathon Half Marathon June 5, 2027 8:00 AM $125 Apr 2, 2027"
+      ],
+      "registration": true,
+      "guide": true,
+      "claim": true,
+      "sports_event": true
+    }
+  },
+  "after": {
+    "/races/the-sink-or-swim-caesar-creek-waynesville-oh": {
+      "status": 200,
+      "canonical": true,
+      "title": "The Sink or Swim @ Caesar Creek State Park | Waynesville, OH · May 8, 2027",
+      "h1": "The Sink or Swim @ Caesar Creek State Park Saturday, May 8, 2027",
+      "noindex": false,
+      "schedule": [
+        "Saturday 6 Hours of Power 6-hour run May 8, 2027 10:00 AM $55 Apr 24, 2027"
+      ],
+      "registration": true,
+      "guide": true,
+      "claim": true,
+      "sports_event": true
+    },
+    "/races/the-little-miami-trail-challenge-john-bryan-yellow-springs-oh": {
+      "status": 200,
+      "canonical": true,
+      "title": "The Little Miami Trail Challenge @ John… | Yellow Springs, OH · May 1, 2027",
+      "h1": "The Little Miami Trail Challenge @ John Bryan Saturday, May 1, 2027",
+      "noindex": false,
+      "schedule": [
+        "Saturday 6 Hours of Power 6-hour run May 1, 2027 10:00 AM $60 May 1, 2027"
+      ],
+      "registration": true,
+      "guide": true,
+      "claim": true,
+      "sports_event": false
+    },
+    "/races/hueston-woods-trail-race-hueston-woods-state-park-oh": {
+      "status": 200,
+      "canonical": true,
+      "title": "Hueston Woods Trail Race | Hueston Woods State Park, OH · May 15, 2027",
+      "h1": "Hueston Woods Trail Race Saturday, May 15, 2027",
+      "noindex": false,
+      "schedule": [
+        "Saturday 6 Hours of Power 5K loops May 15, 2027 10:00 AM $55 May 15, 2027"
+      ],
+      "registration": true,
+      "guide": true,
+      "claim": true,
+      "sports_event": false
+    },
+    "/races/the-mad-maple-50k-hueston-woods-college-corner-oh": {
+      "status": 200,
+      "canonical": true,
+      "title": "Mad Maple Trail Races @ Hueston Woods | College Corner, OH · May 15, 2027",
+      "h1": "Mad Maple Trail Races @ Hueston Woods Saturday, May 15, 2027",
+      "noindex": false,
+      "schedule": [
+        "The Mad Maple 6 Hours of Power 6-hour run May 15, 2027 10:00 AM $55 May 15, 2027"
+      ],
+      "registration": true,
+      "guide": true,
+      "claim": true,
+      "sports_event": false
+    },
+    "/races/sandpoint-marathon-sandpoint-id": {
+      "status": 200,
+      "canonical": true,
+      "title": "Sandpoint Marathon | Sandpoint, ID · Jun 4, 2027",
+      "h1": "Sandpoint Marathon Friday, June 4, 2027",
+      "noindex": false,
+      "schedule": [
+        "5k Run 5K June 4, 2027 10:00 AM $45 Apr 1, 2027",
+        "10k Run 10K June 4, 2027 10:00 AM $75 Apr 1, 2027",
+        "Sandpoint Full Marathon Marathon June 5, 2027 7:00 AM $175 Apr 1, 2027",
+        "Sandpoint 1/2 Marathon Half Marathon June 5, 2027 8:00 AM $125 Apr 1, 2027"
+      ],
+      "registration": true,
+      "guide": true,
+      "claim": true,
+      "sports_event": true
+    }
+  },
+  "deployment_status": "Published and verified on the existing Cloudflare D1 catalog. Production Worker 47 retained at 100%. No application code changes or Worker deployment.",
+  "deployment": {
+    "worker": "running-directory",
+    "active_before": "3210c8c2-3374-414a-8fb0-c3a0638ebfcc",
+    "active_after": "3210c8c2-3374-414a-8fb0-c3a0638ebfcc",
+    "source_changed": false,
+    "rolled_back": false,
+    "verified": true,
+    "notes": "Initial HTML reflected four changes. Hueston Woods still showed its old label on the first read. All five canonical pages and both guides passed reinspection after the cache interval. No price, title or H1 changed."
+  },
+  "audit_before": {
+    "sitemaps": 8,
+    "sitemap_urls": 12924,
+    "pages_checked": 166,
+    "internal_targets_checked": 90,
+    "issues": {
+      "Noindex on sitemap or priority URL": 45
+    }
+  },
+  "audit_recheck": {
+    "single_worker": {
+      "sitemaps": 8,
+      "sitemap_urls": 12924,
+      "pages_checked": 166,
+      "internal_targets_checked": 90,
+      "issues": {
+        "Noindex on sitemap or priority URL": 9
+      }
+    },
+    "paced_recovered": 45,
+    "unresolved_in_paced_sample": 0,
+    "minimum_links_on_recovery": 62,
+    "details_verified": 47,
+    "note": "Short 200 responses with noindex on monthly pages varied between requests. 10 reproduced immediately and three on another direct pass. Three generic detail shells also recovered. All original monthly URLs returned complete indexable HTML on paced recheck. Avoid changing content gates for intermittent errors. Check again tomorrow.",
+    "post_publication_warnings_verified": [
+      {
+        "path": "/blog/best-5k-races-in-march-2027",
+        "http": 200,
+        "canonical": true,
+        "noindex": false,
+        "h1": "Best 5Ks in March 2027 (USA)",
+        "detail_links": 10,
+        "size": 330461
+      },
+      {
+        "path": "/blog/best-5k-races-in-october-2027",
+        "http": 200,
+        "canonical": true,
+        "noindex": false,
+        "h1": "Best 5Ks in October 2027 (USA)",
+        "detail_links": 10,
+        "size": 321570
+      },
+      {
+        "path": "/blog/best-5k-races-in-september-2027",
+        "http": 200,
+        "canonical": true,
+        "noindex": false,
+        "h1": "Best 5Ks in September 2027 (USA)",
+        "detail_links": 10,
+        "size": 302479
+      },
+      {
+        "path": "/blog/best-half-marathons-in-april-2027",
+        "http": 200,
+        "canonical": true,
+        "noindex": false,
+        "h1": "Best Half Marathons in April 2027 (USA)",
+        "detail_links": 10,
+        "size": 321899
+      },
+      {
+        "path": "/blog/best-half-marathons-in-august-2027",
+        "http": 200,
+        "canonical": true,
+        "noindex": false,
+        "h1": "Best Half Marathons in August 2027 (USA)",
+        "detail_links": 10,
+        "size": 305845
+      }
+    ],
+    "post_publication_note": "The final paced collector still flagged five rotating monthly blog URLs, all unrelated to the changed race records. Each returned a canonical 200 without noindex, with ten linked race details on individual re-inspection. Intermittency remains under review. No confirmed persistent block."
+  },
+  "audit": {
+    "sitemaps": 8,
+    "sitemap_urls": 12924,
+    "pages_checked": 166,
+    "internal_targets_checked": 90,
+    "issues": [
+      {
+        "url": "https://running.services/blog/best-5k-races-in-march-2027",
+        "kind": "Noindex on sitemap or priority URL"
+      },
+      {
+        "url": "https://running.services/blog/best-5k-races-in-october-2027",
+        "kind": "Noindex on sitemap or priority URL"
+      },
+      {
+        "url": "https://running.services/blog/best-5k-races-in-september-2027",
+        "kind": "Noindex on sitemap or priority URL"
+      },
+      {
+        "url": "https://running.services/blog/best-half-marathons-in-april-2027",
+        "kind": "Noindex on sitemap or priority URL"
+      },
+      {
+        "url": "https://running.services/blog/best-half-marathons-in-august-2027",
+        "kind": "Noindex on sitemap or priority URL"
+      }
+    ]
+  },
+  "sitemaps": {
+    "/sitemap-pages.xml": 13,
+    "/sitemap-races.xml": 11278,
+    "/sitemap-states.xml": 102,
+    "/sitemap-cities.xml": 425,
+    "/sitemap-decision.xml": 3,
+    "/sitemap-seo.xml": 1051,
+    "/sitemap-race-guides.xml": 52
+  },
+  "inventory": {
+    "previous_release_race_sitemap": 11156,
+    "current_race_sitemap": 11278,
+    "race_details": 11264,
+    "month_archives": 14,
+    "previous_daily_sitemap_urls": 12790,
+    "latest_sitemap_urls": 12924,
+    "current_calendar_links": {
+      "/this-weekend": 35,
+      "/los-angeles-ca/half-marathons": 60,
+      "/state/new-york/half-marathons": 60,
+      "/philadelphia-pa/half-marathons": 8,
+      "/boston-ma/half-marathons": 14,
+      "/new-york-ny/5k-races": 60,
+      "/": 12,
+      "/races": 24,
+      "/race-guides/2027/new-york": 367,
+      "/race-guides/2027/florida": 1145,
+      "/state/florida/half-marathons": 60,
+      "/orlando-fl/half-marathons": 12,
+      "/state/colorado/half-marathons": 60,
+      "/best/beginner-half-marathons": 30,
+      "/dallas-tx/half-marathons": 60,
+      "/race-guides/2027/texas": 968,
+      "/race-guides/2027/mississippi": 47,
+      "/race-guides/2027/ohio": 450,
+      "/race-guides/2027/oklahoma": 177,
+      "/races/red-rock-canyon-marathon-1-2-and-5k-las-vegas-nv": 6,
+      "/races/valley-of-fire-marathon-1-2-marathon-10k-and-5k-overton-nv": 6,
+      "/races/twilight-red-rock-1-2-marathon-10k-and-5k-las-vegas-nv": 6,
+      "/races/sandpoint-marathon-sandpoint-id": 6,
+      "/race-guides/2027/washington": 249,
+      "/race-guides/2027/west-virginia": 42,
+      "/race-guides/2027/wisconsin": 210,
+      "/race-guides/2027/wyoming": 8,
+      "/race-guides/2027/alabama": 221,
+      "/race-guides/2027/alaska": 29,
+      "/race-guides/2027/arizona": 135,
+      "/race-guides/2027/district-of-columbia": 9,
+      "/new-york-ny/half-marathons": 3,
+      "/los-angeles-ca/half-marathons/february": 11,
+      "/races/double-bridge-run-training-program-presented-by-fleet--pensacola-fl": 6
+    },
+    "note": "Race sitemap rose by 122 on net, not 122 new races. The scheduled import created 43 distinct entries. Guide links increased by 125. NY grew 359 to 367, FL 1143 to 1145. LA and NY statewide half calendars each show 60 detail links. Philadelphia 8, Boston 14, NYC 5Ks 60, NYC halves 3. Weekend has 35 listed races Dec 25–27. Four confirmed expirations remain excluded.",
+    "confirmed_expired": [
+      "/races/the-beantown-winter-classic-boston-ma",
+      "/races/run-run-santa-1-mile-viera-fl",
+      "/races/mount-dora-half-marathon-5k-mount-dora-fl",
+      "/races/texas-double-dallas-tx"
+    ]
+  },
+  "guides": {
+    "verified": 51,
+    "indexable": 51,
+    "states": 50,
+    "district_of_columbia": true,
+    "sitemap_urls": 52,
+    "linked_race_details": 10950,
+    "excluded": [],
+    "sparse": {
+      "/race-guides/2027/alaska": 29,
+      "/race-guides/2027/hawaii": 27,
+      "/race-guides/2027/north-dakota": 11,
+      "/race-guides/2027/rhode-island": 29,
+      "/race-guides/2027/south-dakota": 16,
+      "/race-guides/2027/wyoming": 8,
+      "/race-guides/2027/district-of-columbia": 9
+    },
+    "note": "All regions and the hub returned direct indexable 200s with self-canonicals. Rotation included WA, WV, WI, WY, AL, AK and DC. The Idaho guide and both Idaho distance calendars linked to Sandpoint, and the Ohio guide linked all four corrected listings. Full Monday organizer pass next on Dec 28."
+  },
+  "prioritization": [
+    {
+      "url": "/races/sandpoint-marathon-sandpoint-id",
+      "evidence": "Four clear organizer deadlines one day earlier than listed. Lead time matters for entries in all four distances.",
+      "demand": "unmeasured",
+      "runner_value": "high",
+      "confidence": "high",
+      "effort": "low",
+      "status": "Published"
+    },
+    {
+      "url": "/race-guides/2027/ohio",
+      "evidence": "Four timed options labeled as single 5Ks despite separate Saturday and Sunday 5K entries. Changed event formats using the dated organizer schedule.",
+      "demand": "unmeasured",
+      "runner_value": "high",
+      "confidence": "high",
+      "effort": "low",
+      "status": "Published"
+    },
+    {
+      "url": "/races/resolution-5k-10k-fort-lauderdale-fl",
+      "evidence": "42 Bing sessions, 21 engaged and 2 registration clicks. Both $30 listings matched the organizer.",
+      "demand": "highest observed organic landing",
+      "runner_value": "high",
+      "confidence": "high",
+      "effort": "low",
+      "status": "No edit, next price check Dec 31"
+    },
+    {
+      "url": "/los-angeles-ca/half-marathons",
+      "evidence": "14 Web impressions over 28 days and 60 linked races. Title evidence remains below threshold.",
+      "demand": "highest Google impressions",
+      "runner_value": "high",
+      "confidence": "insufficient for CTR test",
+      "effort": "low",
+      "status": "Monitor"
+    }
+  ],
+  "checks": {
+    "build": "Node 24.24.0, TypeScript, 23 of 23 tests, Cloudflare production build and Wrangler dry run passed. Existing large bundle warning.",
+    "technical": "Eight sitemap files including index. 166 pages and 90 linked targets per collector pass. Supplementary 42 primary and mapped pages, 31 details with registration and claim links, 101 guide and review pages, 43 additions and 47 regional samples. /organizers redirects once by 301 to /for-organizers. Submission, claim, developer request and API disclosure paths present. No test leads sent.",
+    "catalog": "Matched twelve registration schedules. Two local SQL simulations each passed 22 conflict or ownership checks, replay and rollback. Production matched both tested batches exactly and all controls stayed unchanged. Verified all eight changed schedule rows and 26 post-publication pages including primary destinations and guide links."
+  },
+  "blockers": [
+    "No eligible Search Console query or device-level title test. Exact GA4 lead and claim records absent. No paid provider retries.",
+    "Future upstream updates may replace corrected time-zone dates or timed entries. Recheck affected records after daily imports. No ingestion logic or credential changes.",
+    "Intermittent noindex and generic HTML on a subset of monthly and race URLs. No persistent failure on direct checks. Server prefetch catches query failures as empty arrays on monthly pages. This is a possible mechanism only. Preserve legitimate sparse-page exclusions.",
+    "Cary has staggered starts without sufficiently reliable per-option times. Eight new entries lack confirmed street evidence."
+  ],
+  "next_actions": [
+    {
+      "check": "2026-12-24",
+      "status": "verify retained corrections",
+      "urls": [
+        "/races/the-sink-or-swim-caesar-creek-waynesville-oh",
+        "/races/the-little-miami-trail-challenge-john-bryan-yellow-springs-oh",
+        "/races/hueston-woods-trail-race-hueston-woods-state-park-oh",
+        "/races/the-mad-maple-50k-hueston-woods-college-corner-oh",
+        "/races/sandpoint-marathon-sandpoint-id",
+        "/race-guides/2027/idaho",
+        "/race-guides/2027/ohio"
+      ],
+      "baseline": "Four local dates now Apr 1 and four timed options distinguished from 5Ks. Each Ohio event keeps both true 5Ks.",
+      "work": "Check after import, including Sandpoint registration and the Hueston Woods loops. Preserve claimed records."
+    },
+    {
+      "check": "2026-12-24",
+      "status": "monitor rendering",
+      "urls": [
+        "/best-races/marathons/january",
+        "/blog/best-half-marathons-in-august-2027",
+        "/races/idaho-running-day-boise-id",
+        "/sitemap-races.xml"
+      ],
+      "baseline": "45 transient monthly noindex results initially. All 45 recovered on a paced pass. 47/47 detail samples passed on retry.",
+      "work": "Recheck at low request rate. If repeated, investigate server read errors and avoid empty 200s. Preserve real inventory thresholds."
+    },
+    {
+      "check": "2026-12-24",
+      "status": "scheduled receipt check",
+      "urls": [
+        "/races",
+        "/sitemap-races.xml",
+        "/race-guides/2027"
+      ],
+      "baseline": "43 new, 767 updated, 314 skipped. 776 eligible refreshed 2027 races linked and 47 successful detail checks.",
+      "work": "Compare cursor, item receipts, sitemap and guide eligibility. No manual feed. Only add venue data from verified sources."
+    },
+    {
+      "check": "2026-12-24",
+      "status": "organic demand",
+      "urls": [
+        "/races/resolution-5k-10k-fort-lauderdale-fl",
+        "/race-guides/2027/florida",
+        "/for-organizers",
+        "/developers"
+      ],
+      "baseline": "42 Bing sessions, 21 engaged and 2 registration clicks from Resolution landings. Four engaged Bing sessions on the Florida guide. No exact lead or claim entries.",
+      "work": "Monitor the landing and outcomes separately. Preserve the canonical URL."
+    },
+    {
+      "check": "2026-12-28",
+      "status": "review registration evidence",
+      "urls": [
+        "/races/2027-color-run-5k-and-1-mile-cortland-ny",
+        "/races/2027-leaf-peeper-half-marathon-cortland-ny",
+        "/races/2027-veterans-va5k-lexington-ky",
+        "/races/47th-toughest-10k-in-texas-5k-1-mile-run-lampasas-tx",
+        "/races/healthy-kids-running-series-spring-2027-hammonton-nj",
+        "/races/let-the-good-times-run-mardi-gras-5k-cleburne-tx",
+        "/races/run-the-lanes-bedford-hills-ny",
+        "/races/tom-hamlin-january-freeze-10k-series-binghamton-ny"
+      ],
+      "baseline": "Eight new pages have registration and claim links without verified street evidence.",
+      "work": "Only use confirmed physical locations. Leave venue-dependent structured data absent without evidence."
+    },
+    {
+      "check": "2026-12-28",
+      "status": "schedule verification pending",
+      "urls": [
+        "/races/summers-done-13-1-cary-nc",
+        "/races/sizzling-soles-half-marathon-cary-nc"
+      ],
+      "baseline": "Organizer lists staggered starts. The registration widget shows a single time for all distances.",
+      "work": "Confirm final per-option start windows and reconcile the event source before changing times. The two-event series is not a single 26.2 race."
+    },
+    {
+      "check": "2026-12-28",
+      "status": "check opening dates and staggered starts",
+      "urls": [
+        "/races/nationwide-childrens-hospital-columbus-marathon-1-2-marathon-jesse-owens-5k-1-mi",
+        "/races/ventura-marathon-ventura-ca"
+      ],
+      "baseline": "Columbus lists a Dec 31 opening. Ventura full waitlist, half $180 base.",
+      "work": "Review registration state and separate fees. Do not activate unconfirmed prices."
+    },
+    {
+      "check": "2027-01-01",
+      "status": "seven-day review",
+      "urls": [
+        "/races/the-sink-or-swim-caesar-creek-waynesville-oh",
+        "/races/the-little-miami-trail-challenge-john-bryan-yellow-springs-oh",
+        "/races/hueston-woods-trail-race-hueston-woods-state-park-oh",
+        "/races/the-mad-maple-50k-hueston-woods-college-corner-oh",
+        "/races/sandpoint-marathon-sandpoint-id",
+        "/race-guides/2027/idaho",
+        "/race-guides/2027/ohio"
+      ],
+      "baseline": "Dec 23 catalog corrections. 15 Web impressions, zero clicks, 69 organic sessions and 6 registration clicks over latest seven days.",
+      "work": "Compare Dec 24–30 with Dec 16–22 after both sources finalize. Review all six events and registration behavior."
+    },
+    {
+      "check": "2027-01-22",
+      "status": "28-day review",
+      "urls": [
+        "/races/the-sink-or-swim-caesar-creek-waynesville-oh",
+        "/races/the-little-miami-trail-challenge-john-bryan-yellow-springs-oh",
+        "/races/hueston-woods-trail-race-hueston-woods-state-park-oh",
+        "/races/the-mad-maple-50k-hueston-woods-college-corner-oh",
+        "/races/sandpoint-marathon-sandpoint-id",
+        "/race-guides/2027/idaho",
+        "/race-guides/2027/ohio"
+      ],
+      "baseline": "Dec 23 catalog corrections. Rolling 74 impressions, zero clicks, 105 organic and 9 registration clicks.",
+      "work": "Compare Dec 24–Jan 20 with Nov 25–Dec 22 after processing. Check confirmed downstream outcomes independently."
+    },
+    {
+      "check": "2026-12-28",
+      "status": "priority queue confirmed",
+      "urls": [
+        "/los-angeles-ca/half-marathons/february",
+        "/state/nevada/half-marathons",
+        "/state/pennsylvania/half-marathons",
+        "/philadelphia-pa/half-marathons",
+        "/race-guides/2027/wyoming",
+        "/race-guides/2027/north-dakota"
+      ],
+      "baseline": "LA February, NV and PA all accepted Dec 22. Philadelphia indexed. WY and ND remain discovered.",
+      "work": "Check Google-selected canonical and coverage. Do not repeat accepted requests. Inspect the corrected listings when eligible."
+    },
+    {
+      "check": "2026-12-31",
+      "status": "check local closing times",
+      "urls": [
+        "/races/resolution-5k-10k-fort-lauderdale-fl"
+      ],
+      "baseline": "Both distances $30. Organizer shows different Dec 31 increase times for the 5K and 10K and a Jan 1 morning window.",
+      "work": "Recheck organizer registration and fee windows by distance. Do not publish a future fee early."
+    },
+    {
+      "check": "2026-12-31",
+      "status": "seven-day review",
+      "urls": [
+        "/races/rend-lake-marathon-barren-township-il",
+        "/race-guides/2027/illinois",
+        "/state/illinois/half-marathons",
+        "/state/illinois/marathons",
+        "/races/summers-done-13-1-cary-nc",
+        "/race-guides/2027/north-carolina",
+        "/state/north-carolina/marathons",
+        "/races/33-ultra-odell-ne",
+        "/race-guides/2027/nebraska",
+        "/state/nebraska/half-marathons",
+        "/races/great-balloon-chase-5k-10k-1-2-marathon-albuquerque-nm",
+        "/race-guides/2027/new-mexico",
+        "/state/new-mexico/half-marathons",
+        "/state/new-mexico/marathons"
+      ],
+      "baseline": "Pre-release 19 Web impressions, zero clicks, 71 organic sessions and four outbound registration clicks across channels.",
+      "work": "Compare Dec 23 to 29 with the complete pre-release seven days once finalized, including six named events."
+    },
+    {
+      "check": "2027-01-21",
+      "status": "28-day review",
+      "urls": [
+        "/races/rend-lake-marathon-barren-township-il",
+        "/race-guides/2027/illinois",
+        "/state/illinois/half-marathons",
+        "/state/illinois/marathons",
+        "/races/summers-done-13-1-cary-nc",
+        "/race-guides/2027/north-carolina",
+        "/state/north-carolina/marathons",
+        "/races/33-ultra-odell-ne",
+        "/race-guides/2027/nebraska",
+        "/state/nebraska/half-marathons",
+        "/races/great-balloon-chase-5k-10k-1-2-marathon-albuquerque-nm",
+        "/race-guides/2027/new-mexico",
+        "/state/new-mexico/half-marathons",
+        "/state/new-mexico/marathons"
+      ],
+      "baseline": "Latest full 28 days had 73 Web impressions, zero clicks, 96 organic sessions and six registration clicks.",
+      "work": "Compare Dec 23 to Jan 19 with the complete prior 28 days and track the six named events."
+    },
+    {
+      "check": "2026-12-28",
+      "status": "weekly search and discovery",
+      "urls": [
+        "/dallas-tx/half-marathons",
+        "/orlando-fl/half-marathons",
+        "/state/new-york/half-marathons",
+        "/state/florida/half-marathons",
+        "/los-angeles-ca/half-marathons",
+        "/philadelphia-pa/half-marathons",
+        "/state/nevada/half-marathons",
+        "/state/pennsylvania/half-marathons",
+        "/race-guides/2027/wyoming",
+        "/race-guides/2027/north-dakota",
+        "/developers",
+        "/for-organizers"
+      ],
+      "baseline": "No domain in 16 sampled results. ChatGPT API cited / for organizer prompt. No eligible CTR test. Three holds in the ledger.",
+      "work": "Recheck search visibility and coverage. Confirm Sonar rates before any paid prompt. Keep add-ons disabled. Do not duplicate Dec 21 tasks."
+    },
+    {
+      "check": "2026-12-31",
+      "status": "fee tier due",
+      "urls": [
+        "/races/country-music-half-marathon-5k-10k-clewiston-fl",
+        "/race-guides/2027/florida"
+      ],
+      "baseline": "Country Music prices reviewed Dec 21. An organizer tier ends Dec 30.",
+      "work": "Verify program and dated base charges after rollover before updating."
+    },
+    {
+      "check": "2027-01-02",
+      "status": "fee tier due",
+      "urls": [
+        "/races/rochester-regional-health-flower-city-challenge-rochester-ny",
+        "/race-guides/2027/new-york"
+      ],
+      "baseline": "Flower City Jan 1 tier end.",
+      "work": "Recheck organizer pricing on effective date."
+    },
+    {
+      "check": "2027-01-07",
+      "status": "fee tier due",
+      "urls": [
+        "/races/pensacola-beach-run-half-marathon-gulf-breeze-fl",
+        "/race-guides/2027/florida",
+        "/state/florida/half-marathons",
+        "/state/florida/10k-races"
+      ],
+      "baseline": "Pensacola price tier ends Jan 6 at 11:59 pm Central. Published next half, 10K and 5K step is $95, $75 and $60.",
+      "work": "Reconfirm all three live prices and registration status before applying any change."
+    },
+    {
+      "check": "2026-12-30",
+      "status": "seven day measurement",
+      "urls": [
+        "/races/pensacola-beach-run-half-marathon-gulf-breeze-fl",
+        "/race-guides/2027/florida",
+        "/state/florida/half-marathons",
+        "/state/florida/10k-races"
+      ],
+      "baseline": "Prior seven days 22 Web impressions, no clicks, 65 organic sessions, four registration clicks and no exact lead, verified claim or directory events.",
+      "work": "Measure Dec 22-28 after full processing and track six events."
+    },
+    {
+      "check": "2027-01-20",
+      "status": "28 day measurement",
+      "urls": [
+        "/races/pensacola-beach-run-half-marathon-gulf-breeze-fl",
+        "/race-guides/2027/florida",
+        "/state/florida/half-marathons",
+        "/state/florida/10k-races"
+      ],
+      "baseline": "Prior 28 days 73 Web impressions, zero clicks, 91 organic sessions and six registration clicks.",
+      "work": "Compare Dec 22-Jan 18 against finalized baseline and check all six events."
+    },
+    {
+      "check": "2026-12-28",
+      "status": "weekly review",
+      "urls": [
+        "/races/twilight-red-rock-1-2-marathon-10k-and-5k-las-vegas-nv",
+        "/races/red-rock-canyon-marathon-1-2-and-5k-las-vegas-nv",
+        "/races/valley-of-fire-marathon-1-2-marathon-10k-and-5k-overton-nv",
+        "/race-guides/2027/nevada",
+        "/state/nevada/half-marathons",
+        "/las-vegas-nv/half-marathons",
+        "/las-vegas-nv/marathons"
+      ],
+      "baseline": "All three races in guide and race sitemap. Las Vegas full calendar intentionally noindex at four.",
+      "work": "Check eligible corrected listings and half calendars in Search Console. No request for ineligible pages."
+    },
+    {
+      "check": "2026-12-28",
+      "status": "weekly review",
+      "urls": [
+        "/races/buzz-marathon-26-san-miguel-ca",
+        "/races/lake-travis-new-years-trail-challenge-ruck-options-available-100k-50k-25k-half-m",
+        "/races/run-for-the-oaks-rickreall-or",
+        "/races/triple-lakes-trail-race-greensboro-nc",
+        "/races/the-jim-thorpe-area-running-festival-presented-by-lehigh-valley-health-network",
+        "/races/first-call-5k-10k-1-2-marathon-waukesha-wi",
+        "/races/19th-annual-jim-rowland-fca-river-valley-run-5k-10k-half-marathon",
+        "/state/pennsylvania/half-marathons",
+        "/state/pennsylvania/marathons"
+      ],
+      "baseline": "Seven retained URLs and newly corrected date and cost grouping in PA.",
+      "work": "Inspect Google-selected canonicals and eligible material improvements. Avoid duplicate requests."
+    },
+    {
+      "check": "2026-12-28",
+      "status": "identity pending",
+      "urls": [
+        "/races/run-together-against-breast-cancer-5k-10k-13-1-new-jersey-camden-nj",
+        "/races/run-together-against-breast-cancer-5k-10k-13-1-philadelphia-camden-nj"
+      ],
+      "baseline": "Both Aug 7 links return 200 with the same Wiggins Waterfront Trail and waves in Camden. Separate registration scope is unresolved.",
+      "work": "Look for confirmation of the same physical race and registration scope before any merge."
+    },
+    {
+      "check": "2026-12-24",
+      "status": "waiting for finalized search and analytics",
+      "urls": [
+        "/los-angeles-ca/half-marathons",
+        "/los-angeles-ca/half-marathons/february",
+        "/philadelphia-pa/half-marathons",
+        "/state/new-york/half-marathons",
+        "/state/florida/half-marathons"
+      ],
+      "baseline": "Dec 15 catalog release. Pre-release seven days, GSC 43 impressions and zero clicks, GA4 eight organic sessions with no registration click row.",
+      "work": "Compare Dec 16–22 with Dec 9–15 when both sources are complete. Track the six event names, organic sessions and registration click-through."
+    },
+    {
+      "check": "2026-12-25",
+      "status": "awaiting complete windows",
+      "urls": [
+        "/state/tennessee/half-marathons",
+        "/state/colorado/half-marathons",
+        "/state/ohio/half-marathons"
+      ],
+      "baseline": "Dec 16 release. Seven days of GSC, 45 impressions, zero clicks. Seven days of GA4, 16 organic sessions and one all-channel registration click.",
+      "work": "Compare Dec 17–23 with Dec 10–16 after processing. Revisit if Google reports are delayed."
+    },
+    {
+      "check": "2026-12-26",
+      "status": "awaiting complete windows",
+      "urls": [
+        "/race-guides/2027/new-york",
+        "/race-guides/2027/florida",
+        "/state/new-york/half-marathons",
+        "/state/florida/half-marathons",
+        "/state/pennsylvania/half-marathons"
+      ],
+      "baseline": "Dec 17 distance corrections. Seven-day GSC 38 impressions, zero clicks. GA4 29 organic sessions, two registration clicks.",
+      "work": "Compare Dec 18–24 with Dec 10–16, excluding the launch day. Track all six acquisition events."
+    },
+    {
+      "check": "2026-12-27",
+      "status": "waiting for complete windows",
+      "urls": [
+        "/races/twilight-red-rock-1-2-marathon-10k-and-5k-las-vegas-nv",
+        "/races/red-rock-canyon-marathon-1-2-and-5k-las-vegas-nv",
+        "/races/valley-of-fire-marathon-1-2-marathon-10k-and-5k-overton-nv",
+        "/race-guides/2027/nevada",
+        "/state/nevada/half-marathons",
+        "/las-vegas-nv/half-marathons",
+        "/las-vegas-nv/marathons"
+      ],
+      "baseline": "Seven-day GSC 34 impressions and zero clicks. GA4 46 organic sessions and two registration clicks.",
+      "work": "Compare Dec 19–25 to Dec 11–17 using complete data, including six event names."
+    },
+    {
+      "check": "2026-12-28",
+      "status": "waiting for complete windows",
+      "urls": [
+        "/races/buzz-marathon-26-san-miguel-ca",
+        "/race-guides/2027/california",
+        "/state/california/half-marathons",
+        "/state/california/marathons",
+        "/races/lake-travis-new-years-trail-challenge-ruck-options-available-100k-50k-25k-half-m",
+        "/race-guides/2027/texas",
+        "/state/texas/half-marathons",
+        "/state/texas/marathons",
+        "/races/run-for-the-oaks-rickreall-or",
+        "/race-guides/2027/oregon",
+        "/state/oregon/half-marathons",
+        "/state/oregon/marathons",
+        "/races/triple-lakes-trail-race-greensboro-nc",
+        "/race-guides/2027/north-carolina",
+        "/state/north-carolina/half-marathons",
+        "/state/north-carolina/marathons",
+        "/races/the-jim-thorpe-area-running-festival-presented-by-lehigh-valley-health-network",
+        "/race-guides/2027/pennsylvania",
+        "/state/pennsylvania/half-marathons",
+        "/state/pennsylvania/marathons",
+        "/races/first-call-5k-10k-1-2-marathon-waukesha-wi",
+        "/race-guides/2027/wisconsin",
+        "/state/wisconsin/half-marathons",
+        "/state/wisconsin/marathons",
+        "/races/19th-annual-jim-rowland-fca-river-valley-run-5k-10k-half-marathon",
+        "/race-guides/2027/arkansas",
+        "/state/arkansas/half-marathons",
+        "/state/arkansas/marathons"
+      ],
+      "baseline": "Seven days GSC 30 impressions and no clicks. GA4 58 organic sessions and three registration clicks.",
+      "work": "Compare finalized Dec 20–26 data to the complete seven-day baselines including six event names."
+    },
+    {
+      "check": "2026-12-29",
+      "status": "waiting for complete windows",
+      "urls": [
+        "/this-weekend",
+        "/state/florida/half-marathons",
+        "/races",
+        "/sitemap-races.xml"
+      ],
+      "baseline": "Seven days GSC 25 impressions and no clicks. GA4 59 organic sessions and three registration clicks.",
+      "work": "Compare finalized Dec 21–27 to seven-day baselines. Include all six tracked events."
+    },
+    {
+      "check": "2026-12-30",
+      "status": "scheduled",
+      "urls": [
+        "/",
+        "/for-organizers",
+        "/developers",
+        "/races",
+        "/this-weekend"
+      ],
+      "baseline": "Nov 30 keyword volume review, 23 queries and 20 targets.",
+      "work": "Review the map with one budgeted US Ads batch if available. Distinguish a date filter from evergreen distance queries."
+    },
+    {
+      "check": "2027-01-01",
+      "status": "check corrected labels and fee windows",
+      "urls": [
+        "/races/twilight-red-rock-1-2-marathon-10k-and-5k-las-vegas-nv",
+        "/races/red-rock-canyon-marathon-1-2-and-5k-las-vegas-nv",
+        "/races/valley-of-fire-marathon-1-2-marathon-10k-and-5k-overton-nv",
+        "/race-guides/2027/nevada",
+        "/state/nevada/half-marathons",
+        "/las-vegas-nv/half-marathons",
+        "/las-vegas-nv/marathons"
+      ],
+      "baseline": "Dec 19 retained all three Nevada half corrections. Check next fee tiers separately.",
+      "work": "Recheck race facts after automatic changes and keep the full calendar threshold. Verify genuine additions only. Recheck Twilight pricing Jan 1 and Valley of Fire March 1."
+    },
+    {
+      "check": "2027-01-13",
+      "status": "not due",
+      "urls": [
+        "/",
+        "/for-organizers",
+        "/developers",
+        "/races",
+        "/this-weekend"
+      ],
+      "baseline": "No pending title or blog changes. Reference Dec 12, 13 and 14 logs.",
+      "work": "Check first 28 complete days separately after each release when data finalizes, including Dec 15–Jan 11 for this change."
+    },
+    {
+      "check": "2027-01-14",
+      "status": "not due",
+      "urls": [
+        "/los-angeles-ca/half-marathons",
+        "/los-angeles-ca/half-marathons/february",
+        "/philadelphia-pa/half-marathons",
+        "/state/new-york/half-marathons",
+        "/state/florida/half-marathons"
+      ],
+      "baseline": "Dec 15 distance correction. 55 Web impressions and zero clicks. 29 organic sessions, two registration clicks, no verified sales.",
+      "work": "Evaluate Dec 16–Jan 12 using finalized 28-day data against the prior 28 days."
+    },
+    {
+      "check": "2027-01-15",
+      "status": "not due",
+      "urls": [
+        "/state/tennessee/half-marathons",
+        "/state/colorado/half-marathons",
+        "/state/ohio/half-marathons"
+      ],
+      "baseline": "60 Web impressions, no clicks, 40 organic sessions and three registration clicks.",
+      "work": "Compare Dec 17–Jan 13 with the previous 28 complete days and track the six acquisition events."
+    },
+    {
+      "check": "2027-01-16",
+      "status": "not due",
+      "urls": [
+        "/race-guides/2027/new-york",
+        "/race-guides/2027/florida",
+        "/state/new-york/half-marathons",
+        "/state/florida/half-marathons",
+        "/state/pennsylvania/half-marathons"
+      ],
+      "baseline": "Dec 17 release. Latest available 28 days, 64 impressions and zero Google clicks. GA4 54 organic sessions and four registration clicks.",
+      "work": "Compare Dec 18–Jan 14 with Nov 19–Dec 16 once both reports are complete."
+    },
+    {
+      "check": "2027-01-17",
+      "status": "waiting for complete windows",
+      "urls": [
+        "/races/twilight-red-rock-1-2-marathon-10k-and-5k-las-vegas-nv",
+        "/races/red-rock-canyon-marathon-1-2-and-5k-las-vegas-nv",
+        "/races/valley-of-fire-marathon-1-2-marathon-10k-and-5k-overton-nv",
+        "/race-guides/2027/nevada",
+        "/state/nevada/half-marathons",
+        "/las-vegas-nv/half-marathons",
+        "/las-vegas-nv/marathons"
+      ],
+      "baseline": "28-day GSC 65 impressions and zero clicks. GA4 71 organic sessions and four registration clicks.",
+      "work": "Evaluate Dec 19–Jan 15 against Nov 20–Dec 17 after finalization. No sale attribution without evidence."
+    },
+    {
+      "check": "2027-01-18",
+      "status": "waiting for complete windows",
+      "urls": [
+        "/races/buzz-marathon-26-san-miguel-ca",
+        "/race-guides/2027/california",
+        "/state/california/half-marathons",
+        "/state/california/marathons",
+        "/races/lake-travis-new-years-trail-challenge-ruck-options-available-100k-50k-25k-half-m",
+        "/race-guides/2027/texas",
+        "/state/texas/half-marathons",
+        "/state/texas/marathons",
+        "/races/run-for-the-oaks-rickreall-or",
+        "/race-guides/2027/oregon",
+        "/state/oregon/half-marathons",
+        "/state/oregon/marathons",
+        "/races/triple-lakes-trail-race-greensboro-nc",
+        "/race-guides/2027/north-carolina",
+        "/state/north-carolina/half-marathons",
+        "/state/north-carolina/marathons",
+        "/races/the-jim-thorpe-area-running-festival-presented-by-lehigh-valley-health-network",
+        "/race-guides/2027/pennsylvania",
+        "/state/pennsylvania/half-marathons",
+        "/state/pennsylvania/marathons",
+        "/races/first-call-5k-10k-1-2-marathon-waukesha-wi",
+        "/race-guides/2027/wisconsin",
+        "/state/wisconsin/half-marathons",
+        "/state/wisconsin/marathons",
+        "/races/19th-annual-jim-rowland-fca-river-valley-run-5k-10k-half-marathon",
+        "/race-guides/2027/arkansas",
+        "/state/arkansas/half-marathons",
+        "/state/arkansas/marathons"
+      ],
+      "baseline": "28 days GSC 68 impressions and no clicks. GA4 84 organic sessions and five registration clicks.",
+      "work": "Compare finalized Dec 20–Jan 16 using complete 28-day data, including the six tracked events."
+    },
+    {
+      "check": "2027-01-19",
+      "status": "waiting for complete windows",
+      "urls": [
+        "/this-weekend",
+        "/state/florida/half-marathons",
+        "/races",
+        "/sitemap-races.xml"
+      ],
+      "baseline": "28 days GSC 67 impressions and no clicks. GA4 85 organic sessions and five registration clicks.",
+      "work": "Compare finalized Dec 21–Jan 17 against complete 28-day windows and six tracked events."
+    }
+  ],
+  "recorded_at": "2026-12-23T12:34:53.810046Z"
+}
